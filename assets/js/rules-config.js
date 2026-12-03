@@ -5,7 +5,9 @@ window.XuanxueRulesConfig = {
   enabled: true,
   // 站点根（web-try/）为基准的规则库相对路径，由 rules.js 用脚本自身 URL 反推站点根后拼成绝对地址，
   // 因此 web-try/index.html 与 web-try/try/index.html 都能命中同一个文件。
-  siteRootAsset: '../assets/rules.json',
+  // 注意：siteRoot 已包含结尾斜杠，此处不得再写 ../，否则在 GitHub Pages 子路径部署
+  // （/xuanxue-toolkit/）下会被解析到域名根而 404。
+  siteRootAsset: 'assets/rules.json',
   // 兜底：脚本 URL 不可得时按文档相对路径依次尝试（站内页面都在 try/ 或 palm/ 子目录下）。
   paths: ['../../assets/rules.json'],
   expectedTotal: 60,

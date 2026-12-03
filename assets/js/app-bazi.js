@@ -228,12 +228,11 @@
     let html = '<div class="wx-bars">';
     for (const wx of order) {
       const n = count[wx] || 0;
+      const fillColor = WuXing ? WuXing.cssVar(wx) : 'currentColor';
       const pct = Math.max(n === 0 ? 0 : 6, Math.round((n / total) * 100));
       html +=
         '<div class="wx-bar"><span class="wx-' + wx + '">' + wx + '</span>' +
-        '<span class="track"><span class="fill" style="width:' + pct + '%;background:var(--' +
-        (WuXing ? WuXing.cssVar(wx).replace(/^var\(|\)$/g, '') : 'wx') +
-        ')"></span></span>' +
+        '<span class="track"><span class="fill" style="width:' + pct + '%;background:' + fillColor + '"></span></span>' +
         '<span class="num">' + n + '</span></div>';
     }
     html += '</div>';

@@ -146,4 +146,16 @@ node tests/check-rules-ui.js   # 真点排盘 / 真选掌型，读回解读区�
 ## 8. 产品边界
 
 娱乐向传统文化解读，非科学非医疗；不推断寿命、疾病、婚育与财运金额；免责声明不可关闭；页面无外部收款链接与二维码；手相不做图像识别、不申请相机、不采集/上传/落盘照片；输入仅存本机 `localStorage`（`try_bazi_form_v1`、`try_palm_type`、`app_theme_mode`）。
+
+## 9. 许可
+
+本仓库采用**代码与内容分开授权**：
+
+| 范围 | 许可 | 文件 |
+|---|---|---|
+| 代码（HTML / CSS / JavaScript / Dart / 构建与对拍脚本） | MIT | [`LICENSE`](./LICENSE) |
+| 内容（`assets/rules.json` 规则库、页面文案、典籍出处整理、文档） | CC BY-SA 4.0 | [`LICENSE-CONTENT.md`](./LICENSE-CONTENT.md) |
+
+引用或改编内容时须署名「玄学小工具包 · 静态试玩站」并附许可链接；基于内容创作的衍生作品须以相同许可发布。第三方依赖遵循其原始许可（如 `lunar` 为 MIT）。
+
 *（内容由AI生成，仅供参考）*

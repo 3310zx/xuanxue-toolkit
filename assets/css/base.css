@@ -307,6 +307,9 @@ p { margin: 0 0 12px; }
   color: var(--on-surface-variant);
 }
 .site-footer p { margin: 0 0 6px; }
+.site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer a:hover { color: var(--on-surface); }
+.site-footer .sister-sites { margin-top: 10px; }
 .disclaimer { font-size: 12px; color: var(--on-surface-variant); }
 
 @media (max-width: 560px) {

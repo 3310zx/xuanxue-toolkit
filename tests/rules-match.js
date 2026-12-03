@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+// tests/rules-match.js
+// Web 侧规则匹配器自检 + 与 Dart core 对拍。
+// 基线：tests/rules-expected.json（由 packages/core/tool/web_export.dart 之外的
+// 一次性脚本导出，或用 dart test 打印；本脚本也接受 --baseline 指定文件）。
+// 用法：node tests/rules-match.js [--baseline path]
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+
+const ROOT = path.join(__dirname, '..');
+const PROJECT = path.join(ROOT, '..');
+
+require(path.join(ROOT, 'assets/js/wall.js'));
+require(path.join(ROOT, 'assets/js/dst.js'));
+require(path.join(ROOT, 'assets/js/solar-time.js'));
+require(path.join(ROOT, 'assets/js/cities.js'));
+const lunar = require(path.join(ROOT, 'assets/vendor/lunar-1.7.8.js'));
+const engine = require(path.join(ROOT, 'assets/js/bazi-engine.js'));
+
+globalThis.XuanxueRulesConfig = { enabled: true, paths: [], expectedTotal: 60, freeQuota: 3 };
+const rules = require(path.join(ROOT, 'assets/js/rules.js'));
+
+function arg(name, dflt) {
+  const i = process.argv.indexOf(name);
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : dflt;
+}
+
+const baselinePath = arg('--baseline', path.join(__dirname, 'rules-expected.json'));
+const rulesPath = path.join(PROJECT, 'assets', 'rules.json');
+
+function counts(list) {
+  const out = { total: list.length, bazi: 0, palm: 0, free: 0 };
+  for (const r of list) {
+    if (r.scope === 'BAZI') out.bazi += 1;
+    if (r.scope === 'PALM') out.palm += 1;
+    if (r.tier === 'FREE') out.free += 1;
+  }
+  return out;
+}
+
+function main() {
+  const problems = [];
+  const payload = JSON.parse(fs.readFileSync(rulesPath, 'utf8'));
+  const list = Array.isArray(payload) ? payload : payload.rules;
+  const state = { status: 'ready', source: rulesPath, rules: list, counts: counts(list) };
+
+  if (state.counts.total !== 60) problems.push('总数应为 60，实际 ' + state.counts.total);
+  if (state.counts.bazi !== 43) problems.push('BAZI 应为 43，实际 ' + state.counts.bazi);
+  if (state.counts.palm !== 17) problems.push('PALM 应为 17，实际 ' + state.counts.palm);
+
+  // 1) 六型手相：每型至少 2 条专属命中，通用条目恰好 5 条
+  const palmTypes = ['SQUARE', 'RECTANGLE', 'ROUND', 'OVAL', 'SPATULATE', 'KNOTTY'];
+  const palmRows = [];
+  for (const t of palmTypes) {
+    const hits = rules.match(state, { palmType: t });
+    const own = hits.filter((h) => h.matchedBy.join('').indexOf('ANY(') < 0);
+    const any = hits.filter((h) => h.matchedBy.join('').indexOf('ANY(') >= 0);
+    if (own.length < 2) problems.push(t + ' 专属命中不足 2 条（' + own.length + '）');
+    if (any.length !== 5) problems.push(t + ' 通用命中应为 5 条，实际 ' + any.length);
+    for (const h of hits) {
+      if (!h.evidence || h.evidence.length < 8) problems.push(t + ' / ' + h.ruleId + ' evidence 过短');
+      if (!(h.confidence >= 0 && h.confidence <= 1)) problems.push(t + ' / ' + h.ruleId + ' confidence 越界');
+    }
+    const ev = rules.evaluate(state, { palmType: t });
+    if (ev.freeHits.length > 3) problems.push(t + ' 免费额度超过 3 条');
+    palmRows.push({ type: t, hits: hits.length, own: own.length, anyway: any.length, free: ev.freeHits.length });
+  }
+
+  // 2) 无掌型时不命中 PALM
+  if (rules.match(state, {}).length !== 0) problems.push('无输入时不应命中任何规则');
+
+  // 3) 真实排盘：JS 命中结果与 Dart 基线对拍
+  if (!fs.existsSync(baselinePath)) {
+    problems.push('缺少对拍基线 ' + baselinePath + '（先运行 dart 侧导出）');
+  } else {
+    const fixtures = JSON.parse(fs.readFileSync(baselinePath, 'utf8'));
+    for (const item of fixtures.cases) {
+      const chart = engine.compute(item.input, item.config, lunar);
+      const hits = rules.evaluate(state, { chart });
+      const actualIds = hits.freeHits.map((h) => h.ruleId);
+      const expectedIds = item.expectedFreeHits;
+      if (actualIds.join(',') !== expectedIds.join(',')) {
+        problems.push(
+          item.id + ' 免费命中不一致（JS ' + actualIds.join(',') + ' / Dart ' + expectedIds.join(',') + '）'
+        );
+      }
+      const actualTotal = hits.hits.length;
+      if (actualTotal !== item.expectedHitCount) {
+        problems.push(item.id + ' 命中总数不一致（JS ' + actualTotal + ' / Dart ' + item.expectedHitCount + '）');
+      }
+    }
+  }
+
+  console.log('规则库 ' + JSON.stringify(state.counts));
+  for (const row of palmRows) console.log('掌型 ' + JSON.stringify(row));
+  if (problems.length) {
+    console.log('\n发现 ' + problems.length + ' 个问题：');
+    for (const p of problems) console.log(' - ' + p);
+    process.exitCode = 1;
+    return;
+  }
+  console.log('\n结果：PASSED（手相六型覆盖 + 免费额度 + 与 Dart 命中对拍全部一致）');
+}
+
+main();

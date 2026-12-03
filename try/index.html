@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八字四柱排盘 · 真太阳时与晚子时双流派 | 玄学小工具包试玩</title>
+<meta name="description" content="输入出生年月日时与城市，即时得到四柱、十神、藏干、纳音与五行分布。支持真太阳时经度校正、晚子时 ziStart/midnight 双流派、1986–1991 中国大陆夏令时扣减；全部在本地浏览器计算。">
+<meta name="keywords" content="八字排盘,四柱排盘,真太阳时,均时差,晚子时,ziStart,midnight,夏令时,十神,藏干,纳音,五行">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="八字四柱排盘 · 真太阳时与晚子时双流派">
+<meta property="og:description" content="四柱网格 + 十神 + 藏干 + 纳音 + 五行分布；真太阳时、双流派晚子时、历史夏令时全部可选，本地计算不上传。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="八字四柱排盘 · 真太阳时与晚子时双流派">
+<meta name="twitter:description" content="四柱网格 + 十神 + 藏干 + 纳音 + 五行分布；真太阳时、双流派晚子时、历史夏令时全部可选，本地计算不上传。">
+<!-- 部署到 GitHub Pages 后，把 og:url / og:image 换成正式地址；本文件不写占位域名与占位图 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "八字四柱排盘（试玩）",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-CN",
+  "description": "四柱排盘试玩页：真太阳时经度校正、晚子时双流派、历史夏令时扣减，本地计算。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学<span>小工具包</span> · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="./">八字排盘</a>
+      <a href="../palm/">手型图鉴</a>
+      <a href="../tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>八字四柱排盘</h1>
+  <p class="lede">填出生信息即出四柱。真太阳时与子时流派都可切换，切换后重算，结果里的换算明细逐项列出，便于核对口径。</p>
+
+  <form id="form" class="card" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="calendar">历法</label>
+        <select id="calendar" name="calendar">
+          <option value="solar">公历</option>
+          <option value="lunar">农历</option>
+        </select>
+        <span class="hint" id="dateHint">按公历年月日填写</span>
+      </div>
+      <div class="field">
+        <label for="date">出生日期</label>
+        <input type="date" id="date" name="date" value="1990-01-01" required>
+      </div>
+      <div class="field">
+        <label for="time">出生时间</label>
+        <input type="time" id="time" name="time" value="12:00">
+      </div>
+      <div class="field">
+        <label for="city">出生地城市</label>
+        <select id="city" name="city"></select>
+        <span class="hint">城市经度与时区取自 core 内置城市表</span>
+      </div>
+      <div class="field">
+        <label for="gender">性别（仅传统称谓）</label>
+        <select id="gender" name="gender">
+          <option value="unspecified">不填</option>
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ziHourSchool">子时流派</label>
+        <select id="ziHourSchool" name="ziHourSchool">
+          <option value="ziStart">ziStart（子初换日）</option>
+          <option value="midnight">midnight（午夜换日）</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="hourUnknown" name="hourUnknown"> 时辰不确定</label>
+      <label><input type="checkbox" id="trueSolar" name="trueSolar"> 使用真太阳时（经度 + 均时差）</label>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit" id="submit">排盘</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="tiny muted" style="margin:10px 0 0">真太阳时开关只影响之后新算的结果；关闭时按出生地标准时排盘，历史夏令时仍会按需扣减。</p>
+  </form>
+
+  <section id="result" class="hidden" aria-live="polite">
+    <h2>四柱</h2>
+    <div class="bazi-grid" id="grid" role="table" aria-label="四柱排盘结果"></div>
+    <p class="tiny muted" style="margin-top:8px">天干地支按五行语义着色；十神/主星使用中性色，避免与干支配色语义冲突。藏干颜色对应各藏干自身五行。</p>
+
+    <h2>五行分布</h2>
+    <div class="card" id="wuxing"></div>
+
+    <h2>真太阳时与夏令时明细</h2>
+    <div class="card" id="solar"></div>
+
+    <h2>规则解读</h2>
+    <div id="rules" class="card"></div>
+  </section>
+
+  <aside class="ad-slot" id="ad-slot-try" aria-label="广告位">
+    广告位（AdSense 预留）<br>待配置 publisher id 与广告位 id
+  </aside>
+
+  <section aria-labelledby="how">
+    <h2 id="how">口径说明（可核）</h2>
+    <div class="card">
+      <dl class="kv">
+        <dt>年/月柱</dt><dd>按节气定月柱，年柱以立春为界（<code>getYearInGanZhiExact</code> / <code>getMonthInGanZhiExact</code>）。</dd>
+        <dt>日柱</dt><dd><code>ziStart</code> 取子初换日，<code>midnight</code> 取午夜换日；晚子时两派结果可能不同。</dd>
+        <dt>时柱</dt><dd>时支按两小时一辰，时干用五鼠遁由日干推得。</dd>
+        <dt>真太阳时</dt><dd>经度校正 <code>(经度−120)×4</code> 分钟，均时差按日期公式计算，合计四舍五入到分钟。</dd>
+        <dt>夏令时</dt><dd>按出生地 IANA 时区判定，命中夏令时区间则先扣减再排盘（中国 1986–1991 已覆盖）。</dd>
+        <dt>作用范围</dt><dd>默认仅时辰使用校正后时刻，年/月柱仍按标准时；跨日会显式标注。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>排盘在本地浏览器完成，出生信息不上传、不落盘（表单值仅存于本机 localStorage 以便下次免填）。</p>
+    <p>算法与 Dart core 同口径，逐例对拍结果见 <a href="../tests/parity.html">口径校验</a>。</p>
+  </div>
+</footer>
+
+<script src="../assets/js/wall.js" defer></script>
+<script src="../assets/js/dst.js" defer></script>
+<script src="../assets/js/solar-time.js" defer></script>
+<script src="../assets/js/cities.js" defer></script>
+<script src="../assets/js/wuxing-tokens.js" defer></script>
+<script src="../assets/js/bazi-engine.js" defer></script>
+<script src="../assets/js/lunar-loader.js" defer></script>
+<script src="../assets/js/rules-config.js" defer></script>
+  <script src="../assets/js/rules.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script src="../assets/js/app-bazi.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "packages/core/tool/export_rule_baseline.dart",
+  "rulesSource": "assets/rules.json",
+  "ruleTotal": 60,
+  "note": "Web 侧规则命中对拍基线：命中口径必须与 Dart RuleEngine 一致",
+  "cases": [
+    {
+      "id": "anchor-1a",
+      "label": "锚点① 1990-12-15 23:30 上海 · 子初换日（ziStart）",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 15,
+        "hour": 23,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-YY-002"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-001",
+        "BZ-MZ-001",
+        "BZ-YY-002",
+        "BZ-DZ-003",
+        "BZ-MG-005"
+      ]
+    },
+    {
+      "id": "anchor-1b",
+      "label": "锚点① 1990-12-15 23:30 上海 · 午夜换日（midnight）",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 15,
+        "hour": 23,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 4,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-001",
+        "BZ-MZ-001",
+        "BZ-YY-001",
+        "BZ-MG-005"
+      ]
+    },
+    {
+      "id": "anchor-2a",
+      "label": "锚点② 1990-12-16 00:30 上海 · ziStart",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 16,
+        "hour": 0,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-YY-002"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-001",
+        "BZ-MZ-001",
+        "BZ-YY-002",
+        "BZ-DZ-003",
+        "BZ-MG-005"
+      ]
+    },
+    {
+      "id": "anchor-2b",
+      "label": "锚点② 1990-12-16 00:30 上海 · midnight",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 16,
+        "hour": 0,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-YY-002"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-001",
+        "BZ-MZ-001",
+        "BZ-YY-002",
+        "BZ-DZ-003",
+        "BZ-MG-005"
+      ]
+    },
+    {
+      "id": "anchor-3",
+      "label": "锚点③ 1986-05-29 00:00 上海 · 夏令时扣减 + midnight",
+      "input": {
+        "calendar": "solar",
+        "year": 1986,
+        "month": 5,
+        "day": 29,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 4,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-005",
+        "BZ-MZ-006",
+        "BZ-YY-001",
+        "BZ-MG-010"
+      ]
+    },
+    {
+      "id": "dst-zistart",
+      "label": "夏令时同一时刻 · ziStart 对照",
+      "input": {
+        "calendar": "solar",
+        "year": 1986,
+        "month": 5,
+        "day": 29,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-YY-002"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-005",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-DZ-004",
+        "BZ-MG-010"
+      ]
+    },
+    {
+      "id": "dst-off",
+      "label": "夏令时关闭扣减 · midnight 对照",
+      "input": {
+        "calendar": "solar",
+        "year": 1986,
+        "month": 5,
+        "day": 29,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": false,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-YY-002"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-005",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-DZ-004",
+        "BZ-MG-010"
+      ]
+    },
+    {
+      "id": "tst-shanghai",
+      "label": "真太阳时开启 1990-12-15 22:00 上海（经度 + 均时差校正跨日）",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 15,
+        "hour": 22,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "on",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 4,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-001",
+        "BZ-MZ-001",
+        "BZ-YY-001",
+        "BZ-MG-005"
+      ]
+    },
+    {
+      "id": "tst-urumqi",
+      "label": "真太阳时开启 2000-06-01 12:00 乌鲁木齐（经度差最大的城市）",
+      "input": {
+        "calendar": "solar",
+        "year": 2000,
+        "month": 6,
+        "day": 1,
+        "hour": 12,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "650100",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "on",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 4,
+      "expectedFreeHits": [
+        "BZ-WX-004",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-004",
+        "BZ-MZ-006",
+        "BZ-YY-001",
+        "BZ-MG-008"
+      ]
+    },
+    {
+      "id": "tst-hk-dst",
+      "label": "香港历史夏令时 1975-07-15 12:00",
+      "input": {
+        "calendar": "solar",
+        "year": 1975,
+        "month": 7,
+        "day": 15,
+        "hour": 12,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "810000",
+        "timeZone": "Asia/Hong_Kong",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-005",
+        "BZ-MZ-008",
+        "BZ-YY-001",
+        "BZ-DZ-006",
+        "BZ-MG-010"
+      ]
+    },
+    {
+      "id": "plain",
+      "label": "常规 2000-01-01 08:30 北京 · 未启用真太阳时",
+      "input": {
+        "calendar": "solar",
+        "year": 2000,
+        "month": 1,
+        "day": 1,
+        "hour": 8,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-003",
+        "BZ-MZ-001",
+        "BZ-YY-001",
+        "BZ-DZ-002",
+        "BZ-MG-003"
+      ]
+    },
+    {
+      "id": "hour-unknown",
+      "label": "时辰未知 1995-03-08 北京（时柱缺失）",
+      "input": {
+        "calendar": "solar",
+        "year": 1995,
+        "month": 3,
+        "day": 8,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": false,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-003",
+        "BZ-MZ-004",
+        "BZ-YY-001",
+        "BZ-DZ-006",
+        "BZ-MG-006"
+      ]
+    },
+    {
+      "id": "lunar-input",
+      "label": "农历输入 1990 年腊月初一 09:00 上海",
+      "input": {
+        "calendar": "lunar",
+        "year": 1990,
+        "month": 12,
+        "day": 1,
+        "hour": 9,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-002",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-002",
+        "BZ-MZ-002",
+        "BZ-YY-001",
+        "BZ-DZ-006",
+        "BZ-MG-006"
+      ]
+    },
+    {
+      "id": "dst-taipei",
+      "label": "台北历史夏令时 1979-08-01 10:15",
+      "input": {
+        "calendar": "solar",
+        "year": 1979,
+        "month": 8,
+        "day": 1,
+        "hour": 10,
+        "minute": 15,
+        "hourKnown": true,
+        "cityId": "710000",
+        "timeZone": "Asia/Taipei",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 5,
+      "expectedFreeHits": [
+        "BZ-WX-004",
+        "BZ-YY-001"
+      ],
+      "expectedAllHits": [
+        "BZ-WX-004",
+        "BZ-MZ-008",
+        "BZ-DZ-001",
+        "BZ-YY-001",
+        "BZ-MG-008"
+      ]
+    }
+  ]
+}

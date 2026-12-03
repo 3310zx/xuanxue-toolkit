@@ -1,0 +1,374 @@
+/* assets/css/base.css
+ * 轻量静态试玩站的唯一样式入口（无构建步骤、无框架）。
+ * 规范来源：output/玄学小工具包-需求文档-v1.3.md §3.1 四柱网格 / §3.2 五行配色 / §3.3 三态主题。
+ * 五行色值不在此文件硬编码，统一来自 assets/css/wuxing-tokens.css（由 core 导出）。
+ */
+
+:root {
+  --surface: #FBF8F2;
+  --surface-2: #F3EEE4;
+  --surface-3: #EBE5D8;
+  --on-surface: #2A2520;
+  --on-surface-variant: #6B6259;
+  --outline: #DED5C6;
+  --primary: #6B4E9B;
+  --primary-soft: #EDE6F7;
+  --danger: #A33A2E;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(42, 37, 32, .06), 0 8px 24px rgba(42, 37, 32, .06);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --surface: #14120F;
+  --surface-2: #1D1A16;
+  --surface-3: #262220;
+  --on-surface: #EDE7DC;
+  --on-surface-variant: #A79E92;
+  --outline: #33302A;
+  --primary: #B9A0E6;
+  --primary-soft: #2A2337;
+  --danger: #E08072;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #14120F;
+    --surface-2: #1D1A16;
+    --surface-3: #262220;
+    --on-surface: #EDE7DC;
+    --on-surface-variant: #A79E92;
+    --outline: #33302A;
+    --primary: #B9A0E6;
+    --primary-soft: #2A2337;
+    --danger: #E08072;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-feature-settings: "tnum" 1;
+}
+
+.wrap { width: min(960px, 100% - 32px); margin: 0 auto; }
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  border-bottom: 1px solid var(--outline);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .wrap { display: flex; align-items: center; gap: 16px; min-height: 56px; }
+.brand {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: .02em;
+  color: var(--on-surface);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand span { color: var(--primary); }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.nav a:hover { color: var(--on-surface); background: var(--surface-2); }
+.nav a[aria-current="page"] { color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+
+/* 三态主题切换 */
+.theme-switch { display: flex; border: 1px solid var(--outline); border-radius: 999px; overflow: hidden; }
+.theme-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 9px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.theme-switch button[aria-pressed="true"] { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+
+/* ---------- 通用块 ---------- */
+main { padding: 24px 0 56px; }
+h1 { font-size: 26px; line-height: 1.35; margin: 0 0 8px; letter-spacing: .01em; }
+h2 { font-size: 18px; margin: 28px 0 12px; }
+h3 { font-size: 15px; margin: 18px 0 8px; color: var(--on-surface-variant); }
+p { margin: 0 0 12px; }
+.lede { color: var(--on-surface-variant); font-size: 15px; margin-bottom: 20px; }
+.card {
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 16px; }
+.muted { color: var(--on-surface-variant); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; }
+.hidden { display: none !important; }
+
+/* ---------- 表单 ---------- */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > label { font-size: 13px; color: var(--on-surface-variant); }
+.field input, .field select {
+  font: inherit;
+  font-size: 15px;
+  color: var(--on-surface);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  padding: 9px 10px;
+  width: 100%;
+  min-width: 0;
+}
+.field input:focus-visible, .field select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.field .hint { font-size: 12px; color: var(--on-surface-variant); }
+.checks { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+
+.btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+:root[data-theme="dark"] .btn { color: #1A1520; }
+.btn[disabled] { opacity: .55; cursor: progress; }
+.btn.ghost { background: transparent; color: var(--primary); }
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+
+.status { font-size: 13px; color: var(--on-surface-variant); }
+.status.error { color: var(--danger); }
+
+/* ---------- 四柱网格（§3.1）----------
+ * 5 列 = 行标签 + 4 个等宽柱；行序固定：柱名 / 主星 / 天干 / 地支 / 藏干 / 副星 / 纳音。
+ */
+.bazi-grid {
+  display: grid;
+  grid-template-columns: 3.4em repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--outline);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.bazi-grid .cell {
+  background: var(--surface-2);
+  padding: 8px 6px;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bazi-grid .row-label {
+  background: var(--surface-3);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+}
+.bazi-grid .col-head {
+  background: var(--surface-3);
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  padding: 9px 6px;
+}
+.bazi-grid .col-head.is-day { color: var(--primary); }
+.bazi-grid .shi-shen { font-size: 13px; color: var(--on-surface); } /* 十神/主星：中性色，不着五行色 */
+.bazi-grid .ganzhi {
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .02em;
+}
+/* 藏干/副星可换行（需求文档 §3.1 允许两行），避免窄屏单行溢出被裁切 */
+.bazi-grid .hide-gan, .bazi-grid .hide-shi {
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  white-space: normal;
+  line-height: 1.4;
+  display: inline-block;
+  max-width: 100%;
+}
+.bazi-grid .na-yin { font-size: 12px; color: var(--on-surface-variant); }
+.bazi-grid .cell.empty { color: var(--on-surface-variant); }
+
+/* 五行语义色：仅作用于干支本体 */
+.wx-木 { color: var(--wx-wood); }
+.wx-火 { color: var(--wx-fire); }
+.wx-土 { color: var(--wx-earth); }
+.wx-金 { color: var(--wx-metal); }
+.wx-水 { color: var(--wx-water); }
+
+/* ---------- 五行分布 ---------- */
+.wx-bars { display: grid; gap: 8px; margin-top: 8px; }
+.wx-bar { display: grid; grid-template-columns: 2.2em 1fr 2.4em; align-items: center; gap: 10px; font-size: 13px; }
+.wx-bar .track { background: var(--surface-3); border-radius: 999px; height: 10px; overflow: hidden; }
+.wx-bar .fill { height: 100%; border-radius: 999px; }
+.wx-bar .num { text-align: right; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+
+/* ---------- 键值明细 ---------- */
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
+.kv dt { color: var(--on-surface-variant); }
+.kv dd { margin: 0; word-break: break-word; }
+.kv dd.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+
+.notice-list { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: var(--on-surface-variant); }
+.notice-list li { margin-bottom: 4px; }
+
+/* ---------- 解读占位 ---------- */
+.pending {
+  border: 1px dashed var(--outline);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+/* ---------- 掌型图鉴 ---------- */
+.palm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.palm-card {
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.palm-card:hover { border-color: var(--primary); }
+.palm-card[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft) inset; }
+.palm-card h3 { margin: 0 0 4px; color: var(--on-surface); font-size: 15px; }
+.palm-card .wx-tag { font-size: 12px; color: var(--on-surface-variant); }
+.palm-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); }
+
+/* ---------- 广告位 / 页脚 ---------- */
+.ad-slot {
+  margin: 24px 0;
+  min-height: 96px;
+  border: 1px dashed var(--outline);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  text-align: center;
+  padding: 12px;
+}
+.site-footer {
+  border-top: 1px solid var(--outline);
+  padding: 20px 0 40px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+.site-footer p { margin: 0 0 6px; }
+.disclaimer { font-size: 12px; color: var(--on-surface-variant); }
+
+@media (max-width: 560px) {
+  h1 { font-size: 22px; }
+  .bazi-grid { grid-template-columns: 2.8em repeat(4, minmax(0, 1fr)); }
+  .bazi-grid .cell { padding: 7px 3px; }
+  .bazi-grid .ganzhi { font-size: clamp(22px, 8vw, 28px); }
+  .site-header .wrap { gap: 10px; min-height: 50px; }
+  .brand { font-size: 15px; }
+  .nav a { padding: 6px 8px; font-size: 13px; }
+}
+
+@media print {
+  .site-header, .ad-slot, .actions, .theme-switch { display: none; }
+}
+
+/* ---------- 口径校验页表格 ---------- */
+.parity {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.parity th, .parity td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--outline);
+  text-align: left;
+  vertical-align: top;
+}
+.parity thead th {
+  background: var(--surface-2);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.parity tbody th { font-weight: 500; }
+.parity tr.anchor { background: var(--primary-soft); }
+.parity tr:last-child td, .parity tr:last-child th { border-bottom: 0; }
+.pass { color: var(--wx-wood); font-weight: 600; }
+.fail { color: var(--danger); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .parity { font-size: 12px; }
+  .parity th, .parity td { padding: 6px 6px; }
+  .kv { grid-template-columns: 1fr; gap: 2px 0; }
+  .kv dd { margin-bottom: 8px; }
+}
+
+/* ---------- 规则解读条目 ---------- */
+.rule-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.rule-item {
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+.rule-item p { margin: 6px 0 0; }
+.rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.rule-head code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--on-surface-variant); }
+.rule-head strong { font-weight: 600; }
+.rule-item.locked { border-style: dashed; opacity: 0.86; }

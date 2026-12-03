@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排盘口径校验 · JS 引擎与 Dart core 对拍结果</title>
+<meta name="description" content="本页在浏览器里现场运行对拍：把静态站的 JS 排盘结果与 Dart core 导出的基线（14 组用例，含晚子时双流派、真太阳时、历史夏令时 3 组边界锚点）逐字段比较，并展示差异。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="排盘口径校验 · 与 Dart core 逐例对拍">
+<meta property="og:description" content="浏览器内运行 JS 排盘引擎，与 Dart core 导出的 14 组基线逐字段对拍，含 3 组边界锚点。">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学<span>小工具包</span> · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="../try/">八字排盘</a>
+      <a href="../palm/">手型图鉴</a>
+      <a href="./">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>排盘口径校验</h1>
+  <p class="lede">本页用同一份基线（由 Dart core 真实计算导出）现场跑一遍 JS 引擎，逐字段比较四柱九项、日主、五行统计、真太阳时明细与可信度。三项边界锚点单独标出。</p>
+
+  <div class="card">
+    <div class="actions" style="margin-bottom:8px">
+      <strong id="summary">正在对拍…</strong>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="tiny muted" id="versions"></p>
+  </div>
+
+  <table class="parity" id="table" hidden>
+    <caption class="tiny muted" style="text-align:left;padding-bottom:6px">四柱按「年 / 月 / 日 / 时」显示；锚点行加粗标出。</caption>
+    <thead>
+      <tr><th scope="col">用例</th><th scope="col">年柱</th><th scope="col">月柱</th><th scope="col">日柱</th><th scope="col">时柱</th><th scope="col">结果</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <section aria-labelledby="anchors">
+    <h2 id="anchors">三项边界锚点约定</h2>
+    <div class="card">
+      <dl class="kv">
+        <dt>① 1990-12-15 23:30</dt><dd><code>ziStart</code> = 乙卯 / 丙子；<code>midnight</code> = 甲寅 / 甲子（晚子时两派分歧点）</dd>
+        <dt>② 1990-12-16 00:30</dt><dd>两流派一致，均为 乙卯 / 丙子（跨过午夜后不再分歧）</dd>
+        <dt>③ 1986-05-29 00:00 上海</dt><dd>历史夏令时扣减 60 分钟后按 <code>midnight</code> 排盘 = 壬申 / 庚子</dd>
+      </dl>
+      <p class="tiny muted" style="margin:10px 0 0">基线文件：<code>tests/parity-expected.json</code>，由 <code>dart run tool/web_export.dart</code> 调用真实 BaziEngine 导出；Node 侧同源校验脚本为 <code>node tests/parity.js</code>。</p>
+    </div>
+  </section>
+
+  <p class="disclaimer">本页仅用于口径校验，不产生任何命理解读。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>校验在本地浏览器完成，不发起任何外部网络请求。</p>
+  </div>
+</footer>
+
+<script src="../assets/js/wall.js" defer></script>
+<script src="../assets/js/dst.js" defer></script>
+<script src="../assets/js/solar-time.js" defer></script>
+<script src="../assets/js/cities.js" defer></script>
+<script src="../assets/js/bazi-engine.js" defer></script>
+<script src="../assets/js/lunar-loader.js" defer></script>
+<script src="../assets/js/parity-runner.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  const summary = document.getElementById('summary');
+  const status = document.getElementById('status');
+  const versions = document.getElementById('versions');
+  const table = document.getElementById('table');
+  const rows = document.getElementById('rows');
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  try {
+    const [fixtures, lunar] = await Promise.all([
+      fetch('parity-expected.json', { cache: 'no-cache' }).then((r) => r.json()),
+      window.XuanxueLunarLoader.load(),
+    ]);
+    const report = await window.XuanxueParity.run(window.XuanxueBazi, lunar, fixtures);
+    summary.textContent = '对拍 ' + report.total + ' 例，一致 ' + (report.total - report.failed) + ' 例，差异 ' + report.failed + ' 例';
+    status.className = 'status' + (report.failed ? ' error' : '');
+    status.textContent = report.failed ? '存在差异' : '全部一致';
+    versions.textContent =
+      'JS 引擎 ' + report.engineVersion + ' · 基线引擎 ' + report.baselineEngineVersion +
+      ' · 基线 schemaVersion ' + (fixtures.schemaVersion == null ? '-' : fixtures.schemaVersion) +
+      ' · 生成方式 ' + (fixtures.generatedBy || '-');
+    let html = '';
+    for (const r of report.results) {
+      const ok = r.diffs.length === 0;
+      html += '<tr' + (r.anchor ? ' class="anchor"' : '') + '>' +
+        '<th scope="row">' + esc(r.label || r.id) + '<br><span class="tiny muted">' + esc(r.id) + '</span></th>' +
+        '<td>' + esc(r.pillars.year || '—') + '</td>' +
+        '<td>' + esc(r.pillars.month || '—') + '</td>' +
+        '<td>' + esc(r.pillars.day || '—') + '</td>' +
+        '<td>' + esc(r.pillars.hour || '—') + '</td>' +
+        '<td>' + (ok ? '<span class="pass">PASS</span>' : '<span class="fail">FAIL</span>') +
+        (ok ? '' : '<div class="tiny">' + r.diffs.map(esc).join('<br>') + '</div>') + '</td>' +
+        '</tr>';
+    }
+    rows.innerHTML = html;
+    table.hidden = false;
+  } catch (e) {
+    summary.textContent = '对拍未完成';
+    status.className = 'status error';
+    status.textContent = (e && e.message) ? e.message : String(e);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+// 移动端视口验收：390x844 模拟，检查横向溢出与四柱网格可用性
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const PORT = 9341;
+const BASE = 'http://127.0.0.1:8089/web-try';
+const urls = ['/', '/try/', '/palm/', '/tests/parity.html'];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function main() {
+  const profile = path.join(process.argv[2] || '/tmp', 'chrome-webtry-mobile');
+  fs.rmSync(profile, { recursive: true, force: true });
+  const child = spawn(CHROME, [
+    '--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+    '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank',
+  ], { stdio: 'ignore' });
+
+  let version = null;
+  for (let i = 0; i < 60; i++) {
+    try { version = await (await fetch(`http://127.0.0.1:${PORT}/json/version`)).json(); break; }
+    catch (e) { await sleep(250); }
+  }
+  const ws = new WebSocket(version.webSocketDebuggerUrl);
+  let id = 0;
+  const pending = new Map();
+  const errors = [];
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  ws.onmessage = (m) => {
+    const msg = JSON.parse(m.data);
+    if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
+    else if (msg.method === 'Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails.text);
+    else if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') errors.push('console.error');
+  };
+  const send = (method, params, sessionId) => new Promise((res) => {
+    const mid = ++id;
+    pending.set(mid, res);
+    ws.send(JSON.stringify({ id: mid, method, params: params || {}, sessionId }));
+  });
+
+  const t = await send('Target.createTarget', { url: 'about:blank' });
+  const a = await send('Target.attachToTarget', { targetId: t.result.targetId, flatten: true });
+  const sid = a.result.sessionId;
+  await send('Page.enable', {}, sid);
+  await send('Network.enable', {}, sid);
+  await send('Network.setCacheDisabled', { cacheDisabled: true }, sid);
+  await send('Runtime.enable', {}, sid);
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
+  }, sid);
+
+  const out = [];
+  for (const u of urls) {
+    await send('Page.navigate', { url: BASE + u + '?v=' + Date.now() }, sid);
+    await sleep(2400);
+    const r = await send('Runtime.evaluate', {
+      expression: `(() => {
+        const doc = document.documentElement;
+        const g = document.getElementById('grid');
+        const cells = g ? [...g.querySelectorAll('.cell')] : [];
+        const bad = cells.filter(c => c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1).length;
+        return JSON.stringify({
+          scrollW: doc.scrollWidth, clientW: doc.clientWidth,
+          overflowX: doc.scrollWidth > doc.clientWidth,
+          gridW: g ? Math.round(g.getBoundingClientRect().width) : null,
+          cells: cells.length, overflowCells: bad,
+          cols: g ? getComputedStyle(g).gridTemplateColumns : null
+        });
+      })()`, returnByValue: true,
+    }, sid);
+    out.push({ url: u, ...JSON.parse(r.result.result.value) });
+  }
+  console.log(JSON.stringify({ viewport: '390x844 (DPR2)', results: out, errors }, null, 2));
+  ws.close();
+  child.kill();
+}
+main().catch((e) => { console.log(JSON.stringify({ fatal: String(e) })); process.exit(1); });

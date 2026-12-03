@@ -1,0 +1,1090 @@
+{
+  "schemaVersion": "1.3.0",
+  "ruleVersion": "r1",
+  "generatedNote": "单一来源规则库：web-try 与 Flutter app 均读取本文件，禁止另存裁剪子集。",
+  "count": {
+    "total": 60,
+    "bazi": 43,
+    "palm": 17
+  },
+  "rules": [
+    {
+      "ruleId": "BZ-WX-001",
+      "scope": "BAZI",
+      "title": "日主属木：以推进与延续为主线",
+      "condition": {
+        "dayMasterWuXing": "木"
+      },
+      "text": "日主属木，做事多从「把事做起来、让它继续长」的角度出发，偏好可延续的投入；遇到阻碍时倾向先自行消化，再决定是否表态。需要留意的是，长期投入与及时止损要用不同的判断标准。",
+      "evidence": "《渊海子平》以五行论日主性质，木主生发条达；子平诸家据此取日主性情之象",
+      "confidence": 0.68,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-WX-002",
+      "scope": "BAZI",
+      "title": "日主属火：以表达与提速为主线",
+      "condition": {
+        "dayMasterWuXing": "火"
+      },
+      "text": "日主属火，表达意愿与行动节奏偏快，习惯先把态度亮出来再补细节；在需要现场推进的场合更容易被看见。需要留意在信息不足时先给结论，后续返工成本会变高。",
+      "evidence": "《渊海子平》五行取象以火主炎上外显；通行子平法据以论日主性情",
+      "confidence": 0.68,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-WX-003",
+      "scope": "BAZI",
+      "title": "日主属土：以承接与落地为主线",
+      "condition": {
+        "dayMasterWuXing": "土"
+      },
+      "text": "日主属土，偏好稳定的承接与落地，对「谁负责、什么时候交」这类界定比较敏感；不轻易改主意，改之前通常已经想好退路。需要留意避免承揽过多本不属于自己的事务。",
+      "evidence": "《渊海子平》五行取象以土主承载稼穑；通行子平法据以论日主性情",
+      "confidence": 0.66,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-WX-004",
+      "scope": "BAZI",
+      "title": "日主属金：以取舍与边界为主线",
+      "condition": {
+        "dayMasterWuXing": "金"
+      },
+      "text": "日主属金，判断偏理性，重边界与取舍，习惯把复杂问题拆成可比较的几条；对模糊承诺的耐受度较低。需要留意表达过于直接时，对方接收到的可能只是态度而不是内容。",
+      "evidence": "《渊海子平》五行取象以金主收敛从革而成器；通行子平法据以论性情",
+      "confidence": 0.66,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-WX-005",
+      "scope": "BAZI",
+      "title": "日主属水：以观察与试探为主线",
+      "condition": {
+        "dayMasterWuXing": "水"
+      },
+      "text": "日主属水，观察多于表态，善于从多个角度试探可行性，适应环境变化的速度较快。需要留意想得足够多却不落成动作，容易停在评估阶段。",
+      "evidence": "《渊海子平》五行取象以水主润下流通；通行子平法据以论日主性情",
+      "confidence": 0.67,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YY-001",
+      "scope": "BAZI",
+      "title": "日主为阳干：外显取向",
+      "condition": {
+        "dayMasterYinYang": "阳"
+      },
+      "text": "日主为阳干，行事取向外显、主动，倾向先把位置争取下来再调整细节；在群体里更容易承担发起与推进的角色。需要留意「先答应再评估」带来的排期压力。",
+      "evidence": "《滴天髓》论天干阴阳，阳干主外显主动；通行子平法据以论行事取向",
+      "confidence": 0.6,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YY-002",
+      "scope": "BAZI",
+      "title": "日主为阴干：承接取向",
+      "condition": {
+        "dayMasterYinYang": "阴"
+      },
+      "text": "日主为阴干，行事取向偏内敛、细致，习惯先把条件摸清再决定投入多少；在协作中更容易成为把细节补齐的那个人。需要留意长期不表达立场，会被误读成没有意见。",
+      "evidence": "《滴天髓》论天干阴阳，阴干主内敛承接；通行子平法据以论行事取向",
+      "confidence": 0.6,
+      "tags": [
+        "性格",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-001",
+      "scope": "BAZI",
+      "title": "月令为子（仲冬）：蓄势与内收",
+      "condition": {
+        "monthZhi": "子"
+      },
+      "text": "月令为子，气候偏寒，行事节奏倾向于内收与蓄势：更愿意先把资源备齐再出手，不喜欢在没有余量的状态下推进。需要留意把「准备」拖成「不开始」。",
+      "evidence": "《子平真诠》以月令为提纲，子月属仲冬，气寒主收藏；此为月令取象通则",
+      "confidence": 0.64,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-002",
+      "scope": "BAZI",
+      "title": "月令为丑（季冬）：守成与收尾",
+      "condition": {
+        "monthZhi": "丑"
+      },
+      "text": "月令为丑，土气带湿寒，行事偏于守成与收尾，擅长把混乱的尾巴理干净再交出去。需要留意在需要快速转向的场合，反应速度会显得偏慢。",
+      "evidence": "《子平真诠》以月令为提纲，丑月属季冬，土湿气寒；此为月令取象通则",
+      "confidence": 0.62,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-003",
+      "scope": "BAZI",
+      "title": "月令为寅（孟春）：开局与试探",
+      "condition": {
+        "monthZhi": "寅"
+      },
+      "text": "月令为寅，生发之气初起，行事偏于开局与试探：愿意先做小规模尝试，有效果再放大。需要留意同时开出的头太多，收束时会吃力。",
+      "evidence": "《子平真诠》以月令为提纲，寅月属孟春，木气初生；此为月令取象通则",
+      "confidence": 0.64,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-004",
+      "scope": "BAZI",
+      "title": "月令为卯（仲春）：协同与关系",
+      "condition": {
+        "monthZhi": "卯"
+      },
+      "text": "月令为卯，木气条达，行事重关系与协同：习惯先把人际理顺再推进事务，直接对撞的意愿不高。需要留意回避冲突会把问题往后面堆。",
+      "evidence": "《子平真诠》以月令为提纲，卯月属仲春，木气条达；此为月令取象通则",
+      "confidence": 0.63,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-005",
+      "scope": "BAZI",
+      "title": "月令为辰（季春）：整合与过渡",
+      "condition": {
+        "monthZhi": "辰"
+      },
+      "text": "月令为辰，土中带湿，行事偏于整合与过渡：善于把前后两个阶段接起来，做衔接类的事比较顺手。需要留意立场容易随环境调整，别人不易判断你的定盘星。",
+      "evidence": "《子平真诠》以月令为提纲，辰月属季春，土湿含木之余；此为月令取象通则",
+      "confidence": 0.61,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-006",
+      "scope": "BAZI",
+      "title": "月令为巳（孟夏）：表现与提速",
+      "condition": {
+        "monthZhi": "巳"
+      },
+      "text": "月令为巳，火气渐旺，行事偏于表现与提速：习惯把节奏带快，喜欢看到即时反馈。需要留意在高速下细节容易被压缩，返工往往发生在收尾阶段。",
+      "evidence": "《子平真诠》以月令为提纲，巳月属孟夏，火气渐旺；此为月令取象通则",
+      "confidence": 0.63,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-007",
+      "scope": "BAZI",
+      "title": "月令为午（仲夏）：外放与争先",
+      "condition": {
+        "monthZhi": "午"
+      },
+      "text": "月令为午，火气最盛，行事偏于外放与争先：在竞争性的场合动力更足，愿意承担被看见的压力。需要留意耐性被消耗之后，决策更容易被情绪带走。",
+      "evidence": "《子平真诠》以月令为提纲，午月属仲夏，火气最盛；此为月令取象通则",
+      "confidence": 0.64,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-008",
+      "scope": "BAZI",
+      "title": "月令为未（季夏）：收敛与复盘",
+      "condition": {
+        "monthZhi": "未"
+      },
+      "text": "月令为未，土燥而带余热，行事偏于收敛与沉淀：愿意在一个阶段结束后做复盘再继续。需要留意复盘时间过长，会变成拖延下一步的借口。",
+      "evidence": "《子平真诠》以月令为提纲，未月属季夏，土燥含火之余；此为月令取象通则",
+      "confidence": 0.61,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-009",
+      "scope": "BAZI",
+      "title": "月令为申（孟秋）：规则与效率",
+      "condition": {
+        "monthZhi": "申"
+      },
+      "text": "月令为申，金气初起，行事偏于规则与效率：喜欢先把标准和口径定下来，再谈推进。需要留意标准定得过严时，团队整体成本会上升。",
+      "evidence": "《子平真诠》以月令为提纲，申月属孟秋，金气初起；此为月令取象通则",
+      "confidence": 0.62,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-010",
+      "scope": "BAZI",
+      "title": "月令为酉（仲秋）：精炼与筛选",
+      "condition": {
+        "monthZhi": "酉"
+      },
+      "text": "月令为酉，金气纯，行事偏于精炼与筛选：擅长做减法，愿意砍掉效率不高的环节。需要留意砍得过于干净，会把必要的缓冲一并去掉。",
+      "evidence": "《子平真诠》以月令为提纲，酉月属仲秋，金气纯；此为月令取象通则",
+      "confidence": 0.63,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-011",
+      "scope": "BAZI",
+      "title": "月令为戌（季秋）：守规与底线",
+      "condition": {
+        "monthZhi": "戌"
+      },
+      "text": "月令为戌，土燥含火之余，行事偏于守规矩与守住底线：对承诺看得比较重，不喜欢临时变卦。需要留意在明显需要变化时，仍先想着守住旧秩序。",
+      "evidence": "《子平真诠》以月令为提纲，戌月属季秋，土燥气收；此为月令取象通则",
+      "confidence": 0.61,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MZ-012",
+      "scope": "BAZI",
+      "title": "月令为亥（孟冬）：蓄力与观察",
+      "condition": {
+        "monthZhi": "亥"
+      },
+      "text": "月令为亥，水气渐旺，行事偏于蓄力与观察：习惯先看整体格局，再决定自己站哪个位置。需要留意迟迟不定角色，最后会被动地接受安排。",
+      "evidence": "《子平真诠》以月令为提纲，亥月属孟冬，水气渐旺；此为月令取象通则",
+      "confidence": 0.62,
+      "tags": [
+        "月令",
+        "节奏"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-001",
+      "scope": "BAZI",
+      "title": "月干为甲（阳木）：牵头倾向",
+      "condition": {
+        "monthGan": "甲"
+      },
+      "text": "月干为甲，外部呈现上更强调「把事立起来」：容易被推到牵头的位置，也愿意接下这个位置。需要留意牵头与包办之间只差一步。",
+      "evidence": "《三命通会》所论天干取象，甲为阳木，主生发条达；此为月干取象通则",
+      "confidence": 0.58,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-002",
+      "scope": "BAZI",
+      "title": "月干为乙（阴木）：柔韧适应",
+      "condition": {
+        "monthGan": "乙"
+      },
+      "text": "月干为乙，外部呈现偏柔韧与适应：擅长绕开正面冲突，用迂回方式达成目的。需要留意长期迁就，会慢慢被当成默认设定。",
+      "evidence": "《三命通会》所论天干取象，乙为阴木，主柔韧蔓生；此为月干取象通则",
+      "confidence": 0.57,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-003",
+      "scope": "BAZI",
+      "title": "月干为丙（阳火）：直给沟通",
+      "condition": {
+        "monthGan": "丙"
+      },
+      "text": "月干为丙，外部呈现偏明亮与直给：沟通时更愿意把话说在前面，不喜欢绕着讲。需要留意场合感不足时，同样的内容更容易伤到人。",
+      "evidence": "《三命通会》所论天干取象，丙为阳火，主光明外显；此为月干取象通则",
+      "confidence": 0.58,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-004",
+      "scope": "BAZI",
+      "title": "月干为丁（阴火）：细腻体察",
+      "condition": {
+        "monthGan": "丁"
+      },
+      "text": "月干为丁，外部呈现偏细腻与有温度：在意对方的感受和节奏，愿意为气氛多做一步。需要留意过度体察会消耗掉自己的判断。",
+      "evidence": "《三命通会》所论天干取象，丁为阴火，主温润内明；此为月干取象通则",
+      "confidence": 0.57,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-005",
+      "scope": "BAZI",
+      "title": "月干为戊（阳土）：承担形象",
+      "condition": {
+        "monthGan": "戊"
+      },
+      "text": "月干为戊，外部呈现偏厚重与承担：容易被当作「能兜住事的人」，也确实愿意兜。需要留意承担过多之后，自己会先没有余量。",
+      "evidence": "《三命通会》所论天干取象，戊为阳土，主厚重承载；此为月干取象通则",
+      "confidence": 0.58,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-006",
+      "scope": "BAZI",
+      "title": "月干为己（阴土）：务实包涵",
+      "condition": {
+        "monthGan": "己"
+      },
+      "text": "月干为己，外部呈现偏务实与包涵：善于处理细碎、需要耐心的落实工作。需要留意把琐事全部揽在自己身上，协作空间被压缩。",
+      "evidence": "《三命通会》所论天干取象，己为阴土，主含藏务实；此为月干取象通则",
+      "confidence": 0.56,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-007",
+      "scope": "BAZI",
+      "title": "月干为庚（阳金）：果断硬朗",
+      "condition": {
+        "monthGan": "庚"
+      },
+      "text": "月干为庚，外部呈现偏果断与硬朗：倾向于快速决断，不喜欢在模糊状态下停太久。需要留意决断之后的沟通成本，往往被低估。",
+      "evidence": "《三命通会》所论天干取象，庚为阳金，主刚健决断；此为月干取象通则",
+      "confidence": 0.58,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-008",
+      "scope": "BAZI",
+      "title": "月干为辛（阴金）：讲究精确",
+      "condition": {
+        "monthGan": "辛"
+      },
+      "text": "月干为辛，外部呈现偏讲究与精确：对质感和细节有明确要求，粗糙的交付比较难通过。需要留意同样的标准用在他人身上会形成压力。",
+      "evidence": "《三命通会》所论天干取象，辛为阴金，主精炼修饰；此为月干取象通则",
+      "confidence": 0.56,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-009",
+      "scope": "BAZI",
+      "title": "月干为壬（阳水）：流动外拓",
+      "condition": {
+        "monthGan": "壬"
+      },
+      "text": "月干为壬，外部呈现偏流动与外拓：愿意尝试新场景与新方法，不喜欢被固定流程框住。需要留意铺得太宽之后难以收束。",
+      "evidence": "《三命通会》所论天干取象，壬为阳水，主流通外拓；此为月干取象通则",
+      "confidence": 0.57,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-MG-010",
+      "scope": "BAZI",
+      "title": "月干为癸（阴水）：内敛敏锐",
+      "condition": {
+        "monthGan": "癸"
+      },
+      "text": "月干为癸，外部呈现偏内敛与敏锐：对氛围的变化察觉较快，常先感觉到不对再去找原因。需要留意把察觉到的当成已确认的。",
+      "evidence": "《三命通会》所论天干取象，癸为阴水，主润下内敛；此为月干取象通则",
+      "confidence": 0.56,
+      "tags": [
+        "月干",
+        "外显"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-DZ-001",
+      "scope": "BAZI",
+      "title": "日支为子：独处恢复",
+      "condition": {
+        "dayZhi": "子"
+      },
+      "text": "日支为子，在自己的空间里更依赖独处与思考来恢复精力，对「被打断」比较敏感。需要留意独处时间过长时，主动联络的意愿会明显下降。",
+      "evidence": "《滴天髓》论地支以子为水之正位，主静藏；通行子平法据以论内里取向",
+      "confidence": 0.6,
+      "tags": [
+        "内里",
+        "习惯"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-DZ-002",
+      "scope": "BAZI",
+      "title": "日支为午：热闹驱动",
+      "condition": {
+        "dayZhi": "午"
+      },
+      "text": "日支为午，在自己的空间里更需要热闹与流动，一个人待久了状态容易下滑。需要留意把忙碌当成充实，忽略了真正需要推进的事。",
+      "evidence": "《滴天髓》论地支以午为火之正位，主外扬；通行子平法据以论内里取向",
+      "confidence": 0.59,
+      "tags": [
+        "内里",
+        "习惯"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-DZ-003",
+      "scope": "BAZI",
+      "title": "日支为卯：秩序敏感",
+      "condition": {
+        "dayZhi": "卯"
+      },
+      "text": "日支为卯，在自己的空间里更看重整洁与秩序感，环境一乱判断也跟着乱。需要留意对细节的要求，容易转化成对他人的要求。",
+      "evidence": "《滴天髓》论地支以卯为木之正位，主条达；通行子平法据以论内里取向",
+      "confidence": 0.58,
+      "tags": [
+        "内里",
+        "习惯"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-DZ-004",
+      "scope": "BAZI",
+      "title": "日支为酉：收敛求稳",
+      "condition": {
+        "dayZhi": "酉"
+      },
+      "text": "日支为酉，在自己的空间里更讲求收敛与精致，偏好确定、稳妥的日常安排。需要留意对突发变动的耐受度偏低，需要预留缓冲。",
+      "evidence": "《滴天髓》论地支以酉为金之正位，主收敛；通行子平法据以论内里取向",
+      "confidence": 0.58,
+      "tags": [
+        "内里",
+        "习惯"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-DZ-005",
+      "scope": "BAZI",
+      "title": "日支为辰：储备余量",
+      "condition": {
+        "dayZhi": "辰"
+      },
+      "text": "日支为辰，在自己的空间里偏于整理与储备，习惯给东西和事情都留一部分余量。需要留意余量留得过多，本身会变成负担。",
+      "evidence": "《滴天髓》论地支辰为湿土之库，主蓄藏；通行子平法据以论内里取向",
+      "confidence": 0.57,
+      "tags": [
+        "内里",
+        "习惯"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-DZ-006",
+      "scope": "BAZI",
+      "title": "日支为戌：界限分明",
+      "condition": {
+        "dayZhi": "戌"
+      },
+      "text": "日支为戌，在自己的空间里偏于守序与界限，不喜欢他人越过自己的边界。需要留意边界感过强时，协作会变得费力。",
+      "evidence": "《滴天髓》论地支戌为燥土之库，主守御；通行子平法据以论内里取向",
+      "confidence": 0.57,
+      "tags": [
+        "内里",
+        "习惯"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-001",
+      "scope": "BAZI",
+      "title": "日主木生于寅月：得时开局",
+      "condition": {
+        "dayMasterWuXing": "木",
+        "monthZhi": "寅"
+      },
+      "text": "日主属木且生于寅月，木气得时，开局意愿明显强于常人：愿意先动手，再按结果修正方向。需要留意开局过多而收尾不足，把「起头」和「交付」分开计数会更清楚。",
+      "evidence": "《子平真诠》以月令提纲定日主得时与否，寅月木旺为本气得时之象",
+      "confidence": 0.74,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-002",
+      "scope": "BAZI",
+      "title": "日主火生于午月：得时外放",
+      "condition": {
+        "dayMasterWuXing": "火",
+        "monthZhi": "午"
+      },
+      "text": "日主属火且生于午月，火气当令，外显与推进的意愿都很强，容易在短周期里把节奏拉满。需要留意高强度之后的恢复安排，别把峰值当常态。",
+      "evidence": "《子平真诠》以月令提纲定日主得时与否，午月火旺为本气得时之象",
+      "confidence": 0.75,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-003",
+      "scope": "BAZI",
+      "title": "日主金生于申月：得时条理",
+      "condition": {
+        "dayMasterWuXing": "金",
+        "monthZhi": "申"
+      },
+      "text": "日主属金且生于申月，金气得令，处事偏条理与效率，倾向用规则减少摩擦。需要留意规则之外的例外，容易被系统性地漏掉。",
+      "evidence": "《子平真诠》以月令提纲定日主得时与否，申月金旺为本气得时之象",
+      "confidence": 0.74,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-004",
+      "scope": "BAZI",
+      "title": "日主水生于子月：得时蓄势",
+      "condition": {
+        "dayMasterWuXing": "水",
+        "monthZhi": "子"
+      },
+      "text": "日主属水且生于子月，水气当令，思考与试探的成分更重，习惯在行动前留出观察窗口。需要留意窗口留得太长，机会成本会慢慢累积。",
+      "evidence": "《子平真诠》以月令提纲定日主得时与否，子月水旺为本气得时之象",
+      "confidence": 0.74,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-005",
+      "scope": "BAZI",
+      "title": "日主土生于辰月：得时整合",
+      "condition": {
+        "dayMasterWuXing": "土",
+        "monthZhi": "辰"
+      },
+      "text": "日主属土且生于辰月，土气当令，承担与整合的意愿强，常常成为把多方拼在一起的人。需要留意被默认无限兜底，边界要提前说清。",
+      "evidence": "《子平真诠》以月令提纲定日主得时与否，辰月土旺为本气得时之象",
+      "confidence": 0.73,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-006",
+      "scope": "BAZI",
+      "title": "日主木生于酉月：内外牵制",
+      "condition": {
+        "dayMasterWuXing": "木",
+        "monthZhi": "酉"
+      },
+      "text": "日主属木而生于酉月，木遇秋金，外部要求与内在意愿常常互相牵制：表现上先按外部标准做，再找空间表达自己。需要留意长期压着不说，积累的是内耗而不是耐性。",
+      "evidence": "《子平真诠》论月令与日主之向背，酉月金旺而木不当令，为内外相持之象",
+      "confidence": 0.72,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-007",
+      "scope": "BAZI",
+      "title": "日主火生于子月：表达待时",
+      "condition": {
+        "dayMasterWuXing": "火",
+        "monthZhi": "子"
+      },
+      "text": "日主属火而生于子月，表达意愿与外部约束同时存在：常见表现是先观察环境，再决定要不要亮态度。需要留意观察过久会错过表达时机。",
+      "evidence": "《子平真诠》论月令与日主之向背，子月水旺而火不当令，为待时之象",
+      "confidence": 0.72,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-CB-008",
+      "scope": "BAZI",
+      "title": "日主金生于午月：判断受热",
+      "condition": {
+        "dayMasterWuXing": "金",
+        "monthZhi": "午"
+      },
+      "text": "日主属金而生于午月，判断力与氛围热度并存：在需要冷静筛选的场合，仍会被现场气氛带动。需要留意在情绪高点做出的决定，建议隔一天再确认。",
+      "evidence": "《子平真诠》论月令与日主之向背，午月火旺而金不当令，为受制之象",
+      "confidence": 0.71,
+      "tags": [
+        "组合",
+        "倾向"
+      ],
+      "severity": "CAUTION",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-SQ-001",
+      "scope": "PALM",
+      "title": "方形手：稳守与兑现",
+      "condition": {
+        "palmType": "SQUARE"
+      },
+      "text": "掌形方正、指节偏方，行事偏向把承诺做实，偏好清晰的分工与时间表；对临时改动需要一点缓冲。需要留意把「稳」变成「不动」。",
+      "evidence": "《麻衣神相》以掌形分五行之相，方正属土，主厚重守信；此为掌形取象通则",
+      "confidence": 0.7,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-SQ-002",
+      "scope": "PALM",
+      "title": "方形手：亲手落实",
+      "condition": {
+        "palmType": "SQUARE"
+      },
+      "text": "掌指比例偏实，动手与落实的意愿强，遇到具体问题愿意亲自处理，不太依赖口头交代。需要留意亲力亲为会挤压协作空间。",
+      "evidence": "《神相全编》所收掌形诸说，掌厚指实者主践行；此为掌形取象通则",
+      "confidence": 0.64,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-RT-001",
+      "scope": "PALM",
+      "title": "长方形手：先想后动",
+      "condition": {
+        "palmType": "RECTANGLE"
+      },
+      "text": "掌形偏长、手指偏长，思考先行：习惯把可能性在心里过一遍再行动，在复杂信息里更容易发现关联。需要留意评估久了，动作会往后延。",
+      "evidence": "《麻衣神相》以掌形分五行之相，长形属水，主流通善思；此为掌形取象通则",
+      "confidence": 0.69,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-RT-002",
+      "scope": "PALM",
+      "title": "长方形手：方法灵活",
+      "condition": {
+        "palmType": "RECTANGLE"
+      },
+      "text": "手掌偏窄长，对环境变化适应较快，愿意换方法解决问题，不执着于单一流程。需要留意频繁切换方法，会让积累变浅。",
+      "evidence": "《神相全编》所收掌形诸说，掌长指长者主变通；此为掌形取象通则",
+      "confidence": 0.63,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-RD-001",
+      "scope": "PALM",
+      "title": "圆形手：协调留余地",
+      "condition": {
+        "palmType": "ROUND"
+      },
+      "text": "掌形偏圆、指根饱满，待人多留余地，习惯先把关系理顺再谈事，直接对撞的意愿不高。需要留意回避冲突会让问题往后移。",
+      "evidence": "《麻衣神相》以掌形分五行之相，圆厚居水土之间，主包容；此为掌形取象通则",
+      "confidence": 0.68,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-RD-002",
+      "scope": "PALM",
+      "title": "圆形手：讲究节律",
+      "condition": {
+        "palmType": "ROUND"
+      },
+      "text": "掌肉偏厚，重视生活节律与舒适度，做事讲求可持续，不喜欢长期透支。需要留意舒适区扩大之后，推进动力会下降。",
+      "evidence": "《神相全编》所收掌形诸说，掌厚肉丰者主安舒；此为掌形取象通则",
+      "confidence": 0.62,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-OV-001",
+      "scope": "PALM",
+      "title": "椭圆形手：审美与呈现",
+      "condition": {
+        "palmType": "OVAL"
+      },
+      "text": "掌形修长、指尖偏圆，对形式与呈现敏感，倾向把想法做成看得见、拿得出手的东西。需要留意形式打磨挤占交付时间。",
+      "evidence": "《麻衣神相》以掌形分五行之相，修长属木，主条达有文；此为掌形取象通则",
+      "confidence": 0.68,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-OV-002",
+      "scope": "PALM",
+      "title": "椭圆形手：体察他人",
+      "condition": {
+        "palmType": "OVAL"
+      },
+      "text": "线条柔和，对他人情绪的变化察觉较快，沟通时会先照顾对方感受再表达自己。需要留意体察过多时，自己的立场会被稀释。",
+      "evidence": "《神相全编》所收掌形诸说，掌柔指圆者主和顺；此为掌形取象通则",
+      "confidence": 0.63,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-SP-001",
+      "scope": "PALM",
+      "title": "匙形手：驱动与开拓",
+      "condition": {
+        "palmType": "SPATULATE"
+      },
+      "text": "指尖宽于指根、掌根偏窄，行动驱动强，喜欢从零推动一件事并看到变化，耐得住前期的不确定。需要留意同时推进的事情数量。",
+      "evidence": "《神相全编》所收掌形诸说，指宽掌窄者属火，主外发开拓；此为掌形取象通则",
+      "confidence": 0.67,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-SP-002",
+      "scope": "PALM",
+      "title": "匙形手：热度与耐心",
+      "condition": {
+        "palmType": "SPATULATE"
+      },
+      "text": "掌形外张，容易在热度高时加速、热度降下来时放手，节奏起伏比较明显。需要留意给长期事项设置阶段节点，用节点替代热度。",
+      "evidence": "通行相法通则（无单一典籍出处）：火形之掌主奋发，其进锐者其退亦速",
+      "confidence": 0.62,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-KN-001",
+      "scope": "PALM",
+      "title": "结节手：分析求证",
+      "condition": {
+        "palmType": "KNOTTY"
+      },
+      "text": "指关节明显凸出、骨感强，偏好把问题拆到可验证的层面，对笼统的说辞耐受度低。需要留意求证过程会延长决策时间。",
+      "evidence": "《神相全编》所收指节骨相之说，节骨分明者主思虑细密；此为骨相取象通则",
+      "confidence": 0.67,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-KN-002",
+      "scope": "PALM",
+      "title": "结节手：主见与坚持",
+      "condition": {
+        "palmType": "KNOTTY"
+      },
+      "text": "骨节清晰，主见一旦形成不容易被说服，倾向按自己验证过的路径走。需要留意把「坚持」和「固执」分开看，定期校准依据。",
+      "evidence": "通行相法通则（无单一典籍出处）：骨相主志，节露者多主见而少随人",
+      "confidence": 0.62,
+      "tags": [
+        "掌形",
+        "倾向"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-GE-001",
+      "scope": "PALM",
+      "title": "手型只描述倾向，不承担结论",
+      "condition": {},
+      "text": "手型在传统相法里属于「形」的层面，用来描述倾向，不承担给出结论的功能；同一型的人在具体经历上差异很大。建议把条目当作自我核对的提词，而不是贴在身上的标签。",
+      "evidence": "通行相法通则（无单一典籍出处）：相法以形神并观，形为倾向、神为当下状态",
+      "confidence": 0.66,
+      "tags": [
+        "方法",
+        "口径"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-GE-002",
+      "scope": "PALM",
+      "title": "惯用手与先天后天之分",
+      "condition": {},
+      "text": "传统相法有「先天看左手、后天看右手」的通行说法，实操多以惯用手作为主要参考。你若左右手观感不同，说明后天习惯已经改变了呈现，这属于常见情况。",
+      "evidence": "通行相法通则（无单一典籍出处）：先天后天分看左右手，为相法通行做法",
+      "confidence": 0.62,
+      "tags": [
+        "方法",
+        "口径"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-GE-003",
+      "scope": "PALM",
+      "title": "观感会随阶段变化",
+      "condition": {},
+      "text": "手上的肉厚、指节粗细会随劳动、体重与年龄变化，观感不是固定量。同一个人隔几年再看，掌型判断出现偏移是正常的，不必把早期判断当成定论。",
+      "evidence": "通行相法通则（无单一典籍出处）：掌形随形体与作息而变，非固定之量",
+      "confidence": 0.64,
+      "tags": [
+        "方法",
+        "口径"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-GE-004",
+      "scope": "PALM",
+      "title": "混合型是常态",
+      "condition": {},
+      "text": "多数人并不严格落在六型中的某一型，常见的是两种特征并存。使用时取更接近的一型作为主参考，另一型作为补充观察即可，不必强求归类。",
+      "evidence": "通行相法通则（无单一典籍出处）：相形多兼，取近似之型为准，不取强分",
+      "confidence": 0.65,
+      "tags": [
+        "方法",
+        "口径"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "PS-GE-005",
+      "scope": "PALM",
+      "title": "与他型比较没有意义",
+      "condition": {},
+      "text": "手型的取象用于理解自己的行事习惯，不适合拿来比较优劣。不同型在协作中承担的角色不同，各有各的成本，也各有各的适配场景。",
+      "evidence": "通行相法通则（无单一典籍出处）：相法取象以自省为主，不论优劣高下",
+      "confidence": 0.63,
+      "tags": [
+        "方法",
+        "口径"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    }
+  ]
+}

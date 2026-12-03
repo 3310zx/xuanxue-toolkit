@@ -1,0 +1,27 @@
+/* 自动生成，请勿手改。来源：packages/core/lib/src/theme/wuxing_colors.dart（需求文档 §3.2） */
+/* 重新导出：cd packages/core && dart run tool/web_export.dart */
+:root {
+  --wx-wood: #2E7D46;
+  --wx-fire: #C0392B;
+  --wx-earth: #A67C00;
+  --wx-metal: #5F6B7A;
+  --wx-water: #1F4E79;
+}
+
+:root[data-theme="dark"] {
+  --wx-wood: #7BD98B;
+  --wx-fire: #FF7A6B;
+  --wx-earth: #E3B84A;
+  --wx-metal: #C3CBD6;
+  --wx-water: #6BB6EE;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --wx-wood: #7BD98B;
+    --wx-fire: #FF7A6B;
+    --wx-earth: #E3B84A;
+    --wx-metal: #C3CBD6;
+    --wx-water: #6BB6EE;
+  }
+}

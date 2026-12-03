@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玄学小工具包 · 静态试玩站（八字排盘 / 手型图鉴）</title>
+<meta name="description" content="原生 HTML/CSS/JS 的轻量玄学工具试玩站：八字四柱排盘支持真太阳时、晚子时双流派与历史夏令时扣减；另含六型掌型图鉴自选。全部计算在本地浏览器完成，不上传任何数据。">
+<meta name="keywords" content="八字排盘,四柱,真太阳时,晚子时,手型图鉴,娱乐向传统文化">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<!-- OG 使用相对值以便离线预览；站点上线后请把 og:url / og:image 补成上线后的绝对地址（不得填占位域名） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="玄学小工具包 · 静态试玩站">
+<meta property="og:description" content="八字四柱排盘（真太阳时 / 晚子时双流派 / 历史夏令时）+ 六型掌型图鉴。纯静态、本地计算、不上传数据。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "玄学小工具包 · 试玩站",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "description": "八字四柱排盘与六型掌型图鉴的纯静态试玩页，本地计算、不上传数据。",
+  "inLanguage": "zh-CN",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./">玄学<span>小工具包</span> · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="try/">八字排盘</a>
+      <a href="palm/">手型图鉴</a>
+      <a href="tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>不看广告也能算完的八字排盘</h1>
+  <p class="lede">纯静态页面、无框架、无构建步骤。排盘在你的浏览器里完成，出生信息不出本机；口径与 Flutter 版共用同一份配置与干支表。</p>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">两个试玩入口</h2>
+    <div class="card">
+      <h3 style="margin-top:0">八字四柱排盘</h3>
+      <p>公历/农历输入、城市经度真太阳时、晚子时 <code>ziStart</code> / <code>midnight</code> 双流派、1986–1991 中国大陆夏令时自动扣减。输出四柱网格、十神、藏干、纳音与五行分布。</p>
+      <p><a class="btn" href="try/" style="text-decoration:none;display:inline-block">进入排盘 →</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">手型图鉴（六型自选）</h3>
+      <p>方形 / 长方形 / 圆形 / 椭圆形 / 匙形 / 结节六型对照要点，手动选出最接近的一型。<strong>不做图像识别、不申请相机权限、不采集照片。</strong></p>
+      <p><a class="btn ghost" href="palm/" style="text-decoration:none;display:inline-block">查看图鉴 →</a></p>
+    </div>
+  </section>
+
+  <!-- AdSense 容器：仅预留位置与样式，publisher id / 广告位 id 未配置（严禁编造）。
+       上线后在此处填入 ca-pub-xxxx 与 data-ad-slot，并引入官方 adsbygoogle.js。 -->
+  <aside class="ad-slot" id="ad-slot-home" aria-label="广告位">
+    广告位（AdSense 预留）<br>待配置 publisher id 与广告位 id
+  </aside>
+
+  <section aria-labelledby="about">
+    <h2 id="about">这个站做了什么取舍</h2>
+    <div class="card">
+      <ul class="notice-list" style="font-size:14px">
+        <li><strong>首屏轻</strong>：HTML + CSS + 自身 JS 首屏关键资源 gzip 后约 10KB 量级；万年历库（约 103KB gzip）仅在点击排盘后懒加载。</li>
+        <li><strong>可被收录</strong>：语义化标题层级、description、OG、JSON-LD 齐备；页面内容不依赖 JS 才可见（标题与说明为静态文本）。</li>
+        <li><strong>口径可核</strong>：排盘结果与 Dart core 逐项对拍，14 组用例（含 3 组边界锚点）全量一致，见「口径校验」页。</li>
+        <li><strong>规则可溯</strong>：解读条目首行即 <code>ruleId</code>，并附出处（evidence）与置信度（confidence）；规则库共 60 条（八字 43 / 手相 17），与 App 读取同一份 <code>assets/rules.json</code>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>玄学小工具包 · 静态试玩站（原生 HTML/CSS/JS，无框架、无构建步骤）</p>
+    <p>全部计算在本地浏览器完成，不上传出生信息；主题偏好与掌型选择仅存于本机 localStorage。</p>
+  </div>
+</footer>
+
+<script src="assets/js/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手型图鉴 · 六型掌型自选 | 玄学小工具包试玩</title>
+<meta name="description" content="方形手（土型）、长方形手（水型）、圆形手（水土过渡）、椭圆形手（木型）、匙形手（火型）、结节手（木型）六型掌型对照要点，手动选出最接近的一型。不做图像识别、不申请相机、不采集照片。">
+<meta name="keywords" content="手型图鉴,掌型,方形手,长方形手,圆形手,椭圆形手,匙形手,结节手">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="手型图鉴 · 六型掌型自选">
+<meta property="og:description" content="六型掌型对照要点手动自选；不做图像识别、不采集照片，选择仅存本机。">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="手型图鉴 · 六型掌型自选">
+<meta name="twitter:description" content="六型掌型对照要点手动自选；不做图像识别、不采集照片，选择仅存本机。">
+<!-- 部署到 GitHub Pages 后，把 og:url / og:image 换成正式地址；本文件不写占位域名与占位图 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "手型图鉴 · 六型掌型自选",
+  "inLanguage": "zh-CN",
+  "description": "六型掌型对照要点与手动选择入口，不做图像识别、不采集照片。"
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学<span>小工具包</span> · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="../try/">八字排盘</a>
+      <a href="./">手型图鉴</a>
+      <a href="../tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>手型图鉴</h1>
+  <p class="lede">对照下面六型的形态要点，选出与你最接近的一型。首发版本只做手动选择，不做图像识别，也不需要在手机上装任何东西。</p>
+
+  <section aria-labelledby="pick">
+    <h2 id="pick">六型对照</h2>
+    <div class="palm-grid" id="palmTypes"></div>
+  </section>
+
+  <aside class="ad-slot" id="ad-slot-palm" aria-label="广告位">
+    广告位（AdSense 预留）<br>待配置 publisher id 与广告位 id
+  </aside>
+
+  <section aria-labelledby="res">
+    <h2 id="res">选择结果</h2>
+    <div class="card" id="palmResult"></div>
+    <p class="tiny" style="margin-top:8px"><a href="#" id="clearChoice">清除本机选择记录</a></p>
+  </section>
+
+  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，掌型分类只是一套便于自述的形态归类，不构成科学结论，也不构成医疗、投资、婚育等任何专业建议。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>本页不申请相机权限、不采集、不上传、不保存任何照片。</p>
+    <p>掌型枚举与 Flutter 版同源（<code>PalmType</code> 六型），解读条目待规则库接入后展示。</p>
+  </div>
+</footer>
+
+<script src="../assets/js/palm-types.js" defer></script>
+<script src="../assets/js/rules-config.js" defer></script>
+  <script src="../assets/js/rules.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script src="../assets/js/app-palm.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1763 @@
+{
+  "engineVersion": "1.3.1+lunar.1.7.9",
+  "schemaVersion": 3,
+  "generatedBy": "packages/core/tool/web_export.dart",
+  "note": "expected 段由 Dart core 真实计算所得，web-try 的 JS 引擎必须逐字段一致。",
+  "cases": [
+    {
+      "id": "anchor-1a",
+      "label": "锚点① 1990-12-15 23:30 上海 · 子初换日（ziStart）",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 15,
+        "hour": 23,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectPillars": "乙卯/丙子",
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "午",
+            "ganZhi": "庚午",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "正官",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "食神",
+              "偏财"
+            ],
+            "naYin": "路旁土"
+          },
+          "month": {
+            "gan": "戊",
+            "zhi": "子",
+            "ganZhi": "戊子",
+            "ganWuXing": "土",
+            "zhiWuXing": "水",
+            "shiShen": "正财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "霹雳火"
+          },
+          "day": {
+            "gan": "乙",
+            "zhi": "卯",
+            "ganZhi": "乙卯",
+            "ganWuXing": "木",
+            "zhiWuXing": "木",
+            "shiShen": "日主",
+            "hideGan": [
+              "乙"
+            ],
+            "hideShiShen": [
+              "比肩"
+            ],
+            "naYin": "大溪水"
+          },
+          "hour": {
+            "gan": "丙",
+            "zhi": "子",
+            "ganZhi": "丙子",
+            "ganWuXing": "火",
+            "zhiWuXing": "水",
+            "shiShen": "伤官",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "涧下水"
+          }
+        },
+        "dayMaster": {
+          "gan": "乙",
+          "wuXing": "木",
+          "yinYang": "阴"
+        },
+        "wuXingCount": {
+          "木": 2,
+          "火": 2,
+          "土": 1,
+          "金": 1,
+          "水": 2
+        },
+        "solarTime": {
+          "inputLocal": "1990-12-15T23:30:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1990-12-15T23:30:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "anchor-1b",
+      "label": "锚点① 1990-12-15 23:30 上海 · 午夜换日（midnight）",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 15,
+        "hour": 23,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectPillars": "甲寅/甲子",
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "午",
+            "ganZhi": "庚午",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "七杀",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "伤官",
+              "正财"
+            ],
+            "naYin": "路旁土"
+          },
+          "month": {
+            "gan": "戊",
+            "zhi": "子",
+            "ganZhi": "戊子",
+            "ganWuXing": "土",
+            "zhiWuXing": "水",
+            "shiShen": "偏财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "正印"
+            ],
+            "naYin": "霹雳火"
+          },
+          "day": {
+            "gan": "甲",
+            "zhi": "寅",
+            "ganZhi": "甲寅",
+            "ganWuXing": "木",
+            "zhiWuXing": "木",
+            "shiShen": "日主",
+            "hideGan": [
+              "甲",
+              "丙",
+              "戊"
+            ],
+            "hideShiShen": [
+              "比肩",
+              "食神",
+              "偏财"
+            ],
+            "naYin": "大溪水"
+          },
+          "hour": {
+            "gan": "甲",
+            "zhi": "子",
+            "ganZhi": "甲子",
+            "ganWuXing": "木",
+            "zhiWuXing": "水",
+            "shiShen": "比肩",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "正印"
+            ],
+            "naYin": "海中金"
+          }
+        },
+        "dayMaster": {
+          "gan": "甲",
+          "wuXing": "木",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 3,
+          "火": 1,
+          "土": 1,
+          "金": 1,
+          "水": 2
+        },
+        "solarTime": {
+          "inputLocal": "1990-12-15T23:30:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1990-12-15T23:30:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "anchor-2a",
+      "label": "锚点② 1990-12-16 00:30 上海 · ziStart",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 16,
+        "hour": 0,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectPillars": "乙卯/丙子",
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "午",
+            "ganZhi": "庚午",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "正官",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "食神",
+              "偏财"
+            ],
+            "naYin": "路旁土"
+          },
+          "month": {
+            "gan": "戊",
+            "zhi": "子",
+            "ganZhi": "戊子",
+            "ganWuXing": "土",
+            "zhiWuXing": "水",
+            "shiShen": "正财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "霹雳火"
+          },
+          "day": {
+            "gan": "乙",
+            "zhi": "卯",
+            "ganZhi": "乙卯",
+            "ganWuXing": "木",
+            "zhiWuXing": "木",
+            "shiShen": "日主",
+            "hideGan": [
+              "乙"
+            ],
+            "hideShiShen": [
+              "比肩"
+            ],
+            "naYin": "大溪水"
+          },
+          "hour": {
+            "gan": "丙",
+            "zhi": "子",
+            "ganZhi": "丙子",
+            "ganWuXing": "火",
+            "zhiWuXing": "水",
+            "shiShen": "伤官",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "涧下水"
+          }
+        },
+        "dayMaster": {
+          "gan": "乙",
+          "wuXing": "木",
+          "yinYang": "阴"
+        },
+        "wuXingCount": {
+          "木": 2,
+          "火": 2,
+          "土": 1,
+          "金": 1,
+          "水": 2
+        },
+        "solarTime": {
+          "inputLocal": "1990-12-16T00:30:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1990-12-16T00:30:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "anchor-2b",
+      "label": "锚点② 1990-12-16 00:30 上海 · midnight",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 16,
+        "hour": 0,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectPillars": "乙卯/丙子",
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "午",
+            "ganZhi": "庚午",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "正官",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "食神",
+              "偏财"
+            ],
+            "naYin": "路旁土"
+          },
+          "month": {
+            "gan": "戊",
+            "zhi": "子",
+            "ganZhi": "戊子",
+            "ganWuXing": "土",
+            "zhiWuXing": "水",
+            "shiShen": "正财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "霹雳火"
+          },
+          "day": {
+            "gan": "乙",
+            "zhi": "卯",
+            "ganZhi": "乙卯",
+            "ganWuXing": "木",
+            "zhiWuXing": "木",
+            "shiShen": "日主",
+            "hideGan": [
+              "乙"
+            ],
+            "hideShiShen": [
+              "比肩"
+            ],
+            "naYin": "大溪水"
+          },
+          "hour": {
+            "gan": "丙",
+            "zhi": "子",
+            "ganZhi": "丙子",
+            "ganWuXing": "火",
+            "zhiWuXing": "水",
+            "shiShen": "伤官",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "涧下水"
+          }
+        },
+        "dayMaster": {
+          "gan": "乙",
+          "wuXing": "木",
+          "yinYang": "阴"
+        },
+        "wuXingCount": {
+          "木": 2,
+          "火": 2,
+          "土": 1,
+          "金": 1,
+          "水": 2
+        },
+        "solarTime": {
+          "inputLocal": "1990-12-16T00:30:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1990-12-16T00:30:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "anchor-3",
+      "label": "锚点③ 1986-05-29 00:00 上海 · 夏令时扣减 + midnight",
+      "input": {
+        "calendar": "solar",
+        "year": 1986,
+        "month": 5,
+        "day": 29,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectPillars": "壬申/庚子",
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "丙",
+            "zhi": "寅",
+            "ganZhi": "丙寅",
+            "ganWuXing": "火",
+            "zhiWuXing": "木",
+            "shiShen": "偏财",
+            "hideGan": [
+              "甲",
+              "丙",
+              "戊"
+            ],
+            "hideShiShen": [
+              "食神",
+              "偏财",
+              "七杀"
+            ],
+            "naYin": "炉中火"
+          },
+          "month": {
+            "gan": "癸",
+            "zhi": "巳",
+            "ganZhi": "癸巳",
+            "ganWuXing": "水",
+            "zhiWuXing": "火",
+            "shiShen": "劫财",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "偏财",
+              "偏印",
+              "七杀"
+            ],
+            "naYin": "长流水"
+          },
+          "day": {
+            "gan": "壬",
+            "zhi": "申",
+            "ganZhi": "壬申",
+            "ganWuXing": "水",
+            "zhiWuXing": "金",
+            "shiShen": "日主",
+            "hideGan": [
+              "庚",
+              "壬",
+              "戊"
+            ],
+            "hideShiShen": [
+              "偏印",
+              "比肩",
+              "七杀"
+            ],
+            "naYin": "剑锋金"
+          },
+          "hour": {
+            "gan": "庚",
+            "zhi": "子",
+            "ganZhi": "庚子",
+            "ganWuXing": "金",
+            "zhiWuXing": "水",
+            "shiShen": "偏印",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "劫财"
+            ],
+            "naYin": "壁上土"
+          }
+        },
+        "dayMaster": {
+          "gan": "壬",
+          "wuXing": "水",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 1,
+          "火": 2,
+          "土": 0,
+          "金": 2,
+          "水": 3
+        },
+        "solarTime": {
+          "inputLocal": "1986-05-29T00:00:00+09:00",
+          "effectiveMode": "off",
+          "dstApplied": true,
+          "dstOffsetMinutes": 60,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1986-05-28T23:00:00+08:00",
+          "crossedDay": true,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "已按出生地时区扣减历史夏令时 60 分钟"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "dst-zistart",
+      "label": "夏令时同一时刻 · ziStart 对照",
+      "input": {
+        "calendar": "solar",
+        "year": 1986,
+        "month": 5,
+        "day": 29,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "丙",
+            "zhi": "寅",
+            "ganZhi": "丙寅",
+            "ganWuXing": "火",
+            "zhiWuXing": "木",
+            "shiShen": "正财",
+            "hideGan": [
+              "甲",
+              "丙",
+              "戊"
+            ],
+            "hideShiShen": [
+              "伤官",
+              "正财",
+              "正官"
+            ],
+            "naYin": "炉中火"
+          },
+          "month": {
+            "gan": "癸",
+            "zhi": "巳",
+            "ganZhi": "癸巳",
+            "ganWuXing": "水",
+            "zhiWuXing": "火",
+            "shiShen": "比肩",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "正财",
+              "正印",
+              "正官"
+            ],
+            "naYin": "长流水"
+          },
+          "day": {
+            "gan": "癸",
+            "zhi": "酉",
+            "ganZhi": "癸酉",
+            "ganWuXing": "水",
+            "zhiWuXing": "金",
+            "shiShen": "日主",
+            "hideGan": [
+              "辛"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "剑锋金"
+          },
+          "hour": {
+            "gan": "壬",
+            "zhi": "子",
+            "ganZhi": "壬子",
+            "ganWuXing": "水",
+            "zhiWuXing": "水",
+            "shiShen": "劫财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "比肩"
+            ],
+            "naYin": "桑柘木"
+          }
+        },
+        "dayMaster": {
+          "gan": "癸",
+          "wuXing": "水",
+          "yinYang": "阴"
+        },
+        "wuXingCount": {
+          "木": 1,
+          "火": 2,
+          "土": 0,
+          "金": 1,
+          "水": 4
+        },
+        "solarTime": {
+          "inputLocal": "1986-05-29T00:00:00+09:00",
+          "effectiveMode": "off",
+          "dstApplied": true,
+          "dstOffsetMinutes": 60,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1986-05-28T23:00:00+08:00",
+          "crossedDay": true,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "已按出生地时区扣减历史夏令时 60 分钟"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "dst-off",
+      "label": "夏令时关闭扣减 · midnight 对照",
+      "input": {
+        "calendar": "solar",
+        "year": 1986,
+        "month": 5,
+        "day": 29,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "midnight",
+        "applyHistoricalDst": false,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "丙",
+            "zhi": "寅",
+            "ganZhi": "丙寅",
+            "ganWuXing": "火",
+            "zhiWuXing": "木",
+            "shiShen": "正财",
+            "hideGan": [
+              "甲",
+              "丙",
+              "戊"
+            ],
+            "hideShiShen": [
+              "伤官",
+              "正财",
+              "正官"
+            ],
+            "naYin": "炉中火"
+          },
+          "month": {
+            "gan": "癸",
+            "zhi": "巳",
+            "ganZhi": "癸巳",
+            "ganWuXing": "水",
+            "zhiWuXing": "火",
+            "shiShen": "比肩",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "正财",
+              "正印",
+              "正官"
+            ],
+            "naYin": "长流水"
+          },
+          "day": {
+            "gan": "癸",
+            "zhi": "酉",
+            "ganZhi": "癸酉",
+            "ganWuXing": "水",
+            "zhiWuXing": "金",
+            "shiShen": "日主",
+            "hideGan": [
+              "辛"
+            ],
+            "hideShiShen": [
+              "偏印"
+            ],
+            "naYin": "剑锋金"
+          },
+          "hour": {
+            "gan": "壬",
+            "zhi": "子",
+            "ganZhi": "壬子",
+            "ganWuXing": "水",
+            "zhiWuXing": "水",
+            "shiShen": "劫财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "比肩"
+            ],
+            "naYin": "桑柘木"
+          }
+        },
+        "dayMaster": {
+          "gan": "癸",
+          "wuXing": "水",
+          "yinYang": "阴"
+        },
+        "wuXingCount": {
+          "木": 1,
+          "火": 2,
+          "土": 0,
+          "金": 1,
+          "水": 4
+        },
+        "solarTime": {
+          "inputLocal": "1986-05-29T00:00:00+09:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1986-05-29T00:00:00+09:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "检测到出生时刻处于夏令时区间，但按配置未扣减历史夏令时，按出生地墙钟时间排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "tst-shanghai",
+      "label": "真太阳时开启 1990-12-15 22:00 上海（经度 + 均时差校正跨日）",
+      "input": {
+        "calendar": "solar",
+        "year": 1990,
+        "month": 12,
+        "day": 15,
+        "hour": 22,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "on",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "午",
+            "ganZhi": "庚午",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "七杀",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "伤官",
+              "正财"
+            ],
+            "naYin": "路旁土"
+          },
+          "month": {
+            "gan": "戊",
+            "zhi": "子",
+            "ganZhi": "戊子",
+            "ganWuXing": "土",
+            "zhiWuXing": "水",
+            "shiShen": "偏财",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "正印"
+            ],
+            "naYin": "霹雳火"
+          },
+          "day": {
+            "gan": "甲",
+            "zhi": "寅",
+            "ganZhi": "甲寅",
+            "ganWuXing": "木",
+            "zhiWuXing": "木",
+            "shiShen": "日主",
+            "hideGan": [
+              "甲",
+              "丙",
+              "戊"
+            ],
+            "hideShiShen": [
+              "比肩",
+              "食神",
+              "偏财"
+            ],
+            "naYin": "大溪水"
+          },
+          "hour": {
+            "gan": "乙",
+            "zhi": "亥",
+            "ganZhi": "乙亥",
+            "ganWuXing": "木",
+            "zhiWuXing": "水",
+            "shiShen": "劫财",
+            "hideGan": [
+              "壬",
+              "甲"
+            ],
+            "hideShiShen": [
+              "偏印",
+              "比肩"
+            ],
+            "naYin": "山头火"
+          }
+        },
+        "dayMaster": {
+          "gan": "甲",
+          "wuXing": "木",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 3,
+          "火": 1,
+          "土": 1,
+          "金": 1,
+          "水": 2
+        },
+        "solarTime": {
+          "inputLocal": "1990-12-15T22:00:00+08:00",
+          "effectiveMode": "on",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 5.892,
+          "equationOfTimeMinutes": 4.178,
+          "totalCorrectionMinutes": 10.0,
+          "finalLocal": "1990-12-15T22:10:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "经度与均时差校正后 未跨日，校正合计 10.0 分钟"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "tst-urumqi",
+      "label": "真太阳时开启 2000-06-01 12:00 乌鲁木齐（经度差最大的城市）",
+      "input": {
+        "calendar": "solar",
+        "year": 2000,
+        "month": 6,
+        "day": 1,
+        "hour": 12,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "650100",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "on",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "辰",
+            "ganZhi": "庚辰",
+            "ganWuXing": "金",
+            "zhiWuXing": "土",
+            "shiShen": "比肩",
+            "hideGan": [
+              "戊",
+              "乙",
+              "癸"
+            ],
+            "hideShiShen": [
+              "偏印",
+              "正财",
+              "伤官"
+            ],
+            "naYin": "白蜡金"
+          },
+          "month": {
+            "gan": "辛",
+            "zhi": "巳",
+            "ganZhi": "辛巳",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "劫财",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "七杀",
+              "比肩",
+              "偏印"
+            ],
+            "naYin": "白蜡金"
+          },
+          "day": {
+            "gan": "庚",
+            "zhi": "寅",
+            "ganZhi": "庚寅",
+            "ganWuXing": "金",
+            "zhiWuXing": "木",
+            "shiShen": "日主",
+            "hideGan": [
+              "甲",
+              "丙",
+              "戊"
+            ],
+            "hideShiShen": [
+              "偏财",
+              "七杀",
+              "偏印"
+            ],
+            "naYin": "松柏木"
+          },
+          "hour": {
+            "gan": "辛",
+            "zhi": "巳",
+            "ganZhi": "辛巳",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "劫财",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "七杀",
+              "比肩",
+              "偏印"
+            ],
+            "naYin": "白蜡金"
+          }
+        },
+        "dayMaster": {
+          "gan": "庚",
+          "wuXing": "金",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 1,
+          "火": 2,
+          "土": 1,
+          "金": 4,
+          "水": 0
+        },
+        "solarTime": {
+          "inputLocal": "2000-06-01T12:00:00+08:00",
+          "effectiveMode": "on",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": -129.532,
+          "equationOfTimeMinutes": 2.205,
+          "totalCorrectionMinutes": -127.0,
+          "finalLocal": "2000-06-01T09:53:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "经度与均时差校正后 未跨日，校正合计 -127.0 分钟"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "tst-hk-dst",
+      "label": "香港历史夏令时 1975-07-15 12:00",
+      "input": {
+        "calendar": "solar",
+        "year": 1975,
+        "month": 7,
+        "day": 15,
+        "hour": 12,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "810000",
+        "timeZone": "Asia/Hong_Kong",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "乙",
+            "zhi": "卯",
+            "ganZhi": "乙卯",
+            "ganWuXing": "木",
+            "zhiWuXing": "木",
+            "shiShen": "伤官",
+            "hideGan": [
+              "乙"
+            ],
+            "hideShiShen": [
+              "伤官"
+            ],
+            "naYin": "大溪水"
+          },
+          "month": {
+            "gan": "癸",
+            "zhi": "未",
+            "ganZhi": "癸未",
+            "ganWuXing": "水",
+            "zhiWuXing": "土",
+            "shiShen": "劫财",
+            "hideGan": [
+              "己",
+              "丁",
+              "乙"
+            ],
+            "hideShiShen": [
+              "正官",
+              "正财",
+              "伤官"
+            ],
+            "naYin": "杨柳木"
+          },
+          "day": {
+            "gan": "壬",
+            "zhi": "戌",
+            "ganZhi": "壬戌",
+            "ganWuXing": "水",
+            "zhiWuXing": "土",
+            "shiShen": "日主",
+            "hideGan": [
+              "戊",
+              "辛",
+              "丁"
+            ],
+            "hideShiShen": [
+              "七杀",
+              "正印",
+              "正财"
+            ],
+            "naYin": "大海水"
+          },
+          "hour": {
+            "gan": "丙",
+            "zhi": "午",
+            "ganZhi": "丙午",
+            "ganWuXing": "火",
+            "zhiWuXing": "火",
+            "shiShen": "偏财",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "正财",
+              "正官"
+            ],
+            "naYin": "天河水"
+          }
+        },
+        "dayMaster": {
+          "gan": "壬",
+          "wuXing": "水",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 2,
+          "火": 2,
+          "土": 2,
+          "金": 0,
+          "水": 2
+        },
+        "solarTime": {
+          "inputLocal": "1975-07-15T12:00:00+09:00",
+          "effectiveMode": "off",
+          "dstApplied": true,
+          "dstOffsetMinutes": 60,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1975-07-15T11:00:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "已按出生地时区扣减历史夏令时 60 分钟"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "plain",
+      "label": "常规 2000-01-01 08:30 北京 · 未启用真太阳时",
+      "input": {
+        "calendar": "solar",
+        "year": 2000,
+        "month": 1,
+        "day": 1,
+        "hour": 8,
+        "minute": 30,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "己",
+            "zhi": "卯",
+            "ganZhi": "己卯",
+            "ganWuXing": "土",
+            "zhiWuXing": "木",
+            "shiShen": "劫财",
+            "hideGan": [
+              "乙"
+            ],
+            "hideShiShen": [
+              "正官"
+            ],
+            "naYin": "城头土"
+          },
+          "month": {
+            "gan": "丙",
+            "zhi": "子",
+            "ganZhi": "丙子",
+            "ganWuXing": "火",
+            "zhiWuXing": "水",
+            "shiShen": "偏印",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "正财"
+            ],
+            "naYin": "涧下水"
+          },
+          "day": {
+            "gan": "戊",
+            "zhi": "午",
+            "ganZhi": "戊午",
+            "ganWuXing": "土",
+            "zhiWuXing": "火",
+            "shiShen": "日主",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "正印",
+              "劫财"
+            ],
+            "naYin": "天上火"
+          },
+          "hour": {
+            "gan": "丙",
+            "zhi": "辰",
+            "ganZhi": "丙辰",
+            "ganWuXing": "火",
+            "zhiWuXing": "土",
+            "shiShen": "偏印",
+            "hideGan": [
+              "戊",
+              "乙",
+              "癸"
+            ],
+            "hideShiShen": [
+              "比肩",
+              "正官",
+              "正财"
+            ],
+            "naYin": "沙中土"
+          }
+        },
+        "dayMaster": {
+          "gan": "戊",
+          "wuXing": "土",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 1,
+          "火": 3,
+          "土": 3,
+          "金": 0,
+          "水": 1
+        },
+        "solarTime": {
+          "inputLocal": "2000-01-01T08:30:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "2000-01-01T08:30:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "hour-unknown",
+      "label": "时辰未知 1995-03-08 北京（时柱缺失）",
+      "input": {
+        "calendar": "solar",
+        "year": 1995,
+        "month": 3,
+        "day": 8,
+        "hour": 0,
+        "minute": 0,
+        "hourKnown": false,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "乙",
+            "zhi": "亥",
+            "ganZhi": "乙亥",
+            "ganWuXing": "木",
+            "zhiWuXing": "水",
+            "shiShen": "正官",
+            "hideGan": [
+              "壬",
+              "甲"
+            ],
+            "hideShiShen": [
+              "偏财",
+              "七杀"
+            ],
+            "naYin": "山头火"
+          },
+          "month": {
+            "gan": "己",
+            "zhi": "卯",
+            "ganZhi": "己卯",
+            "ganWuXing": "土",
+            "zhiWuXing": "木",
+            "shiShen": "劫财",
+            "hideGan": [
+              "乙"
+            ],
+            "hideShiShen": [
+              "正官"
+            ],
+            "naYin": "城头土"
+          },
+          "day": {
+            "gan": "戊",
+            "zhi": "戌",
+            "ganZhi": "戊戌",
+            "ganWuXing": "土",
+            "zhiWuXing": "土",
+            "shiShen": "日主",
+            "hideGan": [
+              "戊",
+              "辛",
+              "丁"
+            ],
+            "hideShiShen": [
+              "比肩",
+              "伤官",
+              "正印"
+            ],
+            "naYin": "平地木"
+          },
+          "hour": null
+        },
+        "dayMaster": {
+          "gan": "戊",
+          "wuXing": "土",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 2,
+          "火": 0,
+          "土": 3,
+          "金": 0,
+          "水": 1
+        },
+        "solarTime": {
+          "inputLocal": "1995-03-08T00:00:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1995-03-08T00:00:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "low",
+          "hourReliable": false
+        }
+      }
+    },
+    {
+      "id": "lunar-input",
+      "label": "农历输入 1990 年腊月初一 09:00 上海",
+      "input": {
+        "calendar": "lunar",
+        "year": 1990,
+        "month": 12,
+        "day": 1,
+        "hour": 9,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "310000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "庚",
+            "zhi": "午",
+            "ganZhi": "庚午",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "偏财",
+            "hideGan": [
+              "丁",
+              "己"
+            ],
+            "hideShiShen": [
+              "劫财",
+              "伤官"
+            ],
+            "naYin": "路旁土"
+          },
+          "month": {
+            "gan": "己",
+            "zhi": "丑",
+            "ganZhi": "己丑",
+            "ganWuXing": "土",
+            "zhiWuXing": "土",
+            "shiShen": "伤官",
+            "hideGan": [
+              "己",
+              "癸",
+              "辛"
+            ],
+            "hideShiShen": [
+              "伤官",
+              "正官",
+              "正财"
+            ],
+            "naYin": "霹雳火"
+          },
+          "day": {
+            "gan": "丙",
+            "zhi": "戌",
+            "ganZhi": "丙戌",
+            "ganWuXing": "火",
+            "zhiWuXing": "土",
+            "shiShen": "日主",
+            "hideGan": [
+              "戊",
+              "辛",
+              "丁"
+            ],
+            "hideShiShen": [
+              "食神",
+              "正财",
+              "劫财"
+            ],
+            "naYin": "屋上土"
+          },
+          "hour": {
+            "gan": "癸",
+            "zhi": "巳",
+            "ganZhi": "癸巳",
+            "ganWuXing": "水",
+            "zhiWuXing": "火",
+            "shiShen": "正官",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "比肩",
+              "偏财",
+              "食神"
+            ],
+            "naYin": "长流水"
+          }
+        },
+        "dayMaster": {
+          "gan": "丙",
+          "wuXing": "火",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 0,
+          "火": 3,
+          "土": 3,
+          "金": 1,
+          "水": 1
+        },
+        "solarTime": {
+          "inputLocal": "1991-01-16T09:00:00+08:00",
+          "effectiveMode": "off",
+          "dstApplied": false,
+          "dstOffsetMinutes": 0,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1991-01-16T09:00:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "未启用真太阳时，未做任何时差校正，按出生地标准时排盘"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    },
+    {
+      "id": "dst-taipei",
+      "label": "台北历史夏令时 1979-08-01 10:15",
+      "input": {
+        "calendar": "solar",
+        "year": 1979,
+        "month": 8,
+        "day": 1,
+        "hour": 10,
+        "minute": 15,
+        "hourKnown": true,
+        "cityId": "710000",
+        "timeZone": "Asia/Taipei",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expected": {
+        "pillars": {
+          "year": {
+            "gan": "己",
+            "zhi": "未",
+            "ganZhi": "己未",
+            "ganWuXing": "土",
+            "zhiWuXing": "土",
+            "shiShen": "正印",
+            "hideGan": [
+              "己",
+              "丁",
+              "乙"
+            ],
+            "hideShiShen": [
+              "正印",
+              "正官",
+              "正财"
+            ],
+            "naYin": "天上火"
+          },
+          "month": {
+            "gan": "辛",
+            "zhi": "未",
+            "ganZhi": "辛未",
+            "ganWuXing": "金",
+            "zhiWuXing": "土",
+            "shiShen": "劫财",
+            "hideGan": [
+              "己",
+              "丁",
+              "乙"
+            ],
+            "hideShiShen": [
+              "正印",
+              "正官",
+              "正财"
+            ],
+            "naYin": "路旁土"
+          },
+          "day": {
+            "gan": "庚",
+            "zhi": "子",
+            "ganZhi": "庚子",
+            "ganWuXing": "金",
+            "zhiWuXing": "水",
+            "shiShen": "日主",
+            "hideGan": [
+              "癸"
+            ],
+            "hideShiShen": [
+              "伤官"
+            ],
+            "naYin": "壁上土"
+          },
+          "hour": {
+            "gan": "辛",
+            "zhi": "巳",
+            "ganZhi": "辛巳",
+            "ganWuXing": "金",
+            "zhiWuXing": "火",
+            "shiShen": "劫财",
+            "hideGan": [
+              "丙",
+              "庚",
+              "戊"
+            ],
+            "hideShiShen": [
+              "七杀",
+              "比肩",
+              "偏印"
+            ],
+            "naYin": "白蜡金"
+          }
+        },
+        "dayMaster": {
+          "gan": "庚",
+          "wuXing": "金",
+          "yinYang": "阳"
+        },
+        "wuXingCount": {
+          "木": 0,
+          "火": 1,
+          "土": 3,
+          "金": 3,
+          "水": 1
+        },
+        "solarTime": {
+          "inputLocal": "1979-08-01T10:15:00+09:00",
+          "effectiveMode": "off",
+          "dstApplied": true,
+          "dstOffsetMinutes": 60,
+          "longitudeCorrectionMinutes": 0.0,
+          "equationOfTimeMinutes": 0.0,
+          "totalCorrectionMinutes": 0.0,
+          "finalLocal": "1979-08-01T09:15:00+08:00",
+          "crossedDay": false,
+          "applyToHourOnly": true,
+          "uncertain": false,
+          "note": "已按出生地时区扣减历史夏令时 60 分钟"
+        },
+        "certainty": {
+          "level": "high",
+          "hourReliable": true
+        }
+      }
+    }
+  ]
+}

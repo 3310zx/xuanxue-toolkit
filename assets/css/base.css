@@ -235,8 +235,8 @@ p { margin: 0 0 12px; }
 /* ---------- 五行分布 ---------- */
 .wx-bars { display: grid; gap: 8px; margin-top: 8px; }
 .wx-bar { display: grid; grid-template-columns: 2.2em 1fr 2.4em; align-items: center; gap: 10px; font-size: 13px; }
-.wx-bar .track { background: var(--surface-3); border-radius: 999px; height: 10px; overflow: hidden; }
-.wx-bar .fill { height: 100%; border-radius: 999px; }
+.wx-bar .track { display: block; background: var(--surface-3); border-radius: 999px; height: 10px; overflow: hidden; }
+.wx-bar .fill { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .25s ease; }
 .wx-bar .num { text-align: right; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
 
 /* ---------- 键值明细 ---------- */

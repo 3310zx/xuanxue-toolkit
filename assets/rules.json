@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.3.0",
-  "ruleVersion": "r1",
+  "ruleVersion": "r2",
   "generatedNote": "单一来源规则库：web-try 与 Flutter app 均读取本文件，禁止另存裁剪子集。",
   "count": {
-    "total": 60,
-    "bazi": 43,
+    "total": 84,
+    "bazi": 67,
     "palm": 17
   },
   "rules": [
@@ -135,6 +135,222 @@
       "version": "r1"
     },
     {
+      "ruleId": "BZ-YZ-001",
+      "scope": "BAZI",
+      "title": "年支为子（仲冬）：早年环境偏静",
+      "condition": {
+        "yearZhi": "子"
+      },
+      "text": "年支为子，属仲冬之气，早年环境倾向于安静内敛：在熟悉的小圈子里更容易建立安全感，对新环境的试探期偏长。需要留意把稳妥当成不尝试的理由。",
+      "evidence": "《三命通会》论年柱为根基，子属仲冬，气寒主收藏；此为年支取象通则",
+      "confidence": 0.5,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-002",
+      "scope": "BAZI",
+      "title": "年支为丑（季冬）：规矩与耐性",
+      "condition": {
+        "yearZhi": "丑"
+      },
+      "text": "年支为丑，为季冬湿土，早年环境多强调规矩与耐性：做事习惯慢工出细活，不容易被催促带偏。需要留意把忍耐当成默认接受。",
+      "evidence": "《三命通会》论年柱为根基，丑为季冬湿土，主蓄藏待发；此为年支取象通则",
+      "confidence": 0.51,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-003",
+      "scope": "BAZI",
+      "title": "年支为寅（孟春）：主动性的早显",
+      "condition": {
+        "yearZhi": "寅"
+      },
+      "text": "年支为寅，孟春生发，早年环境里常有「先动起来」的氛围：主动性显现得较早，也习惯在被鼓励尝试的状态下做事。需要留意同时开太多头。",
+      "evidence": "《三命通会》论年柱为根基，寅为孟春阳木，主生发条达；此为年支取象通则",
+      "confidence": 0.53,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-004",
+      "scope": "BAZI",
+      "title": "年支为卯（仲春）：对氛围敏感",
+      "condition": {
+        "yearZhi": "卯"
+      },
+      "text": "年支为卯，仲春之气，早年环境偏重感受与关系：对氛围变化敏感，往往先察觉人际温度再决定怎么表达。需要留意反复权衡导致话说不完整。",
+      "evidence": "《三命通会》论年柱为根基，卯为仲春阴木，主舒展而柔；此为年支取象通则",
+      "confidence": 0.52,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-005",
+      "scope": "BAZI",
+      "title": "年支为辰（季春）：常做缓冲带",
+      "condition": {
+        "yearZhi": "辰"
+      },
+      "text": "年支为辰，季春湿土，早年环境多与「过渡」有关：常在几件事之间来回协调，容易成为把场面接住的那个人。需要留意长期做缓冲而忽略自己的位置。",
+      "evidence": "《三命通会》论年柱为根基，辰为季春湿土，主承转收纳；此为年支取象通则",
+      "confidence": 0.5,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-006",
+      "scope": "BAZI",
+      "title": "年支为巳（孟夏）：短周期里得反馈",
+      "condition": {
+        "yearZhi": "巳"
+      },
+      "text": "年支为巳，孟夏火起，早年环境中节奏偏快：反应快、上手快，容易在短周期的事情里拿到正反馈。需要留意把快当成唯一标准。",
+      "evidence": "《三命通会》论年柱为根基，巳为孟夏火之初盛，主明快；此为年支取象通则",
+      "confidence": 0.52,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-007",
+      "scope": "BAZI",
+      "title": "年支为午（仲夏）：存在感较强",
+      "condition": {
+        "yearZhi": "午"
+      },
+      "text": "年支为午，仲夏火盛，早年环境里存在感较强：不太习惯待在人多的后排，被看见时动力更足。需要留意把外部反馈当成唯一燃料。",
+      "evidence": "《三命通会》论年柱为根基，午为仲夏火之极盛，主显扬；此为年支取象通则",
+      "confidence": 0.51,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-008",
+      "scope": "BAZI",
+      "title": "年支为未（季夏）：重次序与归属",
+      "condition": {
+        "yearZhi": "未"
+      },
+      "text": "年支为未，季夏燥土，早年环境重次序与归属：对「该谁来做」比较在意，也愿意承担分内之事。需要留意把界限守得过紧。",
+      "evidence": "《三命通会》论年柱为根基，未为季夏燥土，主蓄养有序；此为年支取象通则",
+      "confidence": 0.49,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-009",
+      "scope": "BAZI",
+      "title": "年支为申（孟秋）：要有明确标准",
+      "condition": {
+        "yearZhi": "申"
+      },
+      "text": "年支为申，孟秋金气，早年环境偏重效率与章法：喜欢有明确标准的事，遇到模糊的要求容易先停下来确认。需要留意把标准当成对人的评价。",
+      "evidence": "《三命通会》论年柱为根基，申为孟秋金气初肃，主裁断；此为年支取象通则",
+      "confidence": 0.53,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-010",
+      "scope": "BAZI",
+      "title": "年支为酉（仲秋）：注重细节与体面",
+      "condition": {
+        "yearZhi": "酉"
+      },
+      "text": "年支为酉，仲秋金锐，早年环境注重细节与体面：对质感、边界、分寸比较敏感，也愿意在这些地方花功夫。需要留意过度修饰带来的额外消耗。",
+      "evidence": "《三命通会》论年柱为根基，酉为仲秋金气精纯，主修整；此为年支取象通则",
+      "confidence": 0.51,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-011",
+      "scope": "BAZI",
+      "title": "年支为戌（季秋）：认下的事做到底",
+      "condition": {
+        "yearZhi": "戌"
+      },
+      "text": "年支为戌，季秋燥土，早年环境多与「坚持」有关：认下的事情倾向做到底，中途改道会明显不适。需要留意沉没成本影响判断。",
+      "evidence": "《三命通会》论年柱为根基，戌为季秋燥土，主收束守成；此为年支取象通则",
+      "confidence": 0.5,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-YZ-012",
+      "scope": "BAZI",
+      "title": "年支为亥（孟冬）：内里流动",
+      "condition": {
+        "yearZhi": "亥"
+      },
+      "text": "年支为亥，孟冬水旺，早年环境偏安静而内里流动：想法与观察都多，表达输出常滞后于内心。需要留意只输入不输出。",
+      "evidence": "《三命通会》论年柱为根基，亥为孟冬水旺，主潜藏含纳；此为年支取象通则",
+      "confidence": 0.49,
+      "tags": [
+        "年支",
+        "背景"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
       "ruleId": "BZ-MZ-001",
       "scope": "BAZI",
       "title": "月令为子（仲冬）：蓄势与内收",
@@ -149,7 +365,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -167,7 +383,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -185,7 +401,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -203,7 +419,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -221,7 +437,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -239,7 +455,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -257,7 +473,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -275,7 +491,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -293,7 +509,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -311,7 +527,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -329,7 +545,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -347,7 +563,7 @@
         "节奏"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -365,7 +581,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -383,7 +599,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -401,7 +617,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -419,7 +635,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -437,7 +653,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -455,7 +671,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -473,7 +689,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -491,7 +707,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -509,7 +725,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -527,7 +743,7 @@
         "外显"
       ],
       "severity": "NEUTRAL",
-      "tier": "PAID",
+      "tier": "FREE",
       "version": "r1"
     },
     {
@@ -636,6 +852,222 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-001",
+      "scope": "BAZI",
+      "title": "时支为子（仲冬）：关起门来推进",
+      "condition": {
+        "hourZhi": "子"
+      },
+      "text": "时支为子，属仲冬收藏之时，做事落点偏「关起门来推进」：在低干扰状态下更顺。需要留意把该沟通的事也留在了独处里。",
+      "evidence": "《三命通会》论时柱为归宿，子为仲冬，气寒主收藏；此为时支取象通则",
+      "confidence": 0.56,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-002",
+      "scope": "BAZI",
+      "title": "时支为丑（季冬）：收尾慢而稳",
+      "condition": {
+        "hourZhi": "丑"
+      },
+      "text": "时支为丑，季冬湿土，收尾偏慢偏稳：习惯把事情做到能交出去才肯停手。需要留意收尾标准过严导致迟迟不交付。",
+      "evidence": "《三命通会》论时柱为归宿，丑为季冬湿土，主蓄藏守尾；此为时支取象通则",
+      "confidence": 0.55,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-003",
+      "scope": "BAZI",
+      "title": "时支为寅（孟春）：做完就想下一件",
+      "condition": {
+        "hourZhi": "寅"
+      },
+      "text": "时支为寅，孟春生发，落点偏「重新开局」：一件事收尾后容易立刻想到下一件，休息感偏弱。需要留意节奏里缺少停点。",
+      "evidence": "《三命通会》论时柱为归宿，寅为孟春阳木，主发端再起；此为时支取象通则",
+      "confidence": 0.58,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-004",
+      "scope": "BAZI",
+      "title": "时支为卯（仲春）：要一起做的人认可",
+      "condition": {
+        "hourZhi": "卯"
+      },
+      "text": "时支为卯，仲春之气，落点偏关系与协作：成果更希望被一起做事的人认可。需要留意把他人评价当成唯一验收。",
+      "evidence": "《三命通会》论时柱为归宿，卯为仲春阴木，主舒展亲和；此为时支取象通则",
+      "confidence": 0.56,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-005",
+      "scope": "BAZI",
+      "title": "时支为辰（季春）：擅长整合",
+      "condition": {
+        "hourZhi": "辰"
+      },
+      "text": "时支为辰，季春湿土，落点在「整合」：擅长把散乱的信息拼成可用的东西。需要留意整合过头变成拖延结论。",
+      "evidence": "《三命通会》论时柱为归宿，辰为季春湿土，主承转合拢；此为时支取象通则",
+      "confidence": 0.54,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-006",
+      "scope": "BAZI",
+      "title": "时支为巳（孟夏）：高点一次推进",
+      "condition": {
+        "hourZhi": "巳"
+      },
+      "text": "时支为巳，孟夏火起，落点偏快节奏收束：喜欢在状态高点一次推进到位。需要留意高点过后接不上力。",
+      "evidence": "《三命通会》论时柱为归宿，巳为孟夏火之初盛，主迅捷；此为时支取象通则",
+      "confidence": 0.55,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-007",
+      "scope": "BAZI",
+      "title": "时支为午（仲夏）：愿意公开呈现",
+      "condition": {
+        "hourZhi": "午"
+      },
+      "text": "时支为午，仲夏火盛，落点偏「被看见」：完成的成果更愿意公开呈现。需要留意呈现欲盖过完成度。",
+      "evidence": "《三命通会》论时柱为归宿，午为仲夏火之极盛，主显扬；此为时支取象通则",
+      "confidence": 0.55,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-008",
+      "scope": "BAZI",
+      "title": "时支为未（季夏）：倾向守成",
+      "condition": {
+        "hourZhi": "未"
+      },
+      "text": "时支为未，季夏燥土，落点偏守成：更愿意维护既有秩序，对改动的容忍度偏低。需要留意把维护当成不能变。",
+      "evidence": "《三命通会》论时柱为归宿，未为季夏燥土，主蓄养固守；此为时支取象通则",
+      "confidence": 0.53,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-009",
+      "scope": "BAZI",
+      "title": "时支为申（孟秋）：留下一套方法",
+      "condition": {
+        "hourZhi": "申"
+      },
+      "text": "时支为申，孟秋金气，落点偏「定标准」：结束时倾向留下一套可复用的方法。需要留意方法先于场景。",
+      "evidence": "《三命通会》论时柱为归宿，申为孟秋金气初肃，主裁断成规；此为时支取象通则",
+      "confidence": 0.57,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-010",
+      "scope": "BAZI",
+      "title": "时支为酉（仲秋）：精修到底",
+      "condition": {
+        "hourZhi": "酉"
+      },
+      "text": "时支为酉，仲秋金锐，落点偏精修：对最终形态的完成度要求高。需要留意细节消耗掉整体判断。",
+      "evidence": "《三命通会》论时柱为归宿，酉为仲秋金气精纯，主修饰定形；此为时支取象通则",
+      "confidence": 0.55,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-011",
+      "scope": "BAZI",
+      "title": "时支为戌（季秋）：归档留后手",
+      "condition": {
+        "hourZhi": "戌"
+      },
+      "text": "时支为戌，季秋燥土，落点偏「收进保险柜」：习惯把成果归档、留后手。需要留意留存过多反而难调用。",
+      "evidence": "《三命通会》论时柱为归宿，戌为季秋燥土，主收束固藏；此为时支取象通则",
+      "confidence": 0.54,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
+      "version": "r1"
+    },
+    {
+      "ruleId": "BZ-SZ-012",
+      "scope": "BAZI",
+      "title": "时支为亥（孟冬）：先消化再决定",
+      "condition": {
+        "hourZhi": "亥"
+      },
+      "text": "时支为亥，孟冬水旺，落点在休整与复盘：结束之后倾向先消化再决定下一步。需要留意消化停在情绪层面。",
+      "evidence": "《三命通会》论时柱为归宿，亥为孟冬水旺，主潜藏归息；此为时支取象通则",
+      "confidence": 0.53,
+      "tags": [
+        "时支",
+        "落点"
+      ],
+      "severity": "NEUTRAL",
+      "tier": "FREE",
       "version": "r1"
     },
     {

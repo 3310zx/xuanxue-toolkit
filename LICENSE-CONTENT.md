@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: c246678a38a94bf2e839f4ad8865f533_bb807564ef1811f1a20652540072b1e8
+    ReservedCode1: YgZxwmR587GGLqzm3ylNMnUmi195hLeJyHJt9cq/ZXQoPGy53nEmWcRy4iS+CW9yK8dBMwOUMM+PgnfW9Jwve8vISGvGQ0EZ7e4Zko7EJU1DAzYiTNBNWxpJgQo7HFjBfLPgbXr2jOQu6xGbjy49JDRcV8ZErIY7uHJSvIgOgsvxkSNoYZ/YwqUWMmM=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: c246678a38a94bf2e839f4ad8865f533_bb807564ef1811f1a20652540072b1e8
+    ReservedCode2: YgZxwmR587GGLqzm3ylNMnUmi195hLeJyHJt9cq/ZXQoPGy53nEmWcRy4iS+CW9yK8dBMwOUMM+PgnfW9Jwve8vISGvGQ0EZ7e4Zko7EJU1DAzYiTNBNWxpJgQo7HFjBfLPgbXr2jOQu6xGbjy49JDRcV8ZErIY7uHJSvIgOgsvxkSNoYZ/YwqUWMmM=
+---
+
 # 内容许可（Content License）
 
 本仓库中的**代码**（HTML / CSS / JavaScript / Dart / 构建脚本等）采用 [MIT License](./LICENSE)。
@@ -30,3 +41,4 @@
 ## 免责
 
 本站为娱乐向传统文化解读工具，规则内容整理自公开典籍，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议。
+*（内容由AI生成，仅供参考）*

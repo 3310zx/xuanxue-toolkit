@@ -1,15 +1,15 @@
 // assets/js/rules.js
-// 规则解读库加载器 + 匹配器。规则库单一来源为工程根 assets/rules.json（同一份 60 条），
+// 规则解读库加载器 + 匹配器。规则库单一来源为工程根 assets/rules.json（同一份 84 条），
 // 严禁为 Web 另存裁剪版；此处只做「按 platforms 字段过滤」与「按 condition 匹配」，
 // 不做任何内容改写。匹配语义与 packages/core 的 RuleEngine 严格对齐：
 //   - 条件为「与」关系，任一字段不等即不命中；
 //   - PALM 条目 condition 为空表表示「全型通用」（选中任意掌型即命中）；
 //   - 命中排序固定 confidence 降序 + ruleId 升序；
-//   - 免费额度默认 3 条（§7.4），按 confidence 降序切分。
+//   - 免费额度兜底 12 条，按 confidence 降序切分；FREE tier 池已扩至 34 条，实际不触发。
 (function (root) {
   'use strict';
 
-  const conf = root.XuanxueRulesConfig || { enabled: false, paths: ['../assets/rules.json'], expectedTotal: 60 };
+  const conf = root.XuanxueRulesConfig || { enabled: false, paths: ['../assets/rules.json'], expectedTotal: 84 };
   /**
    * 规则库路径解析。
    * 规则库位于工程根（web-try 的上一级）的 assets/rules.json，只此一份。
@@ -54,7 +54,9 @@
 
   const CANDIDATES = resolveCandidates();
   const STATUS = { READY: 'ready', PENDING: 'pending', INVALID: 'invalid' };
-  const FREE_QUOTA = typeof conf.freeQuota === 'number' ? conf.freeQuota : 3;
+  const FREE_QUOTA = typeof conf.freeQuota === 'number' ? conf.freeQuota : 12;
+  const SUMMARY_MAX = 40;
+  const SENTENCE_END = /[。！？；…!?;]/;
 
   const BAZI_KEYS = [
     'yearGan',
@@ -291,6 +293,21 @@
     return hits;
   }
 
+  /** 锁定项摘要：取首个句末标点前的首句，最长 40 字，超出加省略号。 */
+  function summary(text) {
+    const raw = typeof text === 'string' ? text.trim() : '';
+    if (!raw) {
+      return '';
+    }
+    const at = raw.search(SENTENCE_END);
+    const first = at >= 0 ? raw.slice(0, at + 1) : raw;
+    const chars = Array.from(first);
+    if (chars.length > SUMMARY_MAX) {
+      return chars.slice(0, SUMMARY_MAX).join('') + '…';
+    }
+    return first;
+  }
+
   /** 按免费额度切分：免费额度内展示全文，其余进入待解锁。 */
   function evaluate(state, options) {
     const opts = options || {};
@@ -320,6 +337,8 @@
     baziFacts,
     match,
     evaluate,
+    summary,
+    SUMMARY_MAX,
     FREE_QUOTA,
     CANDIDATES,
     expectedTotal: conf.expectedTotal,

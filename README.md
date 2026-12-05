@@ -77,7 +77,7 @@ python3 -m http.server 8089 --bind 127.0.0.1
 | 五行色（浅/深） | `packages/core/lib/src/theme/wuxing_colors.dart` | `dart run tool/web_export.dart` |
 | 城市经纬度与时区 | `packages/core/lib/src/data/city_table.dart` | 同上 |
 | 对拍基线 | `BaziEngine.compute` 真实结果 | 同上 |
-| 规则解读库 | 工程根 `assets/rules.json`（60 条：BAZI 43 / PALM 17） | 人工按典籍/通行通则撰写，`dart run tool/validate_rules.dart --strict --require-file` 校验 |
+| 规则解读库 | 工程根 `assets/rules.json`（84 条：BAZI 67 / PALM 17） | 人工按典籍/通行通则撰写，`dart run tool/validate_rules.dart --strict --require-file` 校验 |
 
 重新生成前端 token 与基线：
 
@@ -125,22 +125,23 @@ node tests/check-rules-ui.js   # 真点排盘 / 真选掌型，读回解读区�
 当前实测结果：
 
 - 对拍 14/14 一致（含 4 组锚点用例），引擎版本与 Dart core 相同。
-- 规则匹配对拍 PASSED：规则库 `{"total":60,"bazi":43,"palm":17,"free":12}`，六型各命中 7 条（专属 2 + 通用 5）、其中免费 3 条，与 Dart `RuleEngine.evaluate` 逐例一致。
-- 解读区实测 PASSED：排盘页命中 5 条并渲染 `BZ-WX-002` 等 ruleId + 出处 + 置信度；掌型页命中 7 条并渲染 `PS-GE-001` 等；两页均无「待接入」字样。
+- 规则匹配对拍 PASSED：规则库 `{"total":60,"bazi":43,"palm":17,"free":34}`（方案 A：月支 12 + 月干 10 由 PAID 降为 FREE），六型各命中 7 条（专属 2 + 通用 5）、其中 FREE 5 条全部免费展示；八字 14 组对拍每例免费 4 条（日主五行 + 日主阴阳 + 月支 + 月干），与 Dart `RuleEngine.evaluate` 逐例一致。
+- 解读区实测 PASSED（方案 A 生效后）：排盘页命中 5 条（免费 4 / 锁定 1），掌型页命中 7 条（免费 5 / 锁定 2）；页面统计行按实际结果输出「本次命中 N 条，其中免费展示 X 条、待解锁 Y 条」，不再出现固定的「免费额度 12 条」；锁定项均只显示标题 +「待解锁」+ 首句摘要，锁定区内无「出处」、无占位空话；两页均无「待接入」字样。
 - 四页控制台 0 报错，无任何外部网络请求（lunar 为本地 vendor）。
 - 首屏关键资源 gzip：首页 8.1 KB、排盘页 31.7 KB、图鉴页 14.7 KB、校验页 26.2 KB，均远低于 100 KB 预算；lunar 426.4 KB（gzip 109.4 KB）为懒加载，不计入首屏；规则库 38.8 KB（gzip 8.6 KB）为运行时异步加载，同样不计入首屏。
 - 移动端 390×844 无横向溢出，四柱网格保持 4 等分不裁切。
 
 ## 7. 规则库接入
 
-规则库为工程根 `assets/rules.json`，首发 60 条（BAZI 43 / PALM 17），Web 与 Flutter App 读的是**同一个物理文件**，不存在 Web 专用副本或裁剪子集。
+规则库为工程根 `assets/rules.json`，当前 84 条（BAZI 67 / PALM 17），Web 与 Flutter App 读的是**同一个物理文件**，不存在 Web 专用副本或裁剪子集。
 
-- 加载：`assets/js/rules.js` 以脚本自身 URL 反推站点根，再取 `../assets/rules.json`，因此首页、`try/`、`palm/` 三个层级都能命中同一文件（实测请求落在 `/assets/rules.json`）；`rules-config.js` 中 `enabled: true`、`expectedTotal: 60 / expectedBazi: 43 / expectedPalm: 17` 作为结构自检。
+- 加载：`assets/js/rules.js` 以脚本自身 URL 反推站点根，再取 `../assets/rules.json`，因此首页、`try/`、`palm/` 三个层级都能命中同一文件（实测请求落在 `/assets/rules.json`）；`rules-config.js` 中 `enabled: true`、`expectedTotal: 84 / expectedBazi: 67 / expectedPalm: 17` 作为结构自检。
 - 体积：`assets/rules.json` 38.8 KB、gzip 8.6 KB，异步加载不阻塞首屏。
 - 匹配：`Rules.evaluate(input, {chart} | {palmType})` 按 `scope` 与 `condition` 逐条求值，PALM 通用条目（`condition` 为空）对任一掌型生效；草稿排序与 Dart `RuleEngine` 一致（confidence 降序、ruleId 升序）。
-- 展示：命中条目直接渲染 `ruleId`、标题、正文、出处（evidence）、置信度百分比（confidence）与命中依据（matchedBy）；免费额度按 §7.4 取 confidence 前 3 条，其余标记「解锁后可见完整解读与出处」。
+- 展示：命中条目渲染 `ruleId`、标题、置信度百分比（confidence）与命中依据（matchedBy）；分层按规则库 `tier` 决定——FREE 条目渲染正文（text）与出处（evidence），PAID 条目锁定；`rules-config.js` 的 `freeQuota: 12` 仅作兜底上限（FREE 池 34 条、单次命中最多 5 条，实际不触发）；锁定条目标题保留并加「待解锁」角标，正文只显示 `Rules.summary(text)` 生成的首句摘要（首个句末标点截断、最长 40 字、超出加省略号），不下发全文与出处。
+- 分层现状（v1.3 方案 C）：84 条中 FREE 58 条 / PAID 26 条。八字 67 条内 FREE 53 条（日主五行 5 + 日主阴阳 2 + 月支 12 + 月干 10 + 年支 12 + 时支 12）、PAID 14 条；手相 17 条内 FREE 5 条、PAID 12 条。年支、月支、时支均为单维条件规则且各自 12 支全覆盖，日主阴阳 2 条与日主五行 5 条必中，因此任意有效四柱都能命中 6 条 FREE（未填时辰时为 5 条，12 条时支规则不命中）。
 - 出处：`evidence` 只引用真实典籍（《渊海子平》《三命通会》《滴天髓》《子平真诠》《麻衣神相》《神相全编》《相理衡真》，最多到「书名·篇/卷/类」），无法可靠归属时写「通行子平法通则（无单一典籍出处）」/「通行相法通则（无单一典籍出处）」并下调 confidence；不写逐字原文、页码、版本与作者生卒。
-- 对拍：`node tests/rules-match.js` 校验 60/43/17 计数、六型各命中 7 条（专属 2 + 通用 5）、免费额度 3 条，并与 `tests/rules-expected.json`（由 Dart core `tool/export_rule_baseline.dart` 导出）逐项比对 14 组排盘的命中数与免费命中数。
+- 对拍：`node tests/rules-match.js` 校验 60/43/17 计数、六型各命中 7 条（专属 2 + 通用 5）、免费展示不超兜底额度 12 条、八字每组免费命中不少于 4 条（并自检 `Rules.summary` 的首句截断与 40 字上限），并与 `tests/rules-expected.json`（由 Dart core `tool/export_rule_baseline.dart` 以 `freeQuota: 12` 同口径导出）逐项比对 14 组排盘的命中数与免费命中数。
 - 神煞：当前 lunar 包无四柱逐柱神煞 API，页面只展示纳音，**不编造神煞**。
 
 ## 8. 产品边界

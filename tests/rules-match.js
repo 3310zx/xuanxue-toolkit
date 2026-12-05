@@ -19,7 +19,7 @@ require(path.join(ROOT, 'assets/js/cities.js'));
 const lunar = require(path.join(ROOT, 'assets/vendor/lunar-1.7.8.js'));
 const engine = require(path.join(ROOT, 'assets/js/bazi-engine.js'));
 
-globalThis.XuanxueRulesConfig = { enabled: true, paths: [], expectedTotal: 60, freeQuota: 3 };
+globalThis.XuanxueRulesConfig = { enabled: true, paths: [], expectedTotal: 84, freeQuota: 12 };
 const rules = require(path.join(ROOT, 'assets/js/rules.js'));
 
 function arg(name, dflt) {
@@ -46,8 +46,8 @@ function main() {
   const list = Array.isArray(payload) ? payload : payload.rules;
   const state = { status: 'ready', source: rulesPath, rules: list, counts: counts(list) };
 
-  if (state.counts.total !== 60) problems.push('总数应为 60，实际 ' + state.counts.total);
-  if (state.counts.bazi !== 43) problems.push('BAZI 应为 43，实际 ' + state.counts.bazi);
+  if (state.counts.total !== 84) problems.push('总数应为 84，实际 ' + state.counts.total);
+  if (state.counts.bazi !== 67) problems.push('BAZI 应为 67，实际 ' + state.counts.bazi);
   if (state.counts.palm !== 17) problems.push('PALM 应为 17，实际 ' + state.counts.palm);
 
   // 1) 六型手相：每型至少 2 条专属命中，通用条目恰好 5 条
@@ -64,8 +64,27 @@ function main() {
       if (!(h.confidence >= 0 && h.confidence <= 1)) problems.push(t + ' / ' + h.ruleId + ' confidence 越界');
     }
     const ev = rules.evaluate(state, { palmType: t });
-    if (ev.freeHits.length > 3) problems.push(t + ' 免费额度超过 3 条');
+    if (ev.freeHits.length > 12) problems.push(t + ' 免费额度超过 12 条');
+    if (ev.freeHits.length + ev.paidHitsLocked.length !== hits.filter((h) => h.tier === 'FREE').length) {
+      problems.push(t + ' 免费/锁定切分未覆盖全部 FREE 条目');
+    }
+    for (const h of ev.paidHitsLocked) {
+      if (!rules.summary(h.text) || rules.summary(h.text).length > 41) {
+        problems.push(t + ' / ' + h.ruleId + ' 锁定项摘要长度异常');
+      }
+    }
     palmRows.push({ type: t, hits: hits.length, own: own.length, anyway: any.length, free: ev.freeHits.length });
+  }
+
+  // 1b) 锁定项摘要：首句截断 + 40 字上限 + 省略号
+  const shortText = '这一条首句到此为止。后面还有更长的解释，不应出现在锁定摘要里。';
+  if (rules.summary(shortText) !== '这一条首句到此为止。') {
+    problems.push('summary 未在首个句末标点处截断');
+  }
+  const longText = '无句读的一长串说明文字' .repeat(6);
+  const longSummary = rules.summary(longText);
+  if (longSummary.length !== 41 || longSummary.slice(-1) !== '…') {
+    problems.push('summary 超长时未按 40 字加省略号（实际 ' + longSummary.length + '）');
   }
 
   // 2) 无掌型时不命中 PALM
@@ -81,6 +100,12 @@ function main() {
       const hits = rules.evaluate(state, { chart });
       const actualIds = hits.freeHits.map((h) => h.ruleId);
       const expectedIds = item.expectedFreeHits;
+      // 方案 C：年支 12 + 时支 12 也降为 FREE 后，每组排盘的免费命中应达到 6 条
+      // （日主五行 + 日主阴阳 + 月支 + 月干 + 年支 + 时支）；
+      // 未填时辰的用例缺少时支，为 5 条，因此下限取 5。
+      if (hits.freeHits.length < 5) {
+        problems.push(item.id + ' 免费命中仅 ' + hits.freeHits.length + ' 条，低于方案 C 下限 5 条');
+      }
       if (actualIds.join(',') !== expectedIds.join(',')) {
         problems.push(
           item.id + ' 免费命中不一致（JS ' + actualIds.join(',') + ' / Dart ' + expectedIds.join(',') + '）'

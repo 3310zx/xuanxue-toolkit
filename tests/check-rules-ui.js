@@ -154,6 +154,22 @@ async function runPage(client, url, actions, collect) {
         pending: txt.includes('待接入'),
         sample: txt.slice(0, 700),
         cards: box ? box.querySelectorAll('.rule-item').length : 0,
+        cards: box ? box.querySelectorAll('.rule-item').length : 0,
+        split: (() => {
+          if (!box) return null;
+          const items = Array.from(box.querySelectorAll('.rule-item')).map((el) => ({
+            locked: el.classList.contains('locked'),
+            text: el.innerText.replace(/\\s+/g, ' ').trim(),
+          }));
+          const lockedItems = items.filter((i) => i.locked);
+          return {
+            free: items.filter((i) => !i.locked).length,
+            locked: lockedItems.length,
+            lockedFirst: lockedItems.length ? lockedItems[0].text : '',
+            lockedHasEvidence: lockedItems.some((i) => i.text.indexOf('出处') >= 0),
+            lockedHasStub: lockedItems.some((i) => i.text.indexOf('解锁后可见') >= 0),
+          };
+        })(),
       };
     })()`,
   );
@@ -181,6 +197,22 @@ async function runPage(client, url, actions, collect) {
         pending: txt.includes('待接入'),
         sample: txt.slice(0, 700),
         cards: box ? box.querySelectorAll('.rule-item').length : 0,
+        cards: box ? box.querySelectorAll('.rule-item').length : 0,
+        split: (() => {
+          if (!box) return null;
+          const items = Array.from(box.querySelectorAll('.rule-item')).map((el) => ({
+            locked: el.classList.contains('locked'),
+            text: el.innerText.replace(/\\s+/g, ' ').trim(),
+          }));
+          const lockedItems = items.filter((i) => i.locked);
+          return {
+            free: items.filter((i) => !i.locked).length,
+            locked: lockedItems.length,
+            lockedFirst: lockedItems.length ? lockedItems[0].text : '',
+            lockedHasEvidence: lockedItems.some((i) => i.text.indexOf('出处') >= 0),
+            lockedHasStub: lockedItems.some((i) => i.text.indexOf('解锁后可见') >= 0),
+          };
+        })(),
       };
     })()`,
   );
@@ -201,6 +233,17 @@ async function runPage(client, url, actions, collect) {
     report.palm.hasEvidence &&
     report.palm.hasConfidence &&
     !report.palm.pending &&
+    report.bazi.split &&
+    report.bazi.split.free >= 3 &&
+    report.bazi.split.free <= 12 &&
+    report.bazi.split.locked > 0 &&
+    !report.bazi.split.lockedHasEvidence &&
+    !report.bazi.split.lockedHasStub &&
+    report.palm.split &&
+    report.palm.split.free >= 5 &&
+    report.palm.split.free <= 12 &&
+    !report.palm.split.lockedHasEvidence &&
+    !report.palm.split.lockedHasStub &&
     report.errors.length === 0 &&
     report.requests.length === 0;
 

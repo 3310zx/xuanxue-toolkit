@@ -68,10 +68,15 @@
     html += '<p class="small muted">' + esc(t.shape) + '</p>';
     if (state.status === Rules.STATUS.READY) {
       const result = Rules.evaluate(state, { palmType: t.wire });
+      const freeCount = result.freeHits.length;
+      const lockedCount = result.paidHitsLocked.length + result.paidHits.length;
       html +=
         '<p class="small muted">规则库 <code>' + esc(String((state.counts || {}).total || 0)) + '</code> 条，' +
-        '本型命中 ' + esc(String(result.hits.length)) + ' 条；免费额度 ' +
-        esc(String(result.quota)) + ' 条。</p>';
+        '本型命中 ' + esc(String(result.hits.length)) + ' 条，' +
+        (lockedCount
+          ? '其中免费展示 ' + esc(String(freeCount)) + ' 条、待解锁 ' + esc(String(lockedCount)) + ' 条。'
+          : '已全部免费展示。') +
+        '</p>';
       if (!result.hits.length) {
         html +=
           '<div class="pending" style="margin-top:12px"><span class="badge">无命中</span>该掌型暂无已收录条目，不额外生成解读。</div>';
@@ -86,10 +91,10 @@
             (hit.severity === 'CAUTION' ? '<span class="badge">需留意</span>' : '<span class="badge">倾向</span>') +
             '<code>' + esc(hit.ruleId) + '</code><strong>' + esc(hit.title) + '</strong>' +
             '<span class="tiny muted">置信度 ' + pct + '%</span>' +
-            (locked ? '<span class="tiny muted">（付费）</span>' : '') +
+            (locked ? '<span class="badge">待解锁</span>' : '') +
             '</div>' +
             (locked
-              ? '<p class="small muted">解锁后可见完整解读与出处。</p>'
+              ? '<p class="small muted">' + esc(Rules.summary(hit.text)) + '</p>'
               : '<p class="small">' + esc(hit.text) + '</p>' +
                 '<p class="tiny muted">出处：' + esc(hit.evidence) + '</p>') +
             '<p class="tiny muted">命中条件：' + esc(hit.matchedBy.join(' / ')) + '</p>' +

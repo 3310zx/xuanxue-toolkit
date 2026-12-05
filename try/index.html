@@ -26,6 +26,107 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css">
 <link rel="stylesheet" href="../assets/css/base.css">
+<script type="application/ld+json" data-gen="faq">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "如何做一次八字四柱排盘",
+      "description": "在浏览器本地填写出生信息，得到四柱、五行分布、真太阳时与夏令时明细和规则解读。全部计算在本地完成，不上传出生信息。",
+      "inLanguage": "zh-CN",
+      "url": "https://3310zx.github.io/xuanxue-toolkit/try/",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "选择历法",
+          "text": "历法选公历或农历，农历会先换算成公历日期。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "填写出生日期与时间",
+          "text": "按公历或农历填写年月日与出生时刻；时辰不确定时可勾选「时辰不确定」，此时不排时柱。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "选择出生地城市",
+          "text": "城市决定排盘使用的经度与时区，真太阳时校正和夏令时判定都以它为准。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "决定子时流派与真太阳时",
+          "text": "子时流派可选 ziStart（子初换日）或 midnight（午夜换日）；真太阳时开关决定时柱是否按经度与均时差校正。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "点击排盘查看结果",
+          "text": "结果区依次给出四柱、五行分布、真太阳时与夏令时明细、规则解读，换算明细逐项列出便于核对。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-CN",
+      "url": "https://3310zx.github.io/xuanxue-toolkit/try/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "排盘会把我的出生信息上传吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。整站是纯静态页面，四柱、五行与规则解析全部在你的浏览器里计算，没有任何请求把出生信息发出去。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "真太阳时开关要不要打开？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取决于你要哪种口径。打开后时柱按出生地经度与均时差校正，经度项为（经度−120）×4 分钟；关闭时按出生地标准时排盘，历史夏令时仍会按需扣减。切换后重新排盘即可对照差异，明细会逐项列出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "晚子时两派结果不一样，哪个对？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两派都在站内实现，差异来自换日时刻不同，不是数据错误。ziStart 取子初换日，23:00 即进次日；midnight 取午夜换日，23:00 到 23:59 仍算当日。默认 ziStart，可在表单里切换对照。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "时辰不确定还能排盘吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能。勾选「时辰不确定」后不排时柱，规则解读只覆盖年柱、月柱、日柱；与时辰相关的 12 条免费规则不会命中，命中的条目数会比完整排盘少。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1986 到 1991 年出生为什么要扣一小时？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "中国大陆在那几年实行过夏令时。站内按出生地 IANA 时区判定，命中夏令时区间就先扣减再排盘，扣减结果会在明细里单独标出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "规则解读要付费才能看吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。免费层级的 58 条规则在网页上全部公开，每条都带规则编号、典籍出处与置信度，不需要登录，也没有次数限制。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -152,6 +253,40 @@
       </dl>
     </div>
   </section>
+
+  <!-- faq:auto:start 由 temp/gen_faq.py 生成，手改会被覆盖 -->
+  <section aria-labelledby="faq">
+    <h2 id="faq">常见问题</h2>
+    <div class="card">
+      <dl class="faq-list">
+        <div class="faq-item">
+          <dt>排盘会把我的出生信息上传吗？</dt>
+          <dd>不会。整站是纯静态页面，四柱、五行与规则解析全部在你的浏览器里计算，没有任何请求把出生信息发出去。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>真太阳时开关要不要打开？</dt>
+          <dd>取决于你要哪种口径。打开后时柱按出生地经度与均时差校正，经度项为（经度−120）×4 分钟；关闭时按出生地标准时排盘，历史夏令时仍会按需扣减。切换后重新排盘即可对照差异，明细会逐项列出。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>晚子时两派结果不一样，哪个对？</dt>
+          <dd>两派都在站内实现，差异来自换日时刻不同，不是数据错误。ziStart 取子初换日，23:00 即进次日；midnight 取午夜换日，23:00 到 23:59 仍算当日。默认 ziStart，可在表单里切换对照。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>时辰不确定还能排盘吗？</dt>
+          <dd>能。勾选「时辰不确定」后不排时柱，规则解读只覆盖年柱、月柱、日柱；与时辰相关的 12 条免费规则不会命中，命中的条目数会比完整排盘少。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>1986 到 1991 年出生为什么要扣一小时？</dt>
+          <dd>中国大陆在那几年实行过夏令时。站内按出生地 IANA 时区判定，命中夏令时区间就先扣减再排盘，扣减结果会在明细里单独标出。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>规则解读要付费才能看吗？</dt>
+          <dd>不需要。免费层级的 58 条规则在网页上全部公开，每条都带规则编号、典籍出处与置信度，不需要登录，也没有次数限制。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <!-- faq:auto:end -->
 
   <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
 </main>

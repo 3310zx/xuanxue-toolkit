@@ -248,6 +248,11 @@ p { margin: 0 0 12px; }
 .notice-list { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: var(--on-surface-variant); }
 .notice-list li { margin-bottom: 4px; }
 
+/* ---------- 常见问题 ---------- */
+.faq-list { display: grid; gap: 14px; margin: 10px 0 0; font-size: 14px; }
+.faq-item dt { font-weight: 600; margin-bottom: 4px; color: var(--on-surface); }
+.faq-item dd { margin: 0; color: var(--on-surface-variant); line-height: 1.65; }
+
 /* ---------- 解读占位 ---------- */
 .pending {
   border: 1px dashed var(--outline);

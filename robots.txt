@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# /tests/ 是内部对拍工具页，已在页面内声明 noindex,nofollow。
+# 此处不使用 Disallow，以保证搜索引擎能抓到该页面并读到 noindex 指令。
 
 Sitemap: https://3310zx.github.io/xuanxue-toolkit/sitemap.xml

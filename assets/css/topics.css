@@ -1,0 +1,65 @@
+/* topics.css — 专题页群样式。仅补充 base.css 未覆盖的排版件，不改动既有选择器。 */
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--ink-soft, #6B6259);
+  margin: 0 0 6px;
+  line-height: 1.6;
+}
+.breadcrumb a { color: inherit; }
+.breadcrumb a:hover { color: var(--accent, #8A5A2B); }
+
+.rule-card {
+  background: var(--card-bg, #FFFDF9);
+  border: 1px solid var(--line, #E6DDD0);
+  border-radius: 12px;
+  padding: 16px 18px 12px;
+  margin: 0 0 14px;
+}
+.rule-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.5;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rule-card p {
+  margin: 0 0 8px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.rule-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line, #E6DDD0);
+  color: var(--ink-soft, #6B6259);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.rule-meta {
+  font-size: 12.5px !important;
+  color: var(--ink-soft, #6B6259);
+  line-height: 1.7 !important;
+  margin: 0 !important;
+  padding-top: 4px;
+  border-top: 1px dashed var(--line, #E6DDD0);
+}
+
+.cta-card { margin-top: 22px; }
+.cta-card p:last-child { margin-bottom: 4px; }
+
+/* 索引页卡片标题里的链接不继承下划线堆叠 */
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .rule-card { padding: 14px 14px 10px; border-radius: 10px; }
+  .rule-card h3 { font-size: 15.5px; }
+  .rule-card p { font-size: 14.5px; line-height: 1.75; }
+  .rule-meta { font-size: 12px !important; }
+}

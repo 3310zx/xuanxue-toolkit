@@ -67,8 +67,14 @@ python3 -m http.server 8089 --bind 127.0.0.1
 3. 上线后回填两处 SEO 字段（文件内已留注释，**不写占位域名/占位图**）：
    - 各页 `og:url`、`og:image` 改成正式绝对地址；
    - `index.html` 的 JSON-LD 可补 `url`。
-4. AdSense：页面里只有 `.ad-slot` 容器（`#ad-slot-home`、`#ad-slot-try`、`#ad-slot-palm`）。
-   接入时填入真实 `ca-pub-` 与广告位 id，并投放脚本；当前**不含任何编造的 publisher id / slot id**。
+4. AdSense：**已接入**，配置如下（三个页面一致，每页 1 个广告位，正文之后投放，不插首屏）。
+   - 发布商 ID：`ca-pub-8250844529483545`（与 `3310zx.github.io/mbti-test` 同一账号）
+   - 广告位 ID：`5966315493`（自适应响应式单元，复用同账号已有单元）
+   - 各页 `<head>` 内已含 `meta name="google-adsense-account"` 与官方 `adsbygoogle.js`
+   - 三个容器：`#ad-slot-home`、`#ad-slot-try`、`#ad-slot-palm`，均为 `.ad-slot > .ad-frame > ins.adsbygoogle` + `push({})`
+   - 展示策略：`.ad-slot` 默认 `display:none`，仅 `:has(ins[data-ad-status="filled"])` 时显示。实测 unfilled 时 AdSense 仍会让 `ins` 占 100–280px 空白，故改为按填充状态决定显隐，未填充或被拦截器阻断时不留空白；广告上方保留「广告」标签
+   - `ads.txt` 位于**域名根** `https://3310zx.github.io/ads.txt`（非本站目录），已由同账号站点提供，`google.com, pub-8250844529483545, DIRECT, f08c47fec0942fa0`；GitHub Pages 项目站共用根域，无需在本仓库重复放置
+   - 待办：AdSense 后台需把 `3310zx.github.io` 加入已审核站点（同账号已在 mbti-test 站用过该域，通常沿用根域授权），并在「广告 → 按网站」确认该域未被限制
 
 ## 4. 数据与口径来源（单一来源，禁止另存副本）
 

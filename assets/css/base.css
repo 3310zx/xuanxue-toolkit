@@ -288,17 +288,26 @@ p { margin: 0 0 12px; }
 
 /* ---------- 广告位 / 页脚 ---------- */
 .ad-slot {
+  /* 默认不占位：AdSense 返回 unfilled（广告库暂无匹配）或脚本被拦截时不留空白区，
+     仅在 data-ad-status="filled" 时展示，兼顾观感与 CLS。 */
+  display: none;
   margin: 24px 0;
-  min-height: 96px;
-  border: 1px dashed var(--outline);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+}
+.ad-slot:has(ins[data-ad-status="filled"]) {
+  display: block;
+}
+.ad-slot .ad-label {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
   color: var(--on-surface-variant);
-  font-size: 12px;
   text-align: center;
-  padding: 12px;
+  opacity: 0.7;
+}
+.ad-slot ins.adsbygoogle,
+.ad-slot .adsbygoogle {
+  display: block;
+  min-height: 100px;
 }
 .site-footer {
   border-top: 1px solid var(--outline);

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedBy": "packages/core/tool/export_rule_baseline.dart",
   "rulesSource": "assets/rules.json",
-  "ruleTotal": 84,
+  "ruleTotal": 116,
   "note": "Web 侧规则命中对拍基线：命中口径必须与 Dart RuleEngine 一致",
   "cases": [
     {
@@ -195,7 +195,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 6,
+      "expectedHitCount": 7,
       "expectedFreeHits": [
         "BZ-WX-005",
         "BZ-MZ-006",
@@ -205,6 +205,7 @@
         "BZ-YZ-003"
       ],
       "expectedAllHits": [
+        "BZ-CB-027",
         "BZ-WX-005",
         "BZ-MZ-006",
         "BZ-YY-001",
@@ -236,7 +237,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 7,
+      "expectedHitCount": 8,
       "expectedFreeHits": [
         "BZ-WX-005",
         "BZ-MZ-006",
@@ -246,6 +247,7 @@
         "BZ-YZ-003"
       ],
       "expectedAllHits": [
+        "BZ-CB-027",
         "BZ-WX-005",
         "BZ-MZ-006",
         "BZ-YY-002",
@@ -278,7 +280,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 7,
+      "expectedHitCount": 8,
       "expectedFreeHits": [
         "BZ-WX-005",
         "BZ-MZ-006",
@@ -288,6 +290,7 @@
         "BZ-YZ-003"
       ],
       "expectedAllHits": [
+        "BZ-CB-027",
         "BZ-WX-005",
         "BZ-MZ-006",
         "BZ-YY-002",
@@ -361,7 +364,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 6,
+      "expectedHitCount": 7,
       "expectedFreeHits": [
         "BZ-WX-004",
         "BZ-MZ-006",
@@ -371,6 +374,7 @@
         "BZ-YZ-005"
       ],
       "expectedAllHits": [
+        "BZ-CB-037",
         "BZ-WX-004",
         "BZ-MZ-006",
         "BZ-YY-001",
@@ -444,7 +448,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 7,
+      "expectedHitCount": 8,
       "expectedFreeHits": [
         "BZ-WX-003",
         "BZ-MZ-001",
@@ -454,6 +458,7 @@
         "BZ-YZ-004"
       ],
       "expectedAllHits": [
+        "BZ-CB-014",
         "BZ-WX-003",
         "BZ-MZ-001",
         "BZ-YY-001",
@@ -486,7 +491,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 6,
+      "expectedHitCount": 7,
       "expectedFreeHits": [
         "BZ-WX-003",
         "BZ-MZ-004",
@@ -495,6 +500,7 @@
         "BZ-YZ-012"
       ],
       "expectedAllHits": [
+        "BZ-CB-024",
         "BZ-WX-003",
         "BZ-MZ-004",
         "BZ-YY-001",
@@ -526,7 +532,7 @@
         "solarTimeDayBoundary": "correctionApplied",
         "minuteRounding": "round"
       },
-      "expectedHitCount": 7,
+      "expectedHitCount": 8,
       "expectedFreeHits": [
         "BZ-WX-002",
         "BZ-MZ-002",
@@ -536,6 +542,7 @@
         "BZ-YZ-007"
       ],
       "expectedAllHits": [
+        "BZ-CB-034",
         "BZ-WX-002",
         "BZ-MZ-002",
         "BZ-YY-001",
@@ -585,6 +592,860 @@
         "BZ-MG-008",
         "BZ-SZ-006",
         "BZ-YZ-008"
+      ]
+    },
+    {
+      "id": "combo-tu-wu",
+      "label": "组合覆盖 BZ-CB-021 日主 土 月（2002-06-20 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 6,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 7,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-MZ-007",
+        "BZ-YY-002",
+        "BZ-MG-003",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-021",
+        "BZ-WX-003",
+        "BZ-MZ-007",
+        "BZ-YY-002",
+        "BZ-MG-003",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ]
+    },
+    {
+      "id": "combo-tu-you",
+      "label": "组合覆盖 BZ-CB-022 日主 土 月（2001-09-13 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 9,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-MZ-010",
+        "BZ-YY-002",
+        "BZ-MG-004",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-022",
+        "BZ-WX-003",
+        "BZ-MZ-010",
+        "BZ-YY-002",
+        "BZ-DZ-003",
+        "BZ-MG-004",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-tu-hai",
+      "label": "组合覆盖 BZ-CB-023 日主 土 月（2002-11-26 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 11,
+        "day": 26,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-MZ-012",
+        "BZ-YY-001",
+        "BZ-MG-008",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-023",
+        "BZ-WX-003",
+        "BZ-MZ-012",
+        "BZ-YY-001",
+        "BZ-DZ-006",
+        "BZ-MG-008",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ]
+    },
+    {
+      "id": "combo-tu-mao",
+      "label": "组合覆盖 BZ-CB-024 日主 土 月（2001-03-06 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 3,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-MZ-004",
+        "BZ-YY-001",
+        "BZ-MG-008",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-024",
+        "BZ-WX-003",
+        "BZ-MZ-004",
+        "BZ-YY-001",
+        "BZ-DZ-005",
+        "BZ-MG-008",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-tu-si",
+      "label": "组合覆盖 BZ-CB-025 日主 土 月（2001-05-06 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 5,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 7,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-MG-010",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-025",
+        "BZ-WX-003",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-MG-010",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-tu-chou",
+      "label": "组合覆盖 BZ-CB-026 日主 土 月（2001-01-06 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 1,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 7,
+      "expectedFreeHits": [
+        "BZ-WX-003",
+        "BZ-MZ-002",
+        "BZ-YY-002",
+        "BZ-MG-006",
+        "BZ-SZ-006",
+        "BZ-YZ-005"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-026",
+        "BZ-WX-003",
+        "BZ-MZ-002",
+        "BZ-YY-002",
+        "BZ-MG-006",
+        "BZ-SZ-006",
+        "BZ-YZ-005"
+      ]
+    },
+    {
+      "id": "combo-shui-si",
+      "label": "组合覆盖 BZ-CB-027 日主 水 月（2001-05-20 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 5,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 7,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-MG-010",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-027",
+        "BZ-WX-005",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-MG-010",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-shui-you",
+      "label": "组合覆盖 BZ-CB-028 日主 水 月（2001-09-26 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 9,
+        "day": 26,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-MZ-010",
+        "BZ-YY-001",
+        "BZ-MG-004",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-028",
+        "BZ-WX-005",
+        "BZ-MZ-010",
+        "BZ-YY-001",
+        "BZ-DZ-005",
+        "BZ-MG-004",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-shui-yin",
+      "label": "组合覆盖 BZ-CB-029 日主 水 月（2002-02-13 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 2,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-MZ-003",
+        "BZ-YY-001",
+        "BZ-MG-009",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-029",
+        "BZ-WX-005",
+        "BZ-MZ-003",
+        "BZ-DZ-001",
+        "BZ-YY-001",
+        "BZ-MG-009",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ]
+    },
+    {
+      "id": "combo-shui-xu",
+      "label": "组合覆盖 BZ-CB-030 日主 水 月（2001-10-26 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 10,
+        "day": 26,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-005",
+        "BZ-MZ-011",
+        "BZ-YY-001",
+        "BZ-MG-005",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-030",
+        "BZ-WX-005",
+        "BZ-MZ-011",
+        "BZ-YY-001",
+        "BZ-MG-005",
+        "BZ-DZ-006",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-huo-hai",
+      "label": "组合覆盖 BZ-CB-031 日主 火 月（2001-11-20 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 11,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 7,
+      "expectedFreeHits": [
+        "BZ-WX-002",
+        "BZ-MZ-012",
+        "BZ-YY-002",
+        "BZ-MG-006",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-031",
+        "BZ-WX-002",
+        "BZ-MZ-012",
+        "BZ-YY-002",
+        "BZ-MG-006",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-huo-chen",
+      "label": "组合覆盖 BZ-CB-032 日主 火 月（2001-04-13 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 4,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-002",
+        "BZ-MZ-005",
+        "BZ-YY-001",
+        "BZ-MG-009",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-032",
+        "BZ-WX-002",
+        "BZ-MZ-005",
+        "BZ-YY-001",
+        "BZ-DZ-002",
+        "BZ-MG-009",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-huo-you",
+      "label": "组合覆盖 BZ-CB-033 日主 火 月（2001-09-20 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 9,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-002",
+        "BZ-MZ-010",
+        "BZ-YY-001",
+        "BZ-MG-004",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-033",
+        "BZ-WX-002",
+        "BZ-MZ-010",
+        "BZ-YY-001",
+        "BZ-DZ-006",
+        "BZ-MG-004",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-huo-chou",
+      "label": "组合覆盖 BZ-CB-034 日主 火 月（2001-01-13 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 1,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-002",
+        "BZ-MZ-002",
+        "BZ-YY-001",
+        "BZ-MG-006",
+        "BZ-SZ-006",
+        "BZ-YZ-005"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-034",
+        "BZ-WX-002",
+        "BZ-MZ-002",
+        "BZ-DZ-001",
+        "BZ-YY-001",
+        "BZ-MG-006",
+        "BZ-SZ-006",
+        "BZ-YZ-005"
+      ]
+    },
+    {
+      "id": "combo-jin-yin",
+      "label": "组合覆盖 BZ-CB-035 日主 金 月（2001-02-06 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 2,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-004",
+        "BZ-MZ-003",
+        "BZ-YY-001",
+        "BZ-MG-007",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-035",
+        "BZ-WX-004",
+        "BZ-MZ-003",
+        "BZ-DZ-001",
+        "BZ-YY-001",
+        "BZ-MG-007",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-jin-zi",
+      "label": "组合覆盖 BZ-CB-036 日主 金 月（2001-12-13 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 12,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-004",
+        "BZ-MZ-001",
+        "BZ-YY-001",
+        "BZ-MG-007",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-036",
+        "BZ-WX-004",
+        "BZ-MZ-001",
+        "BZ-YY-001",
+        "BZ-MG-007",
+        "BZ-DZ-006",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-jin-si",
+      "label": "组合覆盖 BZ-CB-037 日主 金 月（2002-05-13 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 5,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 7,
+      "expectedFreeHits": [
+        "BZ-WX-004",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-MG-002",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-037",
+        "BZ-WX-004",
+        "BZ-MZ-006",
+        "BZ-YY-002",
+        "BZ-MG-002",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ]
+    },
+    {
+      "id": "combo-mu-shen",
+      "label": "组合覆盖 BZ-CB-038 日主 木 月（2001-08-20 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 8,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-MZ-009",
+        "BZ-YY-002",
+        "BZ-MG-003",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-038",
+        "BZ-WX-001",
+        "BZ-MZ-009",
+        "BZ-YY-002",
+        "BZ-DZ-003",
+        "BZ-MG-003",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ]
+    },
+    {
+      "id": "combo-mu-chen",
+      "label": "组合覆盖 BZ-CB-039 日主 木 月（2002-04-06 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 4,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-MZ-005",
+        "BZ-YY-001",
+        "BZ-MG-001",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-039",
+        "BZ-WX-001",
+        "BZ-MZ-005",
+        "BZ-YY-001",
+        "BZ-MG-001",
+        "BZ-DZ-005",
+        "BZ-SZ-006",
+        "BZ-YZ-007"
+      ]
+    },
+    {
+      "id": "combo-mu-chou",
+      "label": "组合覆盖 BZ-CB-040 日主 木 月（2002-01-06 北京 10:00）",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 1,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      },
+      "expectedHitCount": 8,
+      "expectedFreeHits": [
+        "BZ-WX-001",
+        "BZ-MZ-002",
+        "BZ-YY-001",
+        "BZ-MG-008",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
+      ],
+      "expectedAllHits": [
+        "BZ-CB-040",
+        "BZ-WX-001",
+        "BZ-MZ-002",
+        "BZ-YY-001",
+        "BZ-DZ-006",
+        "BZ-MG-008",
+        "BZ-SZ-006",
+        "BZ-YZ-006"
       ]
     }
   ]

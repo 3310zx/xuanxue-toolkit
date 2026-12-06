@@ -1,5 +1,5 @@
 // assets/js/rules.js
-// 规则解读库加载器 + 匹配器。规则库单一来源为工程根 assets/rules.json（同一份 84 条），
+// 规则解读库加载器 + 匹配器。规则库单一来源为工程根 assets/rules.json（同一份 116 条），
 // 严禁为 Web 另存裁剪版；此处只做「按 platforms 字段过滤」与「按 condition 匹配」，
 // 不做任何内容改写。匹配语义与 packages/core 的 RuleEngine 严格对齐：
 //   - 条件为「与」关系，任一字段不等即不命中；
@@ -9,7 +9,7 @@
 (function (root) {
   'use strict';
 
-  const conf = root.XuanxueRulesConfig || { enabled: false, paths: ['../assets/rules.json'], expectedTotal: 84 };
+  const conf = root.XuanxueRulesConfig || { enabled: false, paths: ['../assets/rules.json'], expectedTotal: 116 };
   /**
    * 规则库路径解析。
    * 规则库位于工程根（web-try 的上一级）的 assets/rules.json，只此一份。

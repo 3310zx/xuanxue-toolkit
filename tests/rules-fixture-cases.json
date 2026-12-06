@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "人工构造（packages/core/tool/_scan_combo.dart 扫描日期后回填）",
+  "note": "组合规则命中专用 fixture：每组只锁定一个日主五行×月支组合，用于让 BZ-CB-* 的命中在测试中可见；input/config 与 parity-expected.json 同口径（北京 110000、solarTimeMode=off、ziStart、历史夏令时开）",
+  "cases": [
+    {
+      "id": "combo-tu-wu",
+      "label": "组合覆盖 BZ-CB-021 日主 土 月（2002-06-20 北京 10:00）",
+      "expectedComboRule": "BZ-CB-021",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 6,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-tu-you",
+      "label": "组合覆盖 BZ-CB-022 日主 土 月（2001-09-13 北京 10:00）",
+      "expectedComboRule": "BZ-CB-022",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 9,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-tu-hai",
+      "label": "组合覆盖 BZ-CB-023 日主 土 月（2002-11-26 北京 10:00）",
+      "expectedComboRule": "BZ-CB-023",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 11,
+        "day": 26,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-tu-mao",
+      "label": "组合覆盖 BZ-CB-024 日主 土 月（2001-03-06 北京 10:00）",
+      "expectedComboRule": "BZ-CB-024",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 3,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-tu-si",
+      "label": "组合覆盖 BZ-CB-025 日主 土 月（2001-05-06 北京 10:00）",
+      "expectedComboRule": "BZ-CB-025",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 5,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-tu-chou",
+      "label": "组合覆盖 BZ-CB-026 日主 土 月（2001-01-06 北京 10:00）",
+      "expectedComboRule": "BZ-CB-026",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 1,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-shui-si",
+      "label": "组合覆盖 BZ-CB-027 日主 水 月（2001-05-20 北京 10:00）",
+      "expectedComboRule": "BZ-CB-027",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 5,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-shui-you",
+      "label": "组合覆盖 BZ-CB-028 日主 水 月（2001-09-26 北京 10:00）",
+      "expectedComboRule": "BZ-CB-028",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 9,
+        "day": 26,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-shui-yin",
+      "label": "组合覆盖 BZ-CB-029 日主 水 月（2002-02-13 北京 10:00）",
+      "expectedComboRule": "BZ-CB-029",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 2,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-shui-xu",
+      "label": "组合覆盖 BZ-CB-030 日主 水 月（2001-10-26 北京 10:00）",
+      "expectedComboRule": "BZ-CB-030",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 10,
+        "day": 26,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-huo-hai",
+      "label": "组合覆盖 BZ-CB-031 日主 火 月（2001-11-20 北京 10:00）",
+      "expectedComboRule": "BZ-CB-031",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 11,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-huo-chen",
+      "label": "组合覆盖 BZ-CB-032 日主 火 月（2001-04-13 北京 10:00）",
+      "expectedComboRule": "BZ-CB-032",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 4,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-huo-you",
+      "label": "组合覆盖 BZ-CB-033 日主 火 月（2001-09-20 北京 10:00）",
+      "expectedComboRule": "BZ-CB-033",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 9,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-huo-chou",
+      "label": "组合覆盖 BZ-CB-034 日主 火 月（2001-01-13 北京 10:00）",
+      "expectedComboRule": "BZ-CB-034",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 1,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-jin-yin",
+      "label": "组合覆盖 BZ-CB-035 日主 金 月（2001-02-06 北京 10:00）",
+      "expectedComboRule": "BZ-CB-035",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 2,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-jin-zi",
+      "label": "组合覆盖 BZ-CB-036 日主 金 月（2001-12-13 北京 10:00）",
+      "expectedComboRule": "BZ-CB-036",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 12,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-jin-si",
+      "label": "组合覆盖 BZ-CB-037 日主 金 月（2002-05-13 北京 10:00）",
+      "expectedComboRule": "BZ-CB-037",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 5,
+        "day": 13,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-mu-shen",
+      "label": "组合覆盖 BZ-CB-038 日主 木 月（2001-08-20 北京 10:00）",
+      "expectedComboRule": "BZ-CB-038",
+      "input": {
+        "calendar": "solar",
+        "year": 2001,
+        "month": 8,
+        "day": 20,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-mu-chen",
+      "label": "组合覆盖 BZ-CB-039 日主 木 月（2002-04-06 北京 10:00）",
+      "expectedComboRule": "BZ-CB-039",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 4,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    },
+    {
+      "id": "combo-mu-chou",
+      "label": "组合覆盖 BZ-CB-040 日主 木 月（2002-01-06 北京 10:00）",
+      "expectedComboRule": "BZ-CB-040",
+      "input": {
+        "calendar": "solar",
+        "year": 2002,
+        "month": 1,
+        "day": 6,
+        "hour": 10,
+        "minute": 0,
+        "hourKnown": true,
+        "cityId": "110000",
+        "timeZone": "Asia/Shanghai",
+        "gender": "unspecified"
+      },
+      "config": {
+        "solarTimeMode": "off",
+        "ziHourSchool": "ziStart",
+        "applyHistoricalDst": true,
+        "trueSolarTimeApplyToHourOnly": true,
+        "solarTimeDayBoundary": "correctionApplied",
+        "minuteRounding": "round"
+      }
+    }
+  ]
+}

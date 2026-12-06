@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // tests/rules-match.js
 // Web 侧规则匹配器自检 + 与 Dart core 对拍。
-// 基线：tests/rules-expected.json（由 packages/core/tool/web_export.dart 之外的
-// 一次性脚本导出，或用 dart test 打印；本脚本也接受 --baseline 指定文件）。
+// 基线：tests/rules-expected.json（由 packages/core/tool/export_rule_baseline.dart
+// 从 assets/rules.json 导出，禁止手改；本脚本也接受 --baseline 指定文件）。
+// 组合命中：tests/rules-fixture-cases.json 每组锁定一个日主五行×月支组合，
+// 断言 expectedComboRule 必须被命中，保证 BZ-CB-* 的新增条目「测得到」。
 // 用法：node tests/rules-match.js [--baseline path]
 'use strict';
 
@@ -19,7 +21,7 @@ require(path.join(ROOT, 'assets/js/cities.js'));
 const lunar = require(path.join(ROOT, 'assets/vendor/lunar-1.7.8.js'));
 const engine = require(path.join(ROOT, 'assets/js/bazi-engine.js'));
 
-globalThis.XuanxueRulesConfig = { enabled: true, paths: [], expectedTotal: 84, freeQuota: 12 };
+globalThis.XuanxueRulesConfig = { enabled: true, paths: [], expectedTotal: 116, freeQuota: 12 };
 const rules = require(path.join(ROOT, 'assets/js/rules.js'));
 
 function arg(name, dflt) {
@@ -46,8 +48,8 @@ function main() {
   const list = Array.isArray(payload) ? payload : payload.rules;
   const state = { status: 'ready', source: rulesPath, rules: list, counts: counts(list) };
 
-  if (state.counts.total !== 84) problems.push('总数应为 84，实际 ' + state.counts.total);
-  if (state.counts.bazi !== 67) problems.push('BAZI 应为 67，实际 ' + state.counts.bazi);
+  if (state.counts.total !== 116) problems.push('总数应为 116，实际 ' + state.counts.total);
+  if (state.counts.bazi !== 99) problems.push('BAZI 应为 99，实际 ' + state.counts.bazi);
   if (state.counts.palm !== 17) problems.push('PALM 应为 17，实际 ' + state.counts.palm);
 
   // 1) 六型手相：每型至少 2 条专属命中，通用条目恰好 5 条
@@ -90,6 +92,27 @@ function main() {
   // 2) 无掌型时不命中 PALM
   if (rules.match(state, {}).length !== 0) problems.push('无输入时不应命中任何规则');
 
+  // 2b) 组合规则命中：fixture 每组必须命中它锁定的 BZ-CB-* 条目
+  const comboPath = path.join(__dirname, 'rules-fixture-cases.json');
+  let comboChecked = 0;
+  if (fs.existsSync(comboPath)) {
+    const combos = JSON.parse(fs.readFileSync(comboPath, 'utf8'));
+    for (const item of combos.cases) {
+      const chart = engine.compute(item.input, item.config, lunar);
+      const ids = rules.match(state, { chart }).map((h) => h.ruleId);
+      if (ids.indexOf(item.expectedComboRule) < 0) {
+        problems.push(item.id + ' 未命中目标组合 ' + item.expectedComboRule + '（实际 ' + ids.filter((x) => x.indexOf('BZ-CB') === 0).join(',') + '）');
+      }
+      const others = ids.filter((x) => x.indexOf('BZ-CB') === 0 && x !== item.expectedComboRule);
+      if (others.length) {
+        problems.push(item.id + ' 额外命中其它组合 ' + others.join(','));
+      }
+      comboChecked += 1;
+    }
+  } else {
+    problems.push('缺少组合 fixture ' + comboPath);
+  }
+
   // 3) 真实排盘：JS 命中结果与 Dart 基线对拍
   if (!fs.existsSync(baselinePath)) {
     problems.push('缺少对拍基线 ' + baselinePath + '（先运行 dart 侧导出）');
@@ -119,6 +142,7 @@ function main() {
   }
 
   console.log('规则库 ' + JSON.stringify(state.counts));
+  console.log('组合 fixture 校验 ' + comboChecked + ' 组');
   for (const row of palmRows) console.log('掌型 ' + JSON.stringify(row));
   if (problems.length) {
     console.log('\n发现 ' + problems.length + ' 个问题：');

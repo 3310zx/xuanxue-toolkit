@@ -1,4 +1,6 @@
 // 移动端视口验收：390x844 模拟，检查横向溢出与四柱网格可用性
+// 站内已投放 AdSense：离线校验环境下外站脚本报错与页面自身无关，单独归入 external。
+const EXTERNAL = /googlesyndication\.com|googleadservices\.com|doubleclick\.net|pagead2|adsbygoogle/;
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -26,12 +28,23 @@ async function main() {
   let id = 0;
   const pending = new Map();
   const errors = [];
+  const external = [];
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   ws.onmessage = (m) => {
     const msg = JSON.parse(m.data);
     if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); }
-    else if (msg.method === 'Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails.text);
-    else if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') errors.push('console.error');
+    else if (msg.method === 'Runtime.exceptionThrown') {
+      const d = msg.params.exceptionDetails || {};
+      const frames = ((d.stackTrace && d.stackTrace.callFrames) || []).map((fr) => fr.url || '').join(' ');
+      const where = [d.url || '', frames].join(' ');
+      if (EXTERNAL.test(where)) external.push('exception: ' + where.trim());
+      else errors.push(d.text);
+    }
+    else if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') {
+      const line = msg.params.args.map((a) => a.value || a.description || '').join(' ');
+      if (EXTERNAL.test(line)) external.push('console.error: ' + line);
+      else errors.push('console.error: ' + line);
+    }
   };
   const send = (method, params, sessionId) => new Promise((res) => {
     const mid = ++id;
@@ -71,7 +84,7 @@ async function main() {
     }, sid);
     out.push({ url: u, ...JSON.parse(r.result.result.value) });
   }
-  console.log(JSON.stringify({ viewport: '390x844 (DPR2)', results: out, errors }, null, 2));
+  console.log(JSON.stringify({ viewport: '390x844 (DPR2)', results: out, errors, external }, null, 2));
   ws.close();
   child.kill();
 }

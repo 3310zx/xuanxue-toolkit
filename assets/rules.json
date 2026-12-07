@@ -24,7 +24,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "三命通会",
+        "chapter": "论五行",
+        "volume": "",
+        "quote": "木为少阳，性腾上而无所止。",
+        "gloss": "木取少阳升发之象，性向上舒展而不肯止息。",
+        "verification": "verified",
+        "edition": "识典古籍《三命通会·论五行》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-WX-002",
@@ -1182,7 +1193,25 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "子平真诠",
+        "chapter": "论用神",
+        "volume": "",
+        "quote": "八字用神，专求月令，以日干配月令地支，而生克不同，格局分焉。",
+        "gloss": "月令为提纲，日主与月令地支的生克关系决定格局取向。",
+        "verification": "verified",
+        "edition": "识典古籍《子平真诠·论用神》",
+        "checkedAt": "2026-12-07",
+        "alt": {
+          "book": "穷通宝鉴",
+          "chapter": "八月甲木",
+          "quote": "八月甲木，木囚金旺，丁火为上，丙火次之。",
+          "verification": "pending",
+          "note": "卷篇与原文尚未逐字核对，仅留档，不参与渲染"
+        }
+      }
     },
     {
       "ruleId": "BZ-CB-007",

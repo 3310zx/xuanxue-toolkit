@@ -35,6 +35,28 @@
     }
   }
 
+  /** 古籍引用块：口径与八字页一致，verified 才出摘句，pending 只标「出处待核」。 */
+  function citationBlock(hit) {
+    const view = Rules.citationView(hit);
+    if (!view) {
+      return '';
+    }
+    if (view.state !== 'verified') {
+      return (
+        '<p class="citation-pending tiny muted"><span class="badge">出处待核</span>' +
+        '该书卷篇与原文尚未核对，暂不出示摘句。</p>'
+      );
+    }
+    return (
+      '<blockquote class="citation">' +
+      '<p class="citation-src">' + esc(view.source) + '</p>' +
+      '<p class="citation-quote">「' + esc(view.quote) + '」</p>' +
+      (view.gloss ? '<p class="citation-gloss">' + esc(view.gloss) + '</p>' : '') +
+      (view.edition ? '<p class="citation-edition tiny muted">' + esc(view.edition) + '</p>' : '') +
+      '</blockquote>'
+    );
+  }
+
   function renderCards() {
     const host = $('palmTypes');
     const selected = read();
@@ -96,7 +118,8 @@
             (locked
               ? '<p class="small muted">' + esc(Rules.summary(hit.text)) + '</p>'
               : '<p class="small">' + esc(hit.text) + '</p>' +
-                '<p class="tiny muted">出处：' + esc(hit.evidence) + '</p>') +
+                '<p class="tiny muted">出处：' + esc(hit.evidence) + '</p>' +
+                citationBlock(hit)) +
             '<p class="tiny muted">命中条件：' + esc(hit.matchedBy.join(' / ')) + '</p>' +
             '</li>';
         }

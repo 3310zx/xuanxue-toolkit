@@ -287,6 +287,31 @@
     host.innerHTML = html;
   }
 
+  /**
+   * 古籍引用块：verified 渲染书名篇名、原文摘句与白话释义；
+   * pending 只显示「出处待核」，不渲染摘句（未核原文不入前端）。
+   */
+  function citationBlock(hit) {
+    const view = Rules.citationView(hit);
+    if (!view) {
+      return '';
+    }
+    if (view.state !== 'verified') {
+      return (
+        '<p class="citation-pending tiny muted"><span class="badge">出处待核</span>' +
+        '该书卷篇与原文尚未核对，暂不出示摘句。</p>'
+      );
+    }
+    return (
+      '<blockquote class="citation">' +
+      '<p class="citation-src">' + esc(view.source) + '</p>' +
+      '<p class="citation-quote">「' + esc(view.quote) + '」</p>' +
+      (view.gloss ? '<p class="citation-gloss">' + esc(view.gloss) + '</p>' : '') +
+      (view.edition ? '<p class="citation-edition tiny muted">' + esc(view.edition) + '</p>' : '') +
+      '</blockquote>'
+    );
+  }
+
   // ---------- 渲染：规则解读（匹配命中 + 可追溯出处）----------
   function ruleItem(hit, locked) {
     const pct = Math.round((hit.confidence || 0) * 100);
@@ -295,7 +320,8 @@
     const body = locked
       ? '<p class="small muted">' + esc(Rules.summary(hit.text)) + '</p>'
       : '<p class="small">' + esc(hit.text) + '</p>' +
-        '<p class="tiny muted">出处：' + esc(hit.evidence) + '</p>';
+        '<p class="tiny muted">出处：' + esc(hit.evidence) + '</p>' +
+        citationBlock(hit);
     return (
       '<li class="rule-item' + (locked ? ' locked' : '') + '">' +
       '<div class="rule-head">' + sev + '<code>' + esc(hit.ruleId) + '</code>' +

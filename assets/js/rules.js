@@ -266,6 +266,8 @@
       severity: rule.severity || 'NEUTRAL',
       tier: rule.tier || 'PAID',
       tags: Array.isArray(rule.tags) ? rule.tags : [],
+      // C 方案：citation 原样透传，渲染口径由 citationView 统一裁决
+      citation: rule.citation && typeof rule.citation === 'object' ? rule.citation : null,
     };
   }
 
@@ -308,6 +310,36 @@
     return first;
   }
 
+  /**
+   * 引用块视图（C 方案渲染口径）。
+   * - verified 且摘句非空：返回书名篇名/卷次/摘句/释义/版本，允许渲染原文；
+   * - pending、或字段残缺：一律降级为「出处待核」，不下发摘句（不猜不补）。
+   */
+  function citationView(hit) {
+    const c = hit && hit.citation;
+    if (!c || typeof c !== 'object') {
+      return null;
+    }
+    const str = (v) => (typeof v === 'string' ? v.trim() : '');
+    const quote = str(c.quote);
+    const book = str(c.book);
+    const chapter = str(c.chapter);
+    const volume = str(c.volume);
+    const gloss = str(c.gloss);
+    const edition = str(c.edition);
+    const verified = c.verification === 'verified' && quote.length > 0 && book.length > 0;
+    if (!verified) {
+      return { state: 'pending', label: '出处待核' };
+    }
+    return {
+      state: 'verified',
+      source: '《' + book + (chapter ? '·' + chapter : '') + '》' + (volume ? '（' + volume + '）' : ''),
+      quote,
+      gloss,
+      edition,
+    };
+  }
+
   /** 按免费额度切分：免费额度内展示全文，其余进入待解锁。 */
   function evaluate(state, options) {
     const opts = options || {};
@@ -338,6 +370,7 @@
     match,
     evaluate,
     summary,
+    citationView,
     SUMMARY_MAX,
     FREE_QUOTA,
     CANDIDATES,

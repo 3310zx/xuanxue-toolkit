@@ -148,8 +148,10 @@ async function runPage(client, url, actions, collect) {
     [
       `(() => {
         const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-        set('year', '1990'); set('month', '3'); set('day', '15');
-        set('hour', '9'); set('minute', '30');
+        // 页面日期控件是 date/time（旧写法填 year/month/day 无效，实际一直跑默认 1990-01-01）。
+        // 1990-01-09 10:00 日主属木：保证命中 BZ-WX-001（verified + citation 的样板 A）。
+        set('date', '1990-01-09');
+        set('time', '10:00');
         const city = document.getElementById('city');
         if (city && city.options.length) { city.selectedIndex = 0; }
         document.getElementById('submit').click();
@@ -167,6 +169,16 @@ async function runPage(client, url, actions, collect) {
         hasConfidence: txt.includes('置信度'),
         pending: txt.includes('待接入'),
         sample: txt.slice(0, 700),
+        // C 方案：verified 条目应出现引用块，pending 条目只出现「出处待核」
+        citationBlocks: box ? box.querySelectorAll('.citation').length : 0,
+        citationQuotes: box
+          ? Array.from(box.querySelectorAll('.citation-quote')).map((el) => el.innerText.trim())
+          : [],
+        citationPending: box ? box.querySelectorAll('.citation-pending').length : 0,
+        citationLeak: box
+          ? Array.from(box.querySelectorAll('.citation-pending')).some((el) =>
+              /[「」]/.test(el.innerText))
+          : false,
         cards: box ? box.querySelectorAll('.rule-item').length : 0,
         cards: box ? box.querySelectorAll('.rule-item').length : 0,
         split: (() => {
@@ -174,6 +186,7 @@ async function runPage(client, url, actions, collect) {
           const items = Array.from(box.querySelectorAll('.rule-item')).map((el) => ({
             locked: el.classList.contains('locked'),
             text: el.innerText.replace(/\\s+/g, ' ').trim(),
+            hasCitation: !!el.querySelector('.citation, .citation-pending'),
           }));
           const lockedItems = items.filter((i) => i.locked);
           return {
@@ -181,6 +194,7 @@ async function runPage(client, url, actions, collect) {
             locked: lockedItems.length,
             lockedFirst: lockedItems.length ? lockedItems[0].text : '',
             lockedHasEvidence: lockedItems.some((i) => i.text.indexOf('出处') >= 0),
+            lockedHasCitation: lockedItems.some((i) => i.hasCitation),
             lockedHasStub: lockedItems.some((i) => i.text.indexOf('解锁后可见') >= 0),
           };
         })(),
@@ -210,6 +224,16 @@ async function runPage(client, url, actions, collect) {
         hasConfidence: txt.includes('置信度'),
         pending: txt.includes('待接入'),
         sample: txt.slice(0, 700),
+        // C 方案：verified 条目应出现引用块，pending 条目只出现「出处待核」
+        citationBlocks: box ? box.querySelectorAll('.citation').length : 0,
+        citationQuotes: box
+          ? Array.from(box.querySelectorAll('.citation-quote')).map((el) => el.innerText.trim())
+          : [],
+        citationPending: box ? box.querySelectorAll('.citation-pending').length : 0,
+        citationLeak: box
+          ? Array.from(box.querySelectorAll('.citation-pending')).some((el) =>
+              /[「」]/.test(el.innerText))
+          : false,
         cards: box ? box.querySelectorAll('.rule-item').length : 0,
         cards: box ? box.querySelectorAll('.rule-item').length : 0,
         split: (() => {
@@ -217,6 +241,7 @@ async function runPage(client, url, actions, collect) {
           const items = Array.from(box.querySelectorAll('.rule-item')).map((el) => ({
             locked: el.classList.contains('locked'),
             text: el.innerText.replace(/\\s+/g, ' ').trim(),
+            hasCitation: !!el.querySelector('.citation, .citation-pending'),
           }));
           const lockedItems = items.filter((i) => i.locked);
           return {
@@ -224,6 +249,7 @@ async function runPage(client, url, actions, collect) {
             locked: lockedItems.length,
             lockedFirst: lockedItems.length ? lockedItems[0].text : '',
             lockedHasEvidence: lockedItems.some((i) => i.text.indexOf('出处') >= 0),
+            lockedHasCitation: lockedItems.some((i) => i.hasCitation),
             lockedHasStub: lockedItems.some((i) => i.text.indexOf('解锁后可见') >= 0),
           };
         })(),
@@ -257,11 +283,19 @@ async function runPage(client, url, actions, collect) {
     report.bazi.split.locked > 0 &&
     !report.bazi.split.lockedHasEvidence &&
     !report.bazi.split.lockedHasStub &&
+    !report.bazi.split.lockedHasCitation &&
+    // 样板 A（BZ-WX-001，verified）必须渲染出摘句引用块
+    report.bazi.citationBlocks >= 1 &&
+    report.bazi.citationQuotes.some((q) => q.indexOf('木为少阳，性腾上而无所止。') >= 0) &&
+    // pending 条目不得泄露摘句（只显示「出处待核」）
+    !report.bazi.citationLeak &&
     report.palm.split &&
     report.palm.split.free >= 5 &&
     report.palm.split.free <= 12 &&
     !report.palm.split.lockedHasEvidence &&
     !report.palm.split.lockedHasStub &&
+    !report.palm.split.lockedHasCitation &&
+    !report.palm.citationLeak &&
     report.errors.length === 0 &&
     // 站内已投放 AdSense，离线校验必然产生外站请求与脚本报错，已分别归入
     // external / externalRequests 仅作披露；这里只要求站内规则库链路正常加载。

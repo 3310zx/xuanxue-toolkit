@@ -125,7 +125,8 @@ node tests/rules-match.js
 # 4) 浏览器实测（需先起 8089 服务，站点根为工程根）
 node tests/check-pages.js      # 桌面 1280，控制台/外链/主题/溢出
 node tests/check-mobile.js     # 移动 390×844
-node tests/check-rules-ui.js   # 真点排盘 / 真选掌型，读回解读区文本
+node tests/citation-view.js    # 引用块渲染口径：verified 出摘句 / pending 只显示「出处待核」
+node tests/check-rules-ui.js   # 真点排盘 / 真选掌型，读回解读区文本（含引用块实测）
 ```
 
 当前实测结果：

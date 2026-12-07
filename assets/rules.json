@@ -169,7 +169,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "通神论",
+        "volume": "",
+        "quote": "五阳从气不从势。",
+        "gloss": "阳干随五行本气而行，不为外势所屈，故取向偏外显主动。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·通神论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YY-002",
@@ -187,7 +198,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "通神论",
+        "volume": "",
+        "quote": "五阴从势无情义。",
+        "gloss": "阴干随所遇之势而顺，故居承接顺应之位。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·通神论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-001",
@@ -205,7 +227,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "天道阳回行土旺，人间水暖寄金生。",
+        "gloss": "子月一阳来复，外寒而内有生机，取象早年环境偏静。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-002",
@@ -223,7 +256,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "暖土诚能生万物，寒金难道只深藏。",
+        "gloss": "丑月寒中藏暖，万物待发，取象早年重规矩与耐性。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-003",
@@ -241,7 +285,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "志合蛇猴三贵客，类同卯未一家人。",
+        "gloss": "寅与巳申相合、与卯未同气，取象早年主动结交。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-004",
@@ -259,7 +314,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "庚辛叠见愁申酉，亥子重来忌癸壬。",
+        "gloss": "卯木畏金水交侵，取象早年对氛围敏感。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-005",
@@ -277,7 +343,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "虽是甲衰乙余气，纵然入墓癸还魂。",
+        "gloss": "辰中余气与水气俱存，取象早年常做缓冲。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-006",
@@ -295,7 +372,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "失令庚金生赖母，得时戊土禄随娘。",
+        "gloss": "巳中庚戊随火气而成，取象早年短周期见效。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-007",
@@ -313,7 +401,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "庚金失位身无用，己土归垣禄有成。",
+        "gloss": "午月火盛，金失位而土得禄，取象早年存在感较强。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-008",
@@ -331,7 +430,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "近无亥卯形难变，远带刑冲库亦开。",
+        "gloss": "未为木库须冲合而开，取象早年重次序与归属。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-009",
@@ -349,7 +459,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "巳午炉中成剑戟，子辰局里得光锋。",
+        "gloss": "申金经火炼水淬而成器，取象早年重明确标准。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-010",
@@ -367,7 +488,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "火多东去愁寅卯，木旺南行怕丙丁。",
+        "gloss": "酉金畏火木交攻，取象早年重细节与体面。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-011",
@@ -385,7 +517,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "洪炉巨火能成就，钝铁顽金赖主张。",
+        "gloss": "戌为火库能炼顽金，取象早年认事到底。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YZ-012",
@@ -403,7 +546,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "必待胜光方用土，不逢传送浪多金。",
+        "gloss": "亥月水旺须午土申金相济，取象内里流动。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-001",
@@ -1059,7 +1213,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "柱内申辰来合局，即成江海发涛声。",
+        "gloss": "子与申辰合成水局，取象独处时反积成势。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-DZ-002",
@@ -1077,7 +1242,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "东南正是身强地，西北休囚已丧形。",
+        "gloss": "午火得东南为强、入西北为衰，取象热闹中得劲。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-DZ-003",
@@ -1095,7 +1271,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "若归时日秋金重，更向西行患不禁。",
+        "gloss": "卯居日时遇秋金则受伤，取象对秩序敏感。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-DZ-004",
@@ -1113,7 +1300,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "假能三合能坚锐，不比顽金未炼成。",
+        "gloss": "酉金合局则坚锐成器，取象收敛求稳。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-DZ-005",
@@ -1131,7 +1329,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "水木重逢西北运，只愁原土不能存。",
+        "gloss": "辰土遇水木重则难守，取象重视储备余量。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-DZ-006",
@@ -1149,7 +1358,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "天罗虽是迷魂阵，火命逢之独有伤。",
+        "gloss": "戌为天罗之地，取象界限分明。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-001",
@@ -1167,7 +1387,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "若逢午破应无定，纵遇卯刑还有情。",
+        "gloss": "子与午冲、与卯刑而情未绝，取象关门推进亦有波折。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-002",
@@ -1185,7 +1416,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "刑冲戌未非无用，类聚鸡蛇信有方。",
+        "gloss": "丑与戌未刑冲、与酉巳类聚，取象收尾慢而稳。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-003",
@@ -1203,7 +1445,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "超凡入圣惟逢午，破禄伤提独虑申。",
+        "gloss": "寅得午而发、遇申而伤，取象一件未完即谋下一件。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-004",
@@ -1221,7 +1474,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "祸见六冲应落叶，喜逢三合便成林。",
+        "gloss": "卯忌六冲而喜三合，取象需同做者认可。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-005",
@@ -1239,7 +1503,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "直须一钥能开库，若遇三冲即破门。",
+        "gloss": "辰为水库待钥而开，取象擅长整合资源。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-006",
@@ -1257,7 +1532,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "三形传送翻无害，一撞登明便有伤。",
+        "gloss": "巳与申合、与亥冲，取象高点一次推进。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-007",
@@ -1275,7 +1561,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "申子齐来能战克，戌寅同见越光明。",
+        "gloss": "午得寅戌则明、遇申子则战，取象愿公开呈现。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-008",
@@ -1293,7 +1590,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "无火怕行金水去，多寒偏爱丙丁来。",
+        "gloss": "未土须火而畏金水，取象倾向守成。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-009",
@@ -1311,7 +1619,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "木多无火终能胜，土重埋金却有凶。",
+        "gloss": "申金能胜木而畏土埋，取象留下方法承后。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-010",
@@ -1329,7 +1648,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "柱见水泥应有用，运临西北岂无情。",
+        "gloss": "酉金得水土为用、行西北为得地，取象精修到底。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-011",
@@ -1347,7 +1677,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "海窟冲龙生雨露，山头合虎动文章。",
+        "gloss": "戌与辰冲、与寅合，取象归档留后手。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-SZ-012",
@@ -1365,7 +1706,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "五湖归聚原成象，三合羁留正有心。",
+        "gloss": "亥水归聚成象而三合有情，取象先消化再决定。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-001",
@@ -1691,7 +2043,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "六月甲木",
+        "volume": "",
+        "quote": "六月甲木，木性虚焦。",
+        "gloss": "未月木气向收而性虚焦，故先收蓄后用事。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-012",
@@ -1710,7 +2073,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "四月丙火",
+        "volume": "",
+        "quote": "四月丙火，建禄于巳，火势炎炎。",
+        "gloss": "巳月丙火建禄得势，火气外扬，取象势能外放。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-013",
@@ -1729,7 +2103,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "七月丙火",
+        "volume": "",
+        "quote": "七月丙火，太阳转西，阳气衰矣。",
+        "gloss": "申月丙火如日过午，阳气转衰，取象务实收敛。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-014",
@@ -1748,7 +2133,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "戊己土月令专论（子月）",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-015",
@@ -1767,7 +2163,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "正月己土",
+        "volume": "",
+        "quote": "正月己土，田园犹冻，盖因腊气未除，余寒未退。",
+        "gloss": "寅月土气仍冻，须待暖而解，取象受压而后成形。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-016",
@@ -1786,7 +2193,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "八月庚金",
+        "volume": "",
+        "quote": "八月庚金，刚锐未退，用丁用甲，丙不可少。",
+        "gloss": "酉月庚金刚锐当令，取象锐利成形。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-017",
@@ -1805,7 +2223,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "二月庚金",
+        "volume": "",
+        "quote": "二月庚金，柱中自然有乙，当令之乙，见庚必输情于乙，此金有暗强之势。",
+        "gloss": "卯月庚金暗强而受制于乙，取象务实落地。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-018",
@@ -1824,7 +2253,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "十月壬水",
+        "volume": "",
+        "quote": "十月壬水司权，至旺之极，取戊为用。",
+        "gloss": "亥月壬水当权至旺，须戊土收束，取象深蓄待流。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-019",
@@ -1843,7 +2283,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "五月壬水",
+        "volume": "",
+        "quote": "五月壬水，丁旺壬弱，取癸为用，取庚为佐。",
+        "gloss": "午月火旺水弱，壬须比助，取象对外输出。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-020",
@@ -1862,7 +2313,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "三月壬水",
+        "volume": "",
+        "quote": "三月壬水，戊土司权，恐有推山填海之患。",
+        "gloss": "辰月戊土当权，水土相制，取象沉淀成型。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-SQ-001",
@@ -1880,7 +2342,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "麻衣神相",
+        "chapter": "掌形五行·方形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《麻衣神相》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-SQ-002",
@@ -1898,7 +2371,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "神相全编",
+        "chapter": "相掌·掌形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《神相全编》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-RT-001",
@@ -1916,7 +2400,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "麻衣神相",
+        "chapter": "掌形五行·长形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《麻衣神相》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-RT-002",
@@ -1934,7 +2429,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "神相全编",
+        "chapter": "相掌·掌形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《神相全编》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-RD-001",
@@ -1952,7 +2458,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "麻衣神相",
+        "chapter": "掌形五行·圆形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《麻衣神相》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-RD-002",
@@ -1970,7 +2487,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "神相全编",
+        "chapter": "相掌·掌形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《神相全编》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-OV-001",
@@ -1988,7 +2516,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "麻衣神相",
+        "chapter": "掌形五行·椭圆形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《麻衣神相》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-OV-002",
@@ -2006,7 +2545,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "神相全编",
+        "chapter": "相掌·掌形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《神相全编》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-SP-001",
@@ -2024,7 +2574,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "神相全编",
+        "chapter": "相掌·匙形",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《神相全编》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-SP-002",
@@ -2042,7 +2603,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-KN-001",
@@ -2060,7 +2632,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "神相全编",
+        "chapter": "相掌·指节骨相",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "《神相全编》通行本（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-KN-002",
@@ -2078,7 +2661,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-GE-001",
@@ -2094,7 +2688,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-GE-002",
@@ -2110,7 +2715,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-GE-003",
@@ -2126,7 +2742,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-GE-004",
@@ -2142,7 +2769,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "PS-GE-005",
@@ -2158,7 +2796,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "通行相法",
+        "chapter": "相法通则",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "通行相书（原文待核）",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-021",
@@ -2177,7 +2826,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "五月戊土",
+        "volume": "",
+        "quote": "五月戊土，仲夏火炎，先看壬水，次取甲木，丙火酌用。",
+        "gloss": "午月火炎土燥，须水火相济，取象得助而待动。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-022",
@@ -2196,7 +2856,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "八月戊土",
+        "volume": "",
+        "quote": "八月戊土，金泄身寒，赖丙照暖，喜水滋润，先丙后癸。",
+        "gloss": "酉月土气为金所泄，取象输出成器。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-023",
@@ -2215,7 +2886,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "十月戊土",
+        "volume": "",
+        "quote": "十月戊土，时值小阳，阳气略出，先用甲木，次取丙火。",
+        "gloss": "亥月土气仅存微阳，取象长线守成。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-024",
@@ -2234,7 +2916,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "二月己土",
+        "volume": "",
+        "quote": "二月己土，阳气渐升，虽禾稼未成，万物出土。",
+        "gloss": "卯月木旺推土而阳气渐升，取象被动生长。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-025",
@@ -2253,7 +2946,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "四月戊土",
+        "volume": "",
+        "quote": "四月戊土，阳气发升，寒气内藏，外实内虚，不畏火炎。",
+        "gloss": "巳月土外实内虚，须甲疏丙暖，取象得托而行。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-026",
@@ -2272,7 +2976,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "戊己土月令专论（丑月）",
+        "volume": "",
+        "quote": "",
+        "gloss": "",
+        "verification": "pending",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-027",
@@ -2291,7 +3006,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "四月壬水",
+        "volume": "",
+        "quote": "四月壬水，丙火司权，水弱极矣。",
+        "gloss": "巳月火旺水弱，取象以柔耗刚。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-028",
@@ -2310,7 +3036,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "八月壬水",
+        "volume": "",
+        "quote": "八月壬水，辛金司权，正金白水清，忌戊土为病，专用甲木。",
+        "gloss": "酉月金旺生水，取象源长而流缓。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-029",
@@ -2329,7 +3066,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "正月壬水",
+        "volume": "",
+        "quote": "正月壬水，汪洋之象，能并百川之流。",
+        "gloss": "寅月水势汪洋而泄于木，取象泄秀输出。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-030",
@@ -2348,7 +3096,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "九月壬水",
+        "volume": "",
+        "quote": "九月壬水进气，其性特厚。",
+        "gloss": "戌月土燥制水而水气初进，取象受限蓄势。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-031",
@@ -2367,7 +3126,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "十月丙火",
+        "volume": "",
+        "quote": "十月丙火，太阳失令，得见甲戊庚出干，可云科甲。",
+        "gloss": "亥月丙火失令受制，取象受制待显。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-032",
@@ -2386,7 +3156,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "三月丙火",
+        "volume": "",
+        "quote": "三月丙火，气渐炎升，用壬水。",
+        "gloss": "辰月火气渐升而遇湿土，取象持续转化。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-033",
@@ -2405,7 +3186,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "八月丙火",
+        "volume": "",
+        "quote": "八月丙火，日近黄昏，丙火之余光，存于光湖，仍用壬水辅映。",
+        "gloss": "酉月丙火仅存余光，取象以热取实。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-034",
@@ -2424,7 +3216,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "十二月丙火",
+        "volume": "",
+        "quote": "十二月丙火，气进二阳，侮雪欺霜，喜壬为用。",
+        "gloss": "丑月寒土晦火而阳气初进，取象小步验证。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-035",
@@ -2443,7 +3246,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "正月庚金",
+        "volume": "",
+        "quote": "正月庚金，木旺之际，有土皆死，不能生金，且金之寒气未除，先用丙暖庚性。",
+        "gloss": "寅月金寒木旺，取象硬取新局而费力。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-036",
@@ -2462,7 +3276,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "十一月庚金",
+        "volume": "",
+        "quote": "十一月庚金，天气严寒，仍取丁甲，次取丙火照暖。",
+        "gloss": "子月金寒水旺，取象泄气输出。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-037",
@@ -2481,7 +3306,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "四月庚金",
+        "volume": "",
+        "quote": "四月庚金，长生于巳，巳内有戊。",
+        "gloss": "巳月庚金受火炼，取象熔炼成器。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-038",
@@ -2500,7 +3336,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "七月甲木",
+        "volume": "",
+        "quote": "七月甲木，丁火为尊，庚金次之，庚金不可少。",
+        "gloss": "申月木受金裁而须丁火，取象受裁成材。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-039",
@@ -2519,7 +3366,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "三月甲木",
+        "volume": "",
+        "quote": "三月甲木，木气相竭。",
+        "gloss": "辰月木气将竭而土有余，取象扎根取养。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-040",
@@ -2538,7 +3396,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "十二月甲木",
+        "volume": "",
+        "quote": "十二月甲木，天寒气冻，木性极寒，无生发之象。",
+        "gloss": "丑月木气冻而待阳，取象破冻缓进。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴》",
+        "checkedAt": "2026-12-07"
+      }
     }
   ]
 }

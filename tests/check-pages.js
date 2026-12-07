@@ -11,6 +11,7 @@ const pages = [
   { name: 'index', url: BASE + '/', expect: ['main h1', '.nav a', '[data-theme-mode-btn]'], collect: "document.querySelector('h1').textContent" },
   { name: 'try', url: BASE + '/try/', expect: ['#grid .cell', '#wuxing', '#solar', '#rules', '.ad-slot', '#city option'], collect: "document.getElementById('grid').innerText.replace(/\\s+/g,' ').slice(0,400)" },
   { name: 'palm', url: BASE + '/palm/', expect: ['.palm-card', '#palmResult', '.ad-slot'], collect: "document.querySelectorAll('.palm-card').length + ' cards'" },
+  { name: 'name', url: BASE + '/name/', expect: ['#nameForm', '#nameInput', '#nameResult', '.ad-slot', '.faq-item'], collect: "document.querySelectorAll('.name-grid').length + ' grids|' + document.querySelectorAll('.faq-item').length + ' faq|' + (document.querySelector('#nameResult .pending') ? 'pending' : 'filled')" },
   { name: 'parity', url: BASE + '/tests/parity.html', expect: ['.parity tbody tr', '#summary'], collect: "document.getElementById('summary').textContent + ' | ' + document.getElementById('status').textContent" },
 ];
 

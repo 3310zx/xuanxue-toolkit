@@ -417,3 +417,35 @@ p { margin: 0 0 12px; }
 .citation-gloss { font-size: 13px; color: var(--on-surface-variant); }
 .citation-edition { font-size: 11px; }
 .citation-pending { margin-top: 8px; }
+
+/* 姓名三才页 /name/：表单、五格网格、三才轴 */
+.name-form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.name-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin: 10px 0 6px; }
+.name-grid { background: var(--surface-2); border: 1px solid var(--outline); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+.name-grid .ng-label { font-size: 12px; color: var(--on-surface-variant); }
+.name-grid .ng-value { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--on-surface); }
+.name-grid .ng-wx { font-size: 13px; font-weight: 600; margin-left: 6px; color: var(--primary); }
+.name-grid .ng-raw { font-size: 11px; color: var(--on-surface-variant); }
+.name-grid .ng-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; color: var(--on-surface-variant); }
+.sec-h { font-size: 15px; margin: 18px 0 8px; color: var(--on-surface); }
+.sancai-axis { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+.sc-node { background: var(--surface-2); border: 1px solid var(--outline); border-radius: var(--radius); padding: 8px 12px; text-align: center; min-width: 72px; }
+.sc-node .sc-label { display: block; font-size: 11px; color: var(--on-surface-variant); }
+.sc-node strong { font-size: 18px; }
+.sc-arrow { font-size: 12px; color: var(--on-surface-variant); }
+.sancai-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.sancai-lines { margin: 6px 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); }
+.name-conflict { margin-top: 10px; }
+.name-notes { margin: 6px 0; padding-left: 18px; }
+.name-missing-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.name-missing-field { max-width: 120px; }
+.name-method { margin: 6px 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+
+/* 姓名页：被忽略的非汉字字符提示 */
+.name-dropped {
+  border-left: 3px solid var(--warn, #b26a00);
+  background: var(--surface-2);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  margin: 0 0 14px;
+}

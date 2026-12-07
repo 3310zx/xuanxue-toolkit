@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>姓名三才五行解读 · 五格数理与三才结构 | 玄学小工具包试玩</title>
+<meta name="description" content="输入姓名即得五格（天格、人格、地格、外格、总格）与三才结构解读：笔画按康熙笔画计，缺字可手动补填；数理取近代通行 81 数理表，三才按天格、人格、地格的生克关系给出顺势 / 中和 / 留意三档倾向，并披露与数理档位不一致之处。不做取名推荐、不打分、不承诺吉凶，姓名只在浏览器内存中计算，不上传、不保存。">
+<meta name="keywords" content="姓名三才,五格数理,康熙笔画,三才五行,姓名解读,81数理,五格剖象">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://3310zx.github.io/xuanxue-toolkit/name/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://3310zx.github.io/xuanxue-toolkit/name/">
+<meta property="og:title" content="姓名三才五行解读 · 五格数理与三才结构">
+<meta property="og:description" content="五格 + 三才结构解读：康熙笔画、81 数理表、生克倾向三档；不做取名推荐、不保存姓名。">
+<meta property="og:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="玄学小工具包 · 姓名三才五行解读">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="姓名三才五行解读 · 五格数理与三才结构">
+<meta name="twitter:description" content="五格 + 三才结构解读：康熙笔画、81 数理表、生克倾向三档；不做取名推荐、不保存姓名。">
+<meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script type="application/ld+json" data-gen="faq">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "如何用五格与三才结构解读一个姓名",
+      "description": "在浏览器本地输入姓名，按康熙笔画得到五格与三才结构，再读本站自撰的结构倾向说明。姓名不上传、不保存。",
+      "inLanguage": "zh-CN",
+      "url": "https://3310zx.github.io/xuanxue-toolkit/name/",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "输入姓名",
+          "text": "填 2 个汉字以上，支持单姓、单姓双名与复姓双名；间隔符与空格会自动去掉，只取汉字。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "补填表外字笔画",
+          "text": "若姓名里有康熙笔画表未收录的字，页面会列出该字并要求你手动填笔画，站内不猜。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "读五格与三才结构",
+          "text": "先看天格、人格、地格、外格、总格的数理名与档位，再看三才生克结构给出的顺势 / 中和 / 留意倾向与口径披露。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-CN",
+      "url": "https://3310zx.github.io/xuanxue-toolkit/name/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "姓名笔画为什么按康熙笔画算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "五格剖象法沿用的是繁体（康熙）字形笔画，不是简体笔画。站内笔画表按繁体字形收录 9065 字，一简对多繁的字按本字计，并在结果下方注明另一口径。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要填写出生时间或生辰八字吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。本页只做字形结构计算：五格来自姓名笔画，三才来自五格五行，全程不涉及出生信息，也不做按日主五行选字。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会保存我输入的姓名吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。姓名只在当前页面内存中参与计算，不写入 localStorage、不进 URL、不发任何请求，刷新即清；页面也没有任何上传入口。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "三才结构是传统 125 条三才吉凶表吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。本站不复刻传统 125 条三才表，而是以人格为轴，看天格与地格对人格的生克，归并为 25 种结构，文案由本站自撰，只输出顺势 / 中和 / 留意三档倾向，不输出吉凶判词。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "生僻字算不出来怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "康熙笔画表未收录的字，页面会单独列出并要求你手动补填笔画后重算。表外字不猜笔画，是为了避免结果凭空生成；补填值只用于本次计算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "三才结论和五格数理档位不一致怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两边并列披露，不强行统一。三才讲三格之间的整体配合，81 数理讲单点节奏，二者口径不同；页面会在结果里显式提示不一致，建议合看而不取单一结论。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "姓名三才五行解读 · 五格数理与三才结构",
+  "inLanguage": "zh-CN",
+  "description": "五格数理与三才结构解读入口：康熙笔画、81 数理表、生克倾向三档；不做取名推荐、不保存姓名。",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "玄学小工具包 · 试玩站",
+    "url": "https://3310zx.github.io/xuanxue-toolkit/"
+  }
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-8250844529483545">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学<span>小工具包</span> · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="../try/">八字排盘</a>
+      <a href="../palm/">手型图鉴</a>
+      <a href="./">姓名三才</a>
+      <a href="../topics/">专题</a>
+      <a href="../tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>姓名三才五行解读</h1>
+  <p class="lede">填入姓名，得到五格（天格、人格、地格、外格、总格）与三才结构判读。笔画按康熙笔画计，数理取近代通行 81 数理表，三才只看「天格对人格、人格对地格」的生克关系。全部计算在浏览器里完成，姓名不上传、不保存。</p>
+
+  <section aria-labelledby="input">
+    <h2 id="input">输入姓名</h2>
+    <form class="card" id="nameForm" autocomplete="off">
+      <div class="name-form-row">
+        <label class="field" style="flex:1 1 220px">
+          <span>姓名（2 个汉字以上）</span>
+          <input type="text" id="nameInput" name="name" maxlength="24" placeholder="如 王小明、欧阳明华" required>
+        </label>
+      </div>
+      <p class="hint tiny muted" style="margin:6px 0 0">支持单姓、单姓双名、复姓双名；间隔符与空格会自动去掉，只取汉字。</p>
+      <p style="margin:12px 0 0"><button class="btn" type="submit" id="submit">开始解读</button>
+        <a class="btn ghost" href="#" id="nameClear" style="text-decoration:none;display:inline-block;margin-left:8px">清空</a></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="res">
+    <h2 id="res">解读结果</h2>
+    <div class="card" id="nameResult" aria-live="polite">
+      <div class="pending"><span class="badge">待输入</span>填入姓名后点「开始解读」，结果会出现在这里。</div>
+    </div>
+    <p class="tiny muted" style="margin-top:8px">数据处置：姓名只在当前页面内存中参与计算，不写入 localStorage、不进 URL、不发任何请求，刷新即清；表外字需你手动补填笔画，站内不猜。</p>
+  </section>
+
+  <aside class="ad-slot" id="ad-slot-name" aria-label="广告">
+    <p class="ad-label">广告</p>
+    <div class="ad-frame">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8250844529483545" data-ad-slot="5966315493" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+  </aside>
+
+  <section aria-labelledby="method">
+    <h2 id="method">看结果前先读这 3 条</h2>
+    <div class="card">
+      <ul class="name-method">
+        <li><strong>笔画口径</strong>：按康熙笔画（繁体字形）计，共收录 9065 字；一简对多繁的字按本字计并在下方注明另一口径，表外字不猜笔画，由你手动补填。</li>
+        <li><strong>数理口径</strong>：五格数理取近代通行 81 数理表（吉 / 半吉 / 凶），属近代通行表，各家口诀略有差异；格值超过 81 时循环减 80 归位后查表。</li>
+        <li><strong>三才口径</strong>：本站不复刻传统 125 条三才吉凶表，而是以人格为轴、看天格与地格对人格的生克，归并为 25 种结构，文案由本站自撰，只给「顺势 / 中和 / 留意」三档倾向，不输出吉凶判词。</li>
+      </ul>
+      <p class="tiny muted">三才倾向与人格数理档位不一致时，页面会并列披露两边结论，不强行统一成一句话。</p>
+    </div>
+  </section>
+  <!-- faq:auto:start 由 temp/gen_faq.py 生成，手改会被覆盖 -->
+  <section aria-labelledby="faq">
+    <h2 id="faq">常见问题</h2>
+    <div class="card">
+      <dl class="faq-list">
+        <div class="faq-item">
+          <dt>姓名笔画为什么按康熙笔画算？</dt>
+          <dd>五格剖象法沿用的是繁体（康熙）字形笔画，不是简体笔画。站内笔画表按繁体字形收录 9065 字，一简对多繁的字按本字计，并在结果下方注明另一口径。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>需要填写出生时间或生辰八字吗？</dt>
+          <dd>不需要。本页只做字形结构计算：五格来自姓名笔画，三才来自五格五行，全程不涉及出生信息，也不做按日主五行选字。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>会保存我输入的姓名吗？</dt>
+          <dd>不会。姓名只在当前页面内存中参与计算，不写入 localStorage、不进 URL、不发任何请求，刷新即清；页面也没有任何上传入口。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>三才结构是传统 125 条三才吉凶表吗？</dt>
+          <dd>不是。本站不复刻传统 125 条三才表，而是以人格为轴，看天格与地格对人格的生克，归并为 25 种结构，文案由本站自撰，只输出顺势 / 中和 / 留意三档倾向，不输出吉凶判词。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>生僻字算不出来怎么办？</dt>
+          <dd>康熙笔画表未收录的字，页面会单独列出并要求你手动补填笔画后重算。表外字不猜笔画，是为了避免结果凭空生成；补填值只用于本次计算。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>三才结论和五格数理档位不一致怎么办？</dt>
+          <dd>两边并列披露，不强行统一。三才讲三格之间的整体配合，81 数理讲单点节奏，二者口径不同；页面会在结果里显式提示不一致，建议合看而不取单一结论。</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <!-- faq:auto:end -->
+
+  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，五格剖象法为近代姓名学通行算法、非古籍原文，三才判读为本站自撰框架，均不构成科学结论，也不构成取名、改名的建议，不涉及医疗、投资、婚育等任何专业判断。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>本页不采集、不上传、不保存姓名，也不申请任何设备权限。</p>
+    <p>计算内核与字表同源：<code>assets/js/name-engine.js</code>、<code>assets/data/kangxi-strokes.js</code>（9065 字）、<code>assets/data/shuli81.js</code>（81 条），文案层见 <code>assets/name-rules.js</code>。</p>
+    <p class="sister-sites">姊妹站：
+      <a href="https://3310zx.github.io/mbti-test/">MBTI 认知功能测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/high-need-test/">「高需求朋友」测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/country/">最适合生活的国家测试</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/data/kangxi-strokes.js" defer></script>
+<script src="../assets/data/shuli81.js" defer></script>
+<script src="../assets/js/name-engine.js" defer></script>
+<script src="../assets/name-rules.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script src="../assets/js/app-name.js" defer></script>
+</body>
+</html>

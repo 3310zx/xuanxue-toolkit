@@ -8,7 +8,7 @@ const path = require('node:path');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9341;
 const BASE = 'http://127.0.0.1:8089/web-try';
-const urls = ['/', '/try/', '/palm/', '/tests/parity.html'];
+const urls = ['/', '/try/', '/palm/', '/name/', '/tests/parity.html'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {

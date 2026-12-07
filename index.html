@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>玄学小工具包 · 静态试玩站（八字排盘 / 手型图鉴）</title>
-<meta name="description" content="玄学小工具包试玩站：八字四柱排盘支持真太阳时经度校正、晚子时双流派与历史夏令时扣减，输出四柱、十神、藏干、纳音与五行分布；另有六型掌型图鉴可手动自选，附对应性格与倾向说明。纯静态页面，全部计算在本地浏览器完成，不上传任何数据。">
+<title>玄学小工具包 · 静态试玩站（八字排盘 / 手型图鉴 / 姓名三才）</title>
+<meta name="description" content="玄学小工具包试玩站：八字四柱排盘支持真太阳时经度校正、晚子时双流派与历史夏令时扣减，输出四柱、十神、藏干、纳音与五行分布；另有六型掌型图鉴可手动自选，附对应性格与倾向说明；姓名三才页按康熙笔画算五格，给出三才结构判读与 81 数理档位，并披露两者不一致之处。纯静态页面，全部计算在本地浏览器完成，不上传任何数据。">
 <meta name="keywords" content="八字排盘,四柱,真太阳时,晚子时,手型图鉴,娱乐向传统文化">
 <meta name="theme-color" content="#FBF8F2">
 <meta name="robots" content="index,follow">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://3310zx.github.io/xuanxue-toolkit/">
 <meta property="og:title" content="玄学小工具包 · 静态试玩站">
-<meta property="og:description" content="八字四柱排盘（真太阳时 / 晚子时双流派 / 历史夏令时）+ 六型掌型图鉴。纯静态、本地计算、不上传数据。">
+<meta property="og:description" content="八字四柱排盘（真太阳时 / 晚子时双流派 / 历史夏令时）+ 六型掌型图鉴 + 姓名五格三才解读。纯静态、本地计算、不上传数据。">
 <meta property="og:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
   "name": "玄学小工具包 · 试玩站",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web",
-  "description": "八字四柱排盘与六型掌型图鉴的纯静态试玩页，本地计算、不上传数据。",
+  "description": "八字四柱排盘、六型掌型图鉴与姓名五格三才解读的纯静态试玩页，本地计算、不上传数据。",
   "inLanguage": "zh-CN",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
 }
@@ -47,6 +47,7 @@
       <a href="./">首页</a>
       <a href="try/">八字排盘</a>
       <a href="palm/">手型图鉴</a>
+      <a href="name/">姓名三才</a>
       <a href="topics/">专题</a>
       <a href="tests/parity.html">口径校验</a>
     </nav>
@@ -63,7 +64,7 @@
   <p class="lede">纯静态页面、无框架、无构建步骤。排盘在你的浏览器里完成，出生信息不出本机；口径与 Flutter 版共用同一份配置与干支表。</p>
 
   <section aria-labelledby="tools">
-    <h2 id="tools">两个试玩入口</h2>
+    <h2 id="tools">三个试玩入口</h2>
     <div class="card">
       <h3 style="margin-top:0">八字四柱排盘</h3>
       <p>公历/农历输入、城市经度真太阳时、晚子时 <code>ziStart</code> / <code>midnight</code> 双流派、1986–1991 中国大陆夏令时自动扣减。输出四柱网格、十神、藏干、纳音与五行分布。</p>
@@ -73,6 +74,11 @@
       <h3 style="margin-top:0">手型图鉴（六型自选）</h3>
       <p>方形 / 长方形 / 圆形 / 椭圆形 / 匙形 / 结节六型对照要点，手动选出最接近的一型。<strong>不做图像识别、不申请相机权限、不采集照片。</strong></p>
       <p><a class="btn ghost" href="palm/" style="text-decoration:none;display:inline-block">查看图鉴 →</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">姓名三才五行（五格数理）</h3>
+      <p>输入姓名得到五格（天格 / 人格 / 地格 / 外格 / 总格）与三才结构判读：笔画按康熙笔画计，缺字可手动补填，数理取近代通行 81 数理表，并披露三才倾向与数理档位不一致之处。<strong>不保存、不上传姓名，不做取名推荐。</strong></p>
+      <p><a class="btn ghost" href="name/" style="text-decoration:none;display:inline-block">解读姓名 →</a></p>
     </div>
   </section>
 

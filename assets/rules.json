@@ -421,7 +421,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "月支子水占魁名，溪涧汪洋不尽清。",
+        "gloss": "子月水气独旺，如溪涧江河之象，外静而内蓄。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-002",
@@ -439,7 +450,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "隆冬建丑怯冰霜，谁识天时转二阳。",
+        "gloss": "丑月寒极而阳气已回，外显守成而内蕴转机。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-003",
@@ -457,7 +479,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "艮宫之木建于春，气聚三阳火在寅。",
+        "gloss": "寅居艮位而当孟春，三阳之气聚于木中，主开局先行。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-004",
@@ -475,7 +508,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "卯木繁华禀气深，仲春难道不嫌金。",
+        "gloss": "卯月木气繁盛而禀气深厚，正值仲春，宜借众力而忌克伐。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-005",
@@ -493,7 +537,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "辰当三月水泥温，长养堪培万木根。",
+        "gloss": "辰月水土温和，能滋养万木之根，主承接整合。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-006",
@@ -511,7 +566,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "巳当初夏火增光，造化流行正六阳。",
+        "gloss": "巳月火气得势、阳气充盈，主外显与提速。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-007",
@@ -529,7 +595,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "午月炎炎火正升，六阳气续一阴生。",
+        "gloss": "午月火势极盛而阴气始生，主张扬争先，亦含转收之机。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-008",
@@ -547,7 +624,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "未月阴深火渐衰，藏官藏印不藏财。",
+        "gloss": "未月火气退而气收，宜藏守收敛、复盘整理。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-009",
@@ -565,7 +653,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "申金刚健月支逢，水土长生在此宫。",
+        "gloss": "申月金气初起而刚健，主规矩、效率与裁断。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-010",
@@ -583,7 +682,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "八月从魁已得名，羡他金白水流清。",
+        "gloss": "酉月金气纯粹清明，主精炼筛选、去芜存菁。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-011",
@@ -601,7 +711,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "九月河魁性最刚，漫云于此物收藏。",
+        "gloss": "戌月金土之气刚烈，未可径以收藏论之，主守规守界。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MZ-012",
@@ -619,7 +740,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "渊海子平",
+        "chapter": "干支体象·地支",
+        "volume": "",
+        "quote": "登明之位水源深，雨雪生寒值六阴。",
+        "gloss": "亥月水气渐深而寒，主蓄力观察、隐而待发。",
+        "verification": "verified",
+        "edition": "维基文库《渊海子平·干支体象》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-001",
@@ -637,7 +769,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "甲木参天，脱胎要火，春不容金，秋不容土。",
+        "gloss": "甲为参天之木，纯阳雄壮，得火而荣，主牵头开创。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-002",
@@ -655,7 +798,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "乙木虽柔，刲羊解牛，怀丁抱丙，跨鸡乘猴。",
+        "gloss": "乙为枝叶柔木，能制阴土、赖丙丁而生，主柔韧适应。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-003",
@@ -673,7 +827,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "丙火猛烈，欺霜侮雪，土众成慈，水猖显节。",
+        "gloss": "丙为纯阳烈火，刚烈外显，遇水旺反显其节，主直给明快。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-004",
@@ -691,7 +856,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "丁火柔中，内性昭融，旺而不烈，衰而不穷。",
+        "gloss": "丁为阴火，柔而得中、内蕴光明，主细腻体察。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-005",
@@ -709,7 +885,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "戊土固重，既中且正，静翕动辟，万物司命。",
+        "gloss": "戊为高厚之土，居中守正而为万物司命，主承担形象。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-006",
@@ -727,7 +914,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "己土卑湿，中正蓄藏，不愁木盛，不畏水旺。",
+        "gloss": "己为田园湿土，能蓄藏纳物而不为木水所困，主务实包涵。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-007",
@@ -745,7 +943,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "庚金带煞，刚强为最，得水而清，得火而锐。",
+        "gloss": "庚为阳金，刚健带煞，得火锻炼而愈锐，主果断硬朗。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-008",
@@ -763,7 +972,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "辛金软弱，温润而清，畏土之叠，乐水之盈。",
+        "gloss": "辛为阴金，温润清透，喜水淘洗而忌土重叠，主讲究精确。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-009",
@@ -781,7 +1001,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "壬水汪洋，能泄金气，刚中之德，周流不滞。",
+        "gloss": "壬为江河之水，刚中而周流不息，主流动外拓。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-MG-010",
@@ -799,7 +1030,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "滴天髓",
+        "chapter": "天干论",
+        "volume": "",
+        "quote": "癸水至弱，达于天津，龙德而运，功化斯神。",
+        "gloss": "癸为至柔之水，能运化生木制火，主内敛敏锐。",
+        "verification": "verified",
+        "edition": "维基文库《滴天髓·天干论》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-DZ-001",

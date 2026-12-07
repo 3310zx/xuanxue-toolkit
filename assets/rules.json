@@ -53,7 +53,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "三命通会",
+        "chapter": "论五行",
+        "volume": "",
+        "quote": "火为太阳，性炎上。",
+        "gloss": "火取太阳炎上之象，性向外向上，故表现为表达与提速。",
+        "verification": "verified",
+        "edition": "识典古籍《三命通会·论五行》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-WX-003",
@@ -71,7 +82,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "三命通会",
+        "chapter": "论五行",
+        "volume": "",
+        "quote": "土无常性，视四时所乘，欲使相济得所，勿令太过弗及。",
+        "gloss": "土不执一性，随四时承载调和，贵在相济适中，故表现为承接、整合与兜底。",
+        "verification": "verified",
+        "edition": "识典古籍《三命通会·论五行》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-WX-004",
@@ -89,7 +111,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "三命通会",
+        "chapter": "论五行",
+        "volume": "",
+        "quote": "金为少阴，性沉下而有所止。",
+        "gloss": "金取少阴沉下之象，性有所止，故表现为取舍、边界与收敛。",
+        "verification": "verified",
+        "edition": "识典古籍《三命通会·论五行》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-WX-005",
@@ -107,7 +140,18 @@
       ],
       "severity": "NEUTRAL",
       "tier": "FREE",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "三命通会",
+        "chapter": "论五行",
+        "volume": "",
+        "quote": "水为太阴，性润下。",
+        "gloss": "水取太阴润下之象，性流通而不滞，故表现为观察、试探与适应。",
+        "verification": "verified",
+        "edition": "识典古籍《三命通会·论五行》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-YY-001",
@@ -1098,7 +1142,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论木",
+        "volume": "",
+        "quote": "木生于春，余寒犹存。喜火温暖，则无盘屈之患。",
+        "gloss": "春日之木尚带余寒，得火温暖方能舒展，故寅月木得时而开局顺。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论木》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-002",
@@ -1117,7 +1172,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论火",
+        "volume": "",
+        "quote": "夏月之火，秉令乘权。",
+        "gloss": "火当夏令而秉令乘权，故午月火得时，表现为外放与外显。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论火》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-003",
@@ -1136,7 +1202,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论金",
+        "volume": "",
+        "quote": "秋月之金，当权得令，火来煅炼，遂成钟鼎之材。",
+        "gloss": "秋金当令，经火煅炼而成器，故申月金得时，表现为条理与成器。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论金》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-004",
@@ -1155,7 +1232,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论水",
+        "volume": "",
+        "quote": "冬月之水，司令当权，遇火则增暖除寒，见土则形藏归化。",
+        "gloss": "冬水司令而能随火土转化，故子月水得时，表现为蓄势待用。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论水》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-005",
@@ -1174,7 +1262,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论四季月之土",
+        "volume": "",
+        "quote": "辰戌丑未，四土之神。惟未土为极旺。",
+        "gloss": "辰为四土之神之一，土居季月得位，故表现为承接整合、能作兜底。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论四季月之土》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-006",
@@ -1230,7 +1329,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论火",
+        "volume": "",
+        "quote": "冬月之火，体绝形亡，喜木生而有救，遇水克以为殃。",
+        "gloss": "冬火失令体弱，得木生扶方能复用，故子月火表现为表达待时。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论火》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-008",
@@ -1249,7 +1359,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论金",
+        "volume": "",
+        "quote": "夏月之金，尤为柔弱，形质未备，尤嫌死绝。",
+        "gloss": "夏金未成而畏火太过，故午月金表现为判断受热、易失准。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论金》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-009",
@@ -1268,7 +1389,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论木",
+        "volume": "",
+        "quote": "重见生旺，必用庚金斲凿，可成楝梁。",
+        "gloss": "春木生旺须金修削方能成材，故卯月木同气相长而待裁剪。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论木》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-010",
@@ -1287,7 +1419,18 @@
       ],
       "severity": "CAUTION",
       "tier": "PAID",
-      "version": "r1"
+      "version": "r1",
+      "citation": {
+        "sourceType": "public_domain",
+        "book": "穷通宝鉴",
+        "chapter": "论木",
+        "volume": "",
+        "quote": "冬月之木，盘屈在地，欲土多而培养。",
+        "gloss": "冬木伏藏待养，得土培养方能生根，故亥月木表现为得生待发。",
+        "verification": "verified",
+        "edition": "维基文库《穷通宝鉴·论木》",
+        "checkedAt": "2026-12-07"
+      }
     },
     {
       "ruleId": "BZ-CB-011",

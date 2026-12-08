@@ -449,3 +449,56 @@ p { margin: 0 0 12px; }
   border-radius: var(--radius);
   margin: 0 0 14px;
 }
+
+/* ---------- 姓名页：一生四幕（运程层） ---------- */
+.life-curve {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+}
+.life-seg { fill: transparent; stroke: var(--outline); stroke-width: 1; }
+.life-seg.is-now { fill: var(--primary-soft); }
+.life-seg-name { font-size: 13px; font-weight: 600; fill: var(--on-surface); }
+.life-seg-age { font-size: 11px; fill: var(--on-surface-variant); }
+.life-zero { stroke: var(--outline); stroke-width: 1; stroke-dasharray: 4 4; }
+.life-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.life-dot { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; }
+.life-dot.is-now { fill: var(--primary); }
+.life-now-line { stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .8; }
+.life-now-text { font-size: 11px; font-weight: 600; fill: var(--primary); }
+.life-legend { margin: 0 0 12px; }
+
+.life-act {
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 0 0 10px;
+}
+.life-act[data-act="bear"] { border-color: var(--primary); }
+.la-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.la-idx {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 12px; font-weight: 700;
+}
+.la-name { font-size: 15px; }
+.la-age { font-size: 12px; color: var(--on-surface-variant); }
+.la-now { background: var(--primary); color: var(--surface); }
+.la-grid { font-size: 13px; margin: 4px 0; color: var(--on-surface-variant); }
+.la-grid .badge { margin-left: 4px; }
+.la-bg { opacity: .85; }
+.la-link { margin-top: 6px; }
+.life-h4 { font-size: 14px; margin: 18px 0 8px; color: var(--on-surface); }
+.life-now-note { margin-top: 10px; }
+
+@media (max-width: 520px) {
+  .life-act { padding: 10px 12px; }
+  .la-name { font-size: 14px; }
+  .life-curve { margin-top: 6px; }
+}

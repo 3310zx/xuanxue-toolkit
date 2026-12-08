@@ -266,6 +266,11 @@
       zong: grid('zong', '总格', zongRaw),
     };
 
+    // 前运：名的各字笔画和，不加假成之 1（与地格的区别；单字名时 前运 = 地格 − 1）。
+    // 前运不是第五格，单列为运程字段，供 name-life-rules.js 的运程层使用。
+    const preRaw = gSum;
+    const preYun = grid('pre', '前运', preRaw);
+
     const tianToRen = relationOf(grids.tian.wuxing, grids.ren.wuxing);
     const renToDi = relationOf(grids.ren.wuxing, grids.di.wuxing);
 
@@ -324,6 +329,22 @@
           };
         }),
       grids: grids,
+      // 前运（运程层专用，不参与五格展示）：名的总画数，不加假成之 1。
+      preYun: preYun,
+      preYunNote:
+        gLen === 1
+          ? '单字名：前运取「' +
+            split.given +
+            '」' +
+            preRaw +
+            ' 画；地格另加假成 1 画为 ' +
+            diRaw +
+            ' 画。运程层按前运 ' +
+            preYun.value +
+            ' 看前半段。'
+          : '多字名：前运取名的各字笔画和 ' +
+            preRaw +
+            ' 画，与地格同源同数，运程层不重复计权（立身幕只按前运一处算）。',
       sancai: {
         tian: grids.tian.wuxing,
         ren: grids.ren.wuxing,

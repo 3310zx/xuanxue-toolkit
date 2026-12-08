@@ -75,7 +75,15 @@
           "name": "需要填写出生时间或生辰八字吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不需要。本页只做字形结构计算：五格来自姓名笔画，三才来自五格五行，全程不涉及出生信息，也不做按日主五行选字。"
+            "text": "不需要。五格与三才只来自姓名笔画和五格五行，全程不涉及出生信息，也不做按日主五行选字。出生年份是选填项：只取四位年份、不取月日时辰，仅用于在「一生四幕」图上标出你当前落在哪一幕，不参与任何推算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「一生四幕」是排大运流年吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。五格体系本身没有十年大运与流年干支排法，本站不排大运、不排流年，只用五格自带的四运（主运为一生主轴、副运为辅、前运看前半段、后运看中晚年）把一生分成起势、立身、承重、收成四段，只给阶段结构倾向，不预测具体事件，也不打分。"
           }
         },
         {
@@ -164,8 +172,13 @@
           <span>姓名（2 个汉字以上）</span>
           <input type="text" id="nameInput" name="name" maxlength="24" placeholder="如 王小明、欧阳明华" required>
         </label>
+        <label class="field" style="flex:0 1 140px">
+          <span>出生年份（选填）</span>
+          <input type="text" id="birthYear" name="birthYear" inputmode="numeric" maxlength="4" placeholder="如 1990">
+        </label>
       </div>
       <p class="hint tiny muted" style="margin:6px 0 0">支持单姓、单姓双名、复姓双名；间隔符与空格会自动去掉，只取汉字。</p>
+      <p class="hint tiny muted" style="margin:4px 0 0">出生年份选填：只取四位年份、不取月日时辰，仅用于在「一生四幕」图上标出你当前落在哪一幕，不参与任何推算，也不上传、不保存。</p>
       <p style="margin:12px 0 0"><button class="btn" type="submit" id="submit">开始解读</button>
         <a class="btn ghost" href="#" id="nameClear" style="text-decoration:none;display:inline-block;margin-left:8px">清空</a></p>
     </form>
@@ -194,6 +207,7 @@
         <li><strong>笔画口径</strong>：按康熙笔画（繁体字形）计，共收录 9065 字；一简对多繁的字按本字计并在下方注明另一口径，表外字不猜笔画，由你手动补填。</li>
         <li><strong>数理口径</strong>：五格数理取近代通行 81 数理表（吉 / 半吉 / 凶），属近代通行表，各家口诀略有差异；格值超过 81 时循环减 80 归位后查表。</li>
         <li><strong>三才口径</strong>：本站不复刻传统 125 条三才吉凶表，而是以人格为轴、看天格与地格对人格的生克，归并为 25 种结构，文案由本站自撰，只给「顺势 / 中和 / 留意」三档倾向，不输出吉凶判词。</li>
+        <li><strong>一生四幕口径</strong>：五格体系本身没有十年大运与流年排法，本站不排大运流年，只用五格自带的四运（主运 / 副运 / 前运 / 后运）把一生分为起势 0–17、立身 18–35、承重 36–54、收成 55 后四段，只给阶段结构倾向；年龄分界各家有 36 岁、38 岁等不同说法，此处采用细版四段，仅供参考。</li>
       </ul>
       <p class="tiny muted">三才倾向与人格数理档位不一致时，页面会并列披露两边结论，不强行统一成一句话。</p>
     </div>
@@ -209,7 +223,11 @@
         </div>
         <div class="faq-item">
           <dt>需要填写出生时间或生辰八字吗？</dt>
-          <dd>不需要。本页只做字形结构计算：五格来自姓名笔画，三才来自五格五行，全程不涉及出生信息，也不做按日主五行选字。</dd>
+          <dd>不需要。五格与三才只来自姓名笔画和五格五行，全程不涉及出生信息，也不做按日主五行选字。出生年份是选填项：只取四位年份、不取月日时辰，仅用于在「一生四幕」图上标出你当前落在哪一幕，不参与任何推算。</dd>
+        </div>
+        <div class="faq-item">
+          <dt>「一生四幕」是排大运流年吗？</dt>
+          <dd>不是。五格体系本身没有十年大运与流年干支排法，本站不排大运、不排流年，只用五格自带的四运（主运为一生主轴、副运为辅、前运看前半段、后运看中晚年）把一生分成起势、立身、承重、收成四段，只给阶段结构倾向，不预测具体事件，也不打分。</dd>
         </div>
         <div class="faq-item">
           <dt>会保存我输入的姓名吗？</dt>
@@ -238,7 +256,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>本页不采集、不上传、不保存姓名，也不申请任何设备权限。</p>
-    <p>计算内核与字表同源：<code>assets/js/name-engine.js</code>、<code>assets/data/kangxi-strokes.js</code>（9065 字）、<code>assets/data/shuli81.js</code>（81 条），文案层见 <code>assets/name-rules.js</code>。</p>
+    <p>计算内核与字表同源：<code>assets/js/name-engine.js</code>、<code>assets/data/kangxi-strokes.js</code>（9065 字）、<code>assets/data/shuli81.js</code>（81 条），文案层见 <code>assets/name-rules.js</code>，运程层见 <code>assets/name-life-rules.js</code>。</p>
     <p class="sister-sites">姊妹站：
       <a href="https://3310zx.github.io/mbti-test/">MBTI 认知功能测试</a> ·
       <a href="https://3310zx.github.io/mbti-test/high-need-test/">「高需求朋友」测试</a> ·
@@ -252,6 +270,7 @@
 <script src="../assets/data/shuli81.js" defer></script>
 <script src="../assets/js/name-engine.js" defer></script>
 <script src="../assets/name-rules.js" defer></script>
+<script src="../assets/name-life-rules.js" defer></script>
 <script src="../assets/js/theme.js" defer></script>
 <script src="../assets/js/app-name.js" defer></script>
 </body>

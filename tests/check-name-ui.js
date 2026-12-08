@@ -172,6 +172,125 @@ async function main() {
     check('结果区出现口径或建议文案 ' + c.input, out.advice, out.text.slice(0, 80));
   }
 
+  // 2b) 一生四幕：无出生年份也能出四幕；填年份后标出当前幕
+  const lifeNoYear = JSON.parse(await evalPage(`(() => {
+    const acts = [...document.querySelectorAll('#nameResult .life-act')];
+    const svg = document.querySelector('#nameResult svg.life-curve');
+    return JSON.stringify({
+      hasBirth: !!document.querySelector('#birthYear'),
+      acts: acts.length,
+      names: acts.map((a) => (a.querySelector('.la-name') || {}).textContent || ''),
+      ages: acts.map((a) => (a.querySelector('.la-age') || {}).textContent || ''),
+      hasSvg: !!svg && !!svg.querySelector('polyline'),
+      dots: svg ? svg.querySelectorAll('.life-dot').length : 0,
+      nowMarks: document.querySelectorAll('#nameResult .life-act .la-now').length,
+      cross: document.querySelectorAll('#nameResult .life-h4').length,
+      text: (document.getElementById('nameResult') || {}).textContent || '',
+    });
+  })()`));
+  check('姓名页含选填出生年份输入', lifeNoYear.hasBirth);
+  check('无出生年份也渲染四幕卡片与折线',
+    lifeNoYear.acts === 4 && lifeNoYear.hasSvg && lifeNoYear.dots === 4 && lifeNoYear.cross >= 1,
+    'acts=' + lifeNoYear.acts + ' dots=' + lifeNoYear.dots);
+  check('四幕为起势/立身/承重/收成且带年龄段',
+    lifeNoYear.names.join('|') === '起势|立身|承重|收成' &&
+    /0\s*[–-]\s*17/.test(lifeNoYear.ages[0]) && /55/.test(lifeNoYear.ages[3]),
+    lifeNoYear.names.join('|') + ' / ' + lifeNoYear.ages.join('|'));
+  check('未填年份时不标当前幕', lifeNoYear.nowMarks === 0, 'nowMarks=' + lifeNoYear.nowMarks);
+  check('四幕措辞克制、不写吉凶判词与打分',
+    /倾向|留意|平缓|偏顺/.test(lifeNoYear.text) && !/必(定|然)|注定|一定会|命定|分数为/.test(lifeNoYear.text),
+    lifeNoYear.text.slice(0, 60));
+
+  const lifeWithYear = JSON.parse(await evalPage(`(() => {
+    const by = document.getElementById('birthYear');
+    by.value = '1990';
+    by.dispatchEvent(new Event('change', { bubbles: true }));
+    const acts = [...document.querySelectorAll('#nameResult .life-act')];
+    const nowAct = acts.find((a) => a.querySelector('.la-now'));
+    const svg = document.querySelector('#nameResult svg.life-curve');
+    return JSON.stringify({
+      acts: acts.length,
+      nowAct: nowAct ? (nowAct.querySelector('.la-name') || {}).textContent : '',
+      nowLine: svg ? svg.querySelectorAll('.life-now-line').length : 0,
+      note: (document.querySelector('#nameResult .life-now-note') || {}).textContent || '',
+      url: location.href,
+      dump: JSON.stringify(Object.keys(localStorage)),
+    });
+  })()`));
+  check('填出生年份后标出当前幕且不重提表单',
+    lifeWithYear.acts === 4 && lifeWithYear.nowAct.length > 0 && lifeWithYear.nowLine === 1 &&
+    /1990/.test(lifeWithYear.note) && /岁/.test(lifeWithYear.note),
+    'act=' + lifeWithYear.nowAct + ' line=' + lifeWithYear.nowLine);
+  check('出生年份不进 URL', lifeWithYear.url === PAGE, lifeWithYear.url);
+  check('出生年份不用 localStorage 存', lifeWithYear.dump === '[]', lifeWithYear.dump);
+
+  // 重置年份，避免影响后续隐私断言
+  await evalPage(`(() => { const by = document.getElementById('birthYear'); by.value = ''; by.dispatchEvent(new Event('change', { bubbles: true })); return 1; })()`);
+
+  // 2b2) 四幕口径：多字名不重复计权、标签与文案同源、边界只披露一次、外格口径
+  const lifeFix = JSON.parse(await evalPage(`(() => {
+    const input = document.getElementById('nameInput');
+    input.value = '王小明';
+    document.getElementById('nameForm').requestSubmit();
+    const acts = [...document.querySelectorAll('#nameResult .life-act')];
+    const body = document.getElementById('nameResult');
+    const text = body.innerText.replace(/\\s+/g, ' ');
+    const count = (s) => text.split(s).length - 1;
+    const build = acts.find((a) => (a.querySelector('.la-name') || {}).textContent === '立身');
+    return JSON.stringify({
+      buildGrids: build ? [...build.querySelectorAll('.la-grid')].map((p) => p.textContent.replace(/\\s+/g, ' ')) : [],
+      dupMark: text.indexOf('不重复计权') >= 0,
+      preNote: text.indexOf('多字名：前运取名的各字笔画和') >= 0,
+      badges: [...document.querySelectorAll('#nameResult .name-conflict .badge')].map((b) => b.textContent.trim()),
+      postCount: count('与后运（36 岁后）'),
+      wai: text.indexOf('外格按名末字笔画加 1 计') >= 0,
+      acts: acts.map((a) => [
+        (a.querySelector('.la-name') || {}).textContent || '',
+        ([...a.querySelectorAll('.badge')].map((b) => b.textContent.trim()).filter((t) => t !== '当前')[0]) || '',
+        (a.querySelector('p.small') || {}).textContent || '',
+      ].join('|')),
+    });
+  })()`));
+  check('多字名立身幕不把前运与地格算两遍',
+    lifeFix.buildGrids.length === 2 && /同数/.test(lifeFix.buildGrids[1]) && lifeFix.dupMark && lifeFix.preNote,
+    lifeFix.buildGrids.join(' / '));
+  check('幕内倾向标签与评语文案同源同向',
+    lifeFix.acts.length === 4 && lifeFix.acts.every((s) => {
+      const tone = s.split('|')[1];
+      const txt = s.split('|')[2];
+      if (tone === '偏顺') return /偏顺|偏稳/.test(txt);
+      if (tone === '需留意') return /偏紧|反复|减负|守成/.test(txt);
+      return tone === '平缓' && /平缓/.test(txt);
+    }),
+    lifeFix.acts.map((s) => s.split('|').slice(0, 2).join('=')).join(' ; '));
+  check('主运与后运重叠的口径说明只出现一次', lifeFix.postCount === 1, 'postCount=' + lifeFix.postCount);
+  check('冲突徽标按类型分型展示',
+    lifeFix.badges.every((b) => b === '口径不一致' || b === '幕内张力'), lifeFix.badges.join('|') || '(无冲突)');
+  check('页面披露外格取法口径', lifeFix.wai);
+
+  // 2c) 移动端：375 宽下四幕与折线不横向溢出
+  await send('Emulation.setDeviceMetricsOverride',
+    { width: 375, height: 812, deviceScaleFactor: 2, mobile: true }, sid);
+  await evalPage(`(() => {
+    const i = document.getElementById('nameInput');
+    i.value = '欧阳明华';
+    document.getElementById('nameForm').requestSubmit();
+    const by = document.getElementById('birthYear');
+    by.value = '1990';
+    by.dispatchEvent(new Event('change', { bubbles: true }));
+    return 1;
+  })()`);
+  const mobileLife = JSON.parse(await evalPage(`JSON.stringify({
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+    acts: document.querySelectorAll('#nameResult .life-act').length,
+    actsWide: [...document.querySelectorAll('#nameResult .life-act')].filter((a) => a.scrollWidth > a.clientWidth + 1).length,
+  })`));
+  check('375 宽下四幕不横向溢出',
+    mobileLife.sw <= mobileLife.cw + 1 && mobileLife.acts === 4 && mobileLife.actsWide === 0,
+    'scrollW=' + mobileLife.sw + ' clientW=' + mobileLife.cw + ' actsWide=' + mobileLife.actsWide);
+  await send('Emulation.clearDeviceMetricsOverride', {}, sid);
+
   // 3) 表外字：不猜笔画，要求手动补填；补填后能算
   const missing = JSON.parse(await evalPage(`(() => {
     const input = document.getElementById('nameInput');
@@ -256,7 +375,8 @@ async function main() {
     (externalErrors.length ? ' (+外站脚本异常 ' + externalErrors.length + ' 条，归 external)' : ''));
   check('无预期外的外站请求', unexpectedExternal.length === 0, unexpectedExternal.slice(0, 3).join(' | '));
   check('三才内核与文案脚本均已加载', requests.some((u) => /name-engine\.js/.test(u)) &&
-    requests.some((u) => /name-rules\.js/.test(u)) && requests.some((u) => /kangxi-strokes\.js/.test(u)),
+    requests.some((u) => /name-rules\.js/.test(u)) && requests.some((u) => /name-life-rules\.js/.test(u)) &&
+    requests.some((u) => /kangxi-strokes\.js/.test(u)),
     requests.length + ' requests');
 
   await send('Target.closeTarget', { targetId: t.result.targetId });

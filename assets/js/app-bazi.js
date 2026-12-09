@@ -387,6 +387,53 @@
     host.innerHTML = html;
   }
 
+  // ---------- 分享图：只喂四柱与五行计数，不含出生时间/城市 ----------
+  function buildShareData(chart) {
+    const order = (WuXing && WuXing.order) || ['木', '火', '土', '金', '水'];
+    const count = chart.wuXingCount || {};
+    const names = { year: '年柱', month: '月柱', day: '日柱', hour: '时柱' };
+    const pillars = ['year', 'month', 'day', 'hour'].map((key) => {
+      const p = chart.pillars[key] || {};
+      return {
+        key: key,
+        label: names[key],
+        gan: p.gan || '',
+        zhi: p.zhi || '',
+        ganWx: p.ganWuXing || '',
+        zhiWx: p.zhiWuXing || '',
+        shiShen: p.shiShen || '',
+      };
+    });
+
+    let maxWx = order[0];
+    let minWx = order[0];
+    for (const wx of order) {
+      if ((count[wx] || 0) > (count[maxWx] || 0)) maxWx = wx;
+      if ((count[wx] || 0) < (count[minWx] || 0)) minWx = wx;
+    }
+    const dm = chart.dayMaster || {};
+    const parts = [];
+    if (dm.gan) parts.push('日主 ' + dm.gan + '（' + dm.wuXing + '·' + dm.yinYang + '）');
+    parts.push('五行偏' + maxWx + '（' + (count[maxWx] || 0) + '/8）');
+    parts.push(minWx + ' 最少（' + (count[minWx] || 0) + '/8）');
+
+    return {
+      kind: 'bazi',
+      title: '八字四柱',
+      subtitle: '公历或农历输入 · 真太阳时校正 · 本地计算',
+      seal: '本地排盘',
+      pillars: pillars,
+      wuxing: count,
+      conclusion: parts.join('｜'),
+    };
+  }
+
+  function mountShare(chart) {
+    const Card = root.XuanxueShareCard;
+    if (!Card) return;
+    Card.mount('shareHost', buildShareData(chart));
+  }
+
   // ---------- 主流程 ----------
   let busy = false;
 
@@ -415,6 +462,7 @@
       $('result').classList.remove('hidden');
       status.textContent = '排盘完成（本地计算，无网络请求）。';
       await renderRules(chart);
+      mountShare(chart);
       if (history.replaceState) {
         history.replaceState(null, '', location.pathname + location.search);
       }

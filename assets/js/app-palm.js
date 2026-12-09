@@ -88,8 +88,9 @@
     let html = '<h2 style="margin-top:0">你的选择</h2>';
     html += '<p><strong>' + esc(t.label) + '</strong> <span class="tiny muted">wire: ' + esc(t.wire) + '</span></p>';
     html += '<p class="small muted">' + esc(t.shape) + '</p>';
+    let result = null;
     if (state.status === Rules.STATUS.READY) {
-      const result = Rules.evaluate(state, { palmType: t.wire });
+      result = Rules.evaluate(state, { palmType: t.wire });
       const freeCount = result.freeHits.length;
       const lockedCount = result.paidHitsLocked.length + result.paidHits.length;
       html +=
@@ -141,6 +142,28 @@
       '<p class="disclaimer" style="margin-top:14px">数据处置：本页未申请相机权限、未采集、未上传、未保存任何照片；' +
       '掌型选择仅作为本机偏好记录保存在浏览器 localStorage（键名 <code>try_palm_type</code>），可随时清除。</p>';
     host.innerHTML = html;
+    mountShare(t, result);
+  }
+
+  // ---------- 分享图：掌型名称与观察要点，不含任何照片 ----------
+  function mountShare(t, result) {
+    const Card = root.XuanxueShareCard;
+    if (!Card || !t) return;
+    const freeCount = result && result.freeHits ? result.freeHits.length : 0;
+    const hitCount = result && result.hits ? result.hits.length : 0;
+    Card.mount('shareHost', {
+      kind: 'palm',
+      title: '掌型图鉴',
+      subtitle: '六型对照自选 · 不收照片、不上传',
+      seal: '掌型自选',
+      label: t.label,
+      shape: t.shape,
+      points: t.points || [],
+      types: (Types.TYPES || []).map((it) => ({ label: it.label, on: it.wire === t.wire })),
+      stats: hitCount
+        ? '已收录规则命中 ' + hitCount + ' 条，其中免费展示 ' + freeCount + ' 条'
+        : '该掌型暂无已收录条目',
+    });
   }
 
   function select(wire) {

@@ -502,3 +502,27 @@ p { margin: 0 0 12px; }
   .la-name { font-size: 14px; }
   .life-curve { margin-top: 6px; }
 }
+
+/* ---------- 分享图动作条（share-card.js） ---------- */
+.share-host { margin-top: 14px; }
+.share-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--outline, #e4dac7);
+  border-radius: 12px;
+  background: var(--surface-2, rgba(31,27,22,.03));
+}
+.share-row .btn { flex: 0 0 auto; }
+.share-row .tiny { flex: 1 1 160px; min-width: 120px; }
+.share-name-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.share-name-row input[type="checkbox"] { width: 16px; height: 16px; }
+.share-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px);
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 16px; border-radius: 10px;
+  background: rgba(31,27,22,.92); color: #fbf7ef;
+  font-size: 14px; line-height: 1.5; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  z-index: 60;
+}
+.share-toast.is-on { opacity: 1; transform: translate(-50%, 0); }

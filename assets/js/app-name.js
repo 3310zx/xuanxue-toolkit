@@ -362,6 +362,56 @@
       '<p class="disclaimer" style="margin-top:14px">本区只作结构解读与倾向参考：不做取名推荐、不打分、不承诺吉凶；' +
       '姓名仅在当前页面内存中参与计算，不写入浏览器存储、不进 URL、不发任何请求。</p>';
     host.innerHTML = html;
+    mountShare(res, ex);
+  }
+
+  // ---------- 分享图：五格 + 三才，姓名默认打码 ----------
+  function maskName(name) {
+    const a = Array.from(String(name || ''));
+    if (a.length <= 1) return name || '';
+    if (a.length === 2) return a[0] + '○';
+    return a[0] + a.slice(1, -1).map(() => '○').join('') + a[a.length - 1];
+  }
+
+  function buildShareData(res, ex, showReal) {
+    const grids = GRID_ORDER.map((k) => {
+      const g = res.grids[k] || {};
+      return {
+        label: g.label || k,
+        value: g.value === undefined ? '—' : g.value,
+        wuxing: g.wuxing || '',
+        grade: g.shuli ? g.shuli.grade : '',
+      };
+    });
+    const fullName = res.name || '';
+    return {
+      kind: 'name',
+      title: '名字五行',
+      subtitle: '五格数理 · 三才结构 · 康熙笔画',
+      seal: '五格解读',
+      name: showReal ? fullName : maskName(fullName),
+      nameNote: showReal ? '原样显示姓名' : '姓名默认打码，可原样显示',
+      grids: grids,
+      sancai: ex ? ex.key + ' · ' + ex.tendency : '',
+      summary: ex ? ex.summary : '',
+    };
+  }
+
+  function mountShare(res, ex) {
+    const Card = root.XuanxueShareCard;
+    if (!Card || !res || !res.grids) return;
+    Card.mount('shareHost', buildShareData(res, ex, false));
+
+    const row = document.querySelector('#shareHost .share-row');
+    if (!row) return;
+    const label = document.createElement('label');
+    label.className = 'share-name-row tiny muted';
+    label.innerHTML = '<input type="checkbox" id="shareRealName"> 原样显示姓名';
+    row.appendChild(label);
+    const box = label.querySelector('input');
+    box.addEventListener('change', () => {
+      root.__shareData = buildShareData(res, ex, box.checked);
+    });
   }
 
   let currentDropped = [];

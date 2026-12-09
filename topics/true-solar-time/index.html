@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真太阳时与时辰边界 · 同一时刻为何排出不同时柱 | 玄学小工具包</title>
+<meta name="description" content="同一串钟表时间排出不同时柱，差异来自三处口径：历史夏令时扣减、经度校正 (经度−120)×4 分钟与均时差、晚子时 ziStart/midnight 换日流派。本页按站内实现顺序拆开写清，附 1990-12-15 23:30 与 1986 上海夏令时锚点，不另立公式。">
+<meta name="keywords" content="真太阳时,均时差,经度校正,晚子时,ziStart,midnight,时辰边界,夏令时,时柱,时支">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/">
+<meta property="og:title" content="真太阳时与时辰边界 · 同一时刻为何排出不同时柱 | 玄学小工具包">
+<meta property="og:description" content="同一串钟表时间排出不同时柱，差异来自三处口径：历史夏令时扣减、经度校正 (经度−120)×4 分钟与均时差、晚子时 ziStart/midnight 换日流派。本页按站内实现顺序拆开写清，附 1990-12-15 23:30 与 1986 上海夏令时锚点，不另立公式。">
+<meta property="og:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="真太阳时与时辰边界 · 同一时刻为何排出不同时柱 | 玄学小工具包">
+<meta name="twitter:description" content="同一串钟表时间排出不同时柱，差异来自三处口径：历史夏令时扣减、经度校正 (经度−120)×4 分钟与均时差、晚子时 ziStart/midnight 换日流派。本页按站内实现顺序拆开写清，附 1990-12-15 23:30 与 1986 上海夏令时锚点，不另立公式。">
+<meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/topics.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "真太阳时与时辰边界：同一时刻为何排出不同时柱",
+  "description": "同一串钟表时间排出不同时柱，差异来自三处口径：历史夏令时扣减、经度校正 (经度−120)×4 分钟与均时差、晚子时 ziStart/midnight 换日流派。本页按站内实现顺序拆开写清，附 1990-12-15 23:30 与 1986 上海夏令时锚点，不另立公式。",
+  "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "玄学小工具包 · 试玩站",
+    "url": "https://3310zx.github.io/xuanxue-toolkit/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 6,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "三处口径，三个开关",
+        "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/#switches"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "第一步：先扣历史夏令时",
+        "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/#dst"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "第二步：经度校正 (经度−120)×4",
+        "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/#longitude"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "第三步：均时差与合计取整",
+        "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/#eot"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "时辰边界与晚子时两流派",
+        "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/#boundary"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "三处叠加的实例与核对方式",
+        "url": "https://3310zx.github.io/xuanxue-toolkit/topics/true-solar-time/#check"
+      }
+    ]
+  }
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-8250844529483545">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../">玄学小工具包</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../../">首页</a>
+      <a href="../../try/">八字排盘</a>
+      <a href="../../palm/">手型图鉴</a>
+      <a href="../../topics/">专题</a>
+      <a href="../../glossary/">术语</a>
+      <a href="../../tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="breadcrumb"><a href="../../">首页</a> / <a href="../">专题</a> / 真太阳时与时辰边界</p>
+  <h1>真太阳时与时辰边界：同一时刻为何排出不同时柱</h1>
+  <p class="lede">同样一串钟表时间，两个人各排一次盘，时柱可能不一样。差异通常不出在年月日，而出在三处口径：历史夏令时扣不扣、经度与均时差补不补、换日时刻按子初还是午夜。本页按站内排盘实际的换算顺序拆开写，只写已经实现对拍过的口径，不另立公式。</p>
+
+  <section aria-labelledby="switches">
+    <h2 id="switches">三处口径，三个开关</h2>
+    <div class="card">
+      <ul class="notice-list" style="font-size:14px">
+        <li><strong>历史夏令时</strong>：按出生地时区判定，命中夏令时区间就先扣回标准时再排盘。中国大陆 1986–1991 年的夏令时区间已覆盖，港澳台历史夏令时同样按当地时区规则判定。</li>
+        <li><strong>真太阳时</strong>：在标准时之上叠加经度项与均时差。经度项为（经度 − 120）× 4 分钟，均时差按出生日期代入公式计算。</li>
+        <li><strong>换日流派</strong>：<code>ziStart</code> 取子初换日、<code>midnight</code> 取午夜换日，只影响日柱与时柱，不影响年柱、月柱。</li>
+        <li><strong>三者互不替代</strong>：关掉真太阳时，历史夏令时仍然照扣；换一个换日流派，也不会改写经度校正的结果。判断「为什么不一样」时，先把这三个开关各自的状态记下来。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="dst">
+    <h2 id="dst">第一步：先扣历史夏令时，得到标准时</h2>
+    <div class="card">
+      <p>站内不是查一张写死的年份表，而是按出生地时区现场解析：把输入的墙钟时间当作一个没有偏移的时刻，在它前后 48 小时范围内每 6 小时采样一次真实偏移，另外补采当年 1 月 15 日与 7 月 15 日 12:00 作基线，取其中最小的偏移作为标准偏移。再把候选偏移反算回瞬时，能自洽还原原时刻的那个即为解；无解说明这一时刻落在时区切换的空档里，多解说明落在重叠里，重叠时取较晚的偏移，也就是夏令时那一侧；折算出的夏令时偏移为负值时归零。</p>
+      <p>浏览器端用 <code>Intl</code> 提供的时区数据库，core 端用 IANA 规则与离线 tzdata，两边是同一条规则的两种实现，所以同一城市的夏令时判定结果应当一致。1986 年的锚点很能说明这一步的影响：钟表上的 1986-05-29 00:00 在上海属于夏令时，扣减 60 分钟后实际取的是 1986-05-28 23:00，按午夜换日排出来是日柱壬申、时柱庚子。钟表写着「29 日凌晨」，标准时里却还是 28 日深夜，日柱因此落在 28 日那一组干支上。</p>
+      <p class="small muted" style="font-size:13px">记忆点：夏令时是一小时的整段位移，它比经度校正和均时差都大得多，也是三处口径里最容易把日柱整个推到前一天的项。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="longitude">
+    <h2 id="longitude">第二步：经度校正，（经度 − 120）× 4 分钟</h2>
+    <div class="card">
+      <p>东八区以东经 120 度为中央经线，真太阳时的经度项按「每偏离 1 个经度折 4 分钟」换算，写成式子就是（经度 − 120）× 4，东偏为正、西偏为负。代码里对应的就是经度校正这一项 <code>longitudeCorrectionMinutes(longitude)</code>，输入一个经度值，返回分钟数。</p>
+      <p>按这个式子，东经 116.4 度换算为（116.4 − 120）× 4 = −14.4 分钟，也就是当地真太阳时会比标准时慢十四分钟多一点；东经 87.6 度换算为（87.6 − 120）× 4 = −129.6 分钟，慢了将近两小时十分。同一份出生时间，选北京和选西部城市，时柱可能完全不同，原因就在这个线性项上，并不神秘。</p>
+      <p>经度取自 core 内置的城市表，由表单里选择的出生城市决定，页面不要求手填数字。如果表单里没选城市，就没有经度可用，明细区会提示「未提供出生地经度，真太阳时仅作零经度差处理，请补充出生城市」——此时即便把真太阳时打开，经度项也按 0 计算，等于只算了均时差。这也是「我明明开了真太阳时却没变化」最常见的原因。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="eot">
+    <h2 id="eot">第三步：均时差，与合计取整</h2>
+    <div class="card">
+      <p>均时差来自地球公转速度不均与黄赤交角，表现为真太阳时与平太阳时在一年之内有周期性出入，量级在正负十六分钟以内。站内按出生日期取一年中的第几天代入日期公式计算，逐日变化，不按月取整。实现写在真太阳时模块的 <code>equationOfTimeMinutes()</code> 里，并与 core 侧的同名公式对齐——两端用的是同一个式子，不是各自凑一个近似值。</p>
+      <p>本页不展开系数表，也不提供替代算法，只交代它在合计里占的位置：合计校正 = 经度项 + 均时差，再按四舍五入取整到分钟，加到标准时上得到真太阳时。之所以要提「离时辰分界只剩十几分钟」的情形，是因为均时差这一项单独就足以把时支推到隔壁，而它和经度项的量级接近，两者不能只算一个。</p>
+      <p>还有一条默认值需要写明：站内默认把真太阳时校正只作用于时辰语义（<code>trueSolarTimeApplyToHourOnly = true</code>），也就是用校正后的时间去判断落在哪个时辰，而不把年柱、月柱、日柱跟着整体平移。这条默认值决定了真太阳时主要改的是时柱，而不是把整张盘往前后挪十几分钟。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="boundary">
+    <h2 id="boundary">时辰边界：两小时一段，23:00 起子</h2>
+    <div class="card">
+      <p>时支按「（小时 + 1）除 24 取余，再整除 2」划分，也就是每个地支覆盖两个整点小时，子时从 23:00 起算。这条规则读起来简单，落到边界上却很要紧：22:59 与 23:00 属于两个不同时辰，00:59 与 01:00 同理。时干不独立取值，用五鼠遁由日干推出来——日干决定起点，时支决定步数，所以日柱一变，时干会跟着变。</p>
+      <p>换日流派的分歧因此同时体现在两个位置。规则库与排盘页都把它写成显式选项：</p>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;margin:10px 0">
+        <thead>
+          <tr><th style="text-align:left;padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.35)">钟表时间</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.35)">流派</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.35)">排出的日柱 / 时柱</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:6px 8px">1990-12-15 23:30</td><td style="padding:6px 8px"><code>ziStart</code></td><td style="padding:6px 8px">日 乙卯 / 时 丙子</td></tr>
+          <tr><td style="padding:6px 8px">1990-12-15 23:30</td><td style="padding:6px 8px"><code>midnight</code></td><td style="padding:6px 8px">日 甲寅 / 时 甲子</td></tr>
+          <tr><td style="padding:6px 8px">1990-12-16 00:30</td><td style="padding:6px 8px">两派一致</td><td style="padding:6px 8px">日 乙卯 / 时 丙子</td></tr>
+          <tr><td style="padding:6px 8px">1986-05-29 00:00（上海）</td><td style="padding:6px 8px">夏令时扣减 + <code>midnight</code></td><td style="padding:6px 8px">日 壬申 / 时 庚子</td></tr>
+        </tbody>
+      </table>
+      <p>子初换日取当天 23:00 即进次日，午夜换日则让 23:00 到 23:59 仍算当日，两派在 23:00–23:59 这个窗口给出不同的日柱，时干再由日干推出，于是时柱也跟着不同；过了 00:00，两派重新合流。所以「晚子时」是一个只在深夜出现的窗口，不是全天差异，更不是数据错误：两派都是站内实现，也都在口径校验页里列了对照结果。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="check">
+    <h2 id="check">三处叠加：一次十几分钟的校正就能改时支</h2>
+    <div class="card">
+      <p>举个只算经度项的账：某地经度使经度项为 −14 分钟，钟表 01:05 出生，校正后落点是 00:51，时支由丑回到子；若均时差再叠加几分钟，落点还会继续移动。反过来，钟表 13:20 这类远离边界的时间，正负十六分钟内的合计量通常推不动时支，切换开关前后结果一致。所以想自查换算是真生效还是被跳过，最简单的办法是先挑一个远离时辰边界的时间试，再看离边界十几分钟的那一个。</p>
+      <p>想逐项对账，可以看排盘明细：真太阳时那一栏会把标准时、经度校正、均时差、合计取整分开列出，不是只给一个最终时间。<a href="../../tests/parity.html">口径校验页</a>列了本页出现的四个锚点，与 core 侧的对拍结果同源。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rule">
+    <h2 id="rule">时支条目怎么读：只讲倾向，不参与换日</h2>
+    <div class="card">
+      <p>规则库把时支拆成 12 条描述，每条都带编号、出处与置信度。例如时支为子这一条，引文原样取自规则库条目 BZ-SZ-001：</p>
+    </div>
+<article class="rule-card" id="BZ-SZ-001">
+  <h3>时支为子（仲冬）：关起门来推进 <span class="rule-id">BZ-SZ-001</span></h3>
+  <p>时支属子，推进事情时偏好收拢范围、独自把节奏定下来，对外呈现往往是「做完了再说」。需要留意的是，独自推进久了，协作方可能不知道进度卡在哪一段。这条只描述时支的取向，与它落在哪一天、走哪个换日流派无关。</p>
+  <p class="rule-meta">出处：规则库条目 BZ-SZ-001，《渊海子平》「干支体象·地支」：「若逢午破应无定，纵遇卯刑还有情。」 · 免费条目</p>
+</article>
+  <section aria-labelledby="rule-read">
+    <div class="card">
+      <p>这类条目回答的是「这个时辰长什么样」，不回答「这个时辰从哪一刻开始」。换日只由 <code>ziStart</code> 与 <code>midnight</code> 决定，两者不要混读：把晚子时的分歧当成时支条目的矛盾，是最常见的误读。规则库里其余时支条目同样是这个口径，逐条可查，且都标了编号，方便按编号回查原文与核验状态。</p>
+    </div>
+  </section>
+
+  <aside class="ad-slot" aria-label="广告">
+    <p class="ad-label">广告</p>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8250844529483545" data-ad-slot="5966315493" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+  </aside>
+
+  <div class="card cta-card">
+    <p><strong>把自己那次排盘的三个开关对一遍：</strong>排盘页可以选城市、开关真太阳时、切换晚子时流派，明细里会分别列出经度校正与均时差，全部在你的浏览器里算，出生信息不上传。</p>
+    <p><a class="btn" href="../../try/" style="text-decoration:none;display:inline-block">进入八字排盘 →</a>　<a class="btn ghost" href="../../glossary/" style="text-decoration:none;display:inline-block">术语词典 →</a></p>
+  </div>
+  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，条目描述的是倾向而非断语，不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>玄学小工具包 · 静态试玩站（原生 HTML/CSS/JS，无框架、无构建步骤）。</p>
+    <p>本页解读条目与站内排盘、掌型功能共用同一份规则库（ruleVersion r4，共 116 条），每条均标注编号、出处与置信度。</p>
+    <p class="sister-sites">姊妹站：
+      <a href="https://3310zx.github.io/mbti-test/">MBTI 认知功能测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/high-need-test/">「高需求朋友」测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/country/">最适合生活的国家测试</a>
+    </p>
+  </div>
+</footer>
+<script src="../../assets/js/theme.js" defer></script>
+</body>
+</html>

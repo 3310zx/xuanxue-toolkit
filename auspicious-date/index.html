@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能综合择日助手 · 事项与日期区间检索 | 玄学小工具包试玩</title>
+<meta name="description" content="按事项与日期区间检索候选日期：逐日给出公历、农历、干支、节气、生肖、日冲、冲煞方向、建除十二值，并列出命中的评分规则、未能判断的规则与提示类规则。分值只是当前规则命中情况的统计，不代表吉凶程度；提示类规则不参与评分、也不会自动排除日期。全部计算在浏览器本地完成。">
+<meta name="keywords" content="择日,智能择日,建除十二值,干支,节气,冲煞,事项择日,传统历法">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://3310zx.github.io/xuanxue-toolkit/auspicious-date/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://3310zx.github.io/xuanxue-toolkit/auspicious-date/">
+<meta property="og:title" content="智能综合择日助手 · 事项与日期区间检索">
+<meta property="og:description" content="按事项检索日期区间，逐日展示历法维度、命中规则与提示类规则；分值不是吉凶刻度，提示类规则不参与评分。">
+<meta property="og:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="玄学小工具包 · 智能综合择日助手">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="智能综合择日助手 · 事项与日期区间检索">
+<meta name="twitter:description" content="逐日展示历法维度与规则命中情况；分值是本轮规则统计口径，不是吉凶刻度。">
+<meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261210.1">
+<link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261210.1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "智能综合择日助手",
+      "url": "https://3310zx.github.io/xuanxue-toolkit/auspicious-date/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any (浏览器内置计算)",
+      "inLanguage": "zh-CN",
+      "description": "按事项与日期区间逐日展示公历、农历、干支、节气、生肖、日冲、冲煞方向与建除十二值，并披露评分规则命中情况、未能判断的规则与提示类规则。分值为自建规则口径的统计值，不是吉凶刻度。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-CN",
+      "url": "https://3310zx.github.io/xuanxue-toolkit/auspicious-date/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "分值高就代表这天吉利吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。分值只是「当前规则集命中情况」的统计结果，公式为 50 + 50 ×（命中权重合计 ÷ 可评估权重合计）。基线 50 是权重统计的起点，不是吉凶刻度中点，也不代表中等吉利或刚刚及格。本工具不输出吉凶判词，也不预测具体事件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「提示类规则」是什么，会影响结果吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "提示类规则（advisory）只作传统历法参考提示，不参与评分、不进分母、也不会自动排除该日期。它们与评分构成分区展示，不会显示为扣分项。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么有些事项查不出结果？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "部分事项目前没有已启用且可适用、来源状态可说明的规则（例如装修），此时页面会显示「规则数据不足」，不输出分值也不排序，避免编造结论。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "填写的出生信息会被保存或上传吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。出生日期只在当前页面内存中参与「日冲本人生肖」判断，取立春口径年支，不做八字匹配；不写入 localStorage、不进 URL、不上传、不写远程日志，刷新即清。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="../assets/js/lunar-loader.js?v=20261210.1" defer></script>
+<script src="../assets/js/auspicious-date-calendar.js?v=20261210.1" defer></script>
+<script src="../assets/js/auspicious-date-rules.js?v=20261210.1" defer></script>
+<script src="../assets/js/auspicious-date-engine.js?v=20261210.1" defer></script>
+<script src="../assets/js/auspicious-date-ui.js?v=20261210.1" defer></script>
+<script src="../assets/js/theme.js?v=20261210.1" defer></script>
+</head>
+<body>
+<a class="ad-skip" href="#main">跳到主内容</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学<span>小工具包</span> · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="../try/">八字排盘</a>
+      <a href="../palm/">手型图鉴</a>
+      <a href="../name/">姓名三才</a>
+      <a href="./" aria-current="page">择日助手</a>
+      <a href="../topics/">专题</a>
+      <a href="../glossary/">术语</a>
+      <a href="../tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <h1>智能综合择日助手</h1>
+  <p class="lede">选一个事项、给出日期区间，页面按自建规则集逐日列出公历、农历、干支、节气、生肖与日冲、冲煞方向、建除十二值，并列出命中的评分规则、尚未能判断的规则和提示类规则。分值只反映「本轮规则命中情况」，不是吉凶刻度；本工具不写吉凶断语、不预测具体事件，也不做客观排名。</p>
+
+  <section aria-labelledby="query-title">
+    <h2 id="query-title">第一步 · 选择事项与日期区间</h2>
+    <form class="card" id="adForm" autocomplete="off" novalidate>
+      <fieldset class="ad-fieldset">
+        <legend class="ad-legend-title">L1 · 必填条件</legend>
+        <div class="form-grid">
+          <p class="field">
+            <label for="eventId"><span>事项</span></label>
+            <select id="eventId" name="eventId" aria-describedby="eventNote" required>
+              <option value="">请选择事项（来自事项配置）</option>
+            </select>
+            <span class="hint tiny muted" id="eventNote">事项与规则覆盖状态全部来自站点的事项配置文件，页面不内置第二套事项清单。规则覆盖为「部分」时结论不完整，覆盖为「无」时不出分值与排列。</span>
+          </p>
+          <p class="field">
+            <label for="startDate"><span>开始日期</span></label>
+            <input type="date" id="startDate" name="startDate" aria-describedby="startNote" required>
+            <span class="hint tiny muted" id="startNote">按 Asia/Shanghai 时区的日历日计算，含当天。</span>
+          </p>
+          <p class="field">
+            <label for="endDate"><span>结束日期</span></label>
+            <input type="date" id="endDate" name="endDate" aria-describedby="endNote" required>
+            <span class="hint tiny muted" id="endNote">含当天；单次查询上限 366 天，区间过长请分段查。</span>
+          </p>
+        </div>
+      </fieldset>
+
+      <details class="ad-fold" id="adL2">
+        <summary>L2 · 可选个人条件（不填也能查，填了只影响对应维度）</summary>
+        <div class="ad-fold-body">
+          <p class="hint tiny muted">只有当前事项的规则集真的包含对应维度时，下面的输入才可用；不可用的项会直接隐藏，不会出现「填了但引擎不用」的情况。</p>
+          <div class="form-grid">
+            <p class="field" id="birthField" hidden>
+              <label for="birthDate"><span>当事人出生日期（选填）</span></label>
+              <input type="date" id="birthDate" name="birthDate" aria-describedby="birthNote">
+              <span class="hint tiny muted" id="birthNote">已启用：该事项规则集中含「日冲本人生肖」维度，仅取立春口径年支，不做八字匹配。</span>
+            </p>
+            <p class="field" id="travelDirectionField" hidden>
+              <label for="travelDirection"><span>出行方位（选填）</span></label>
+              <select id="travelDirection" name="travelDirection" aria-describedby="travelDirectionNote">
+                <option value="">未提供</option>
+                <option value="北">北</option>
+                <option value="南">南</option>
+                <option value="东">东</option>
+                <option value="西">西</option>
+                <option value="东北">东北</option>
+                <option value="东南">东南</option>
+                <option value="西北">西北</option>
+                <option value="西南">西南</option>
+              </select>
+              <span class="hint tiny muted" id="travelDirectionNote">已启用：该事项规则集中含「冲煞方位冲突」维度，仅比对四正/四隅汉字方位。</span>
+            </p>
+          </div>
+          <p class="hint tiny muted">出生信息只在本次浏览器的内存里参与计算：不写入 localStorage、不进 URL、不上传、不写远程日志，刷新或关闭页面即失效。</p>
+        </div>
+      </details>
+
+      <div class="ad-reserved" id="adL3" aria-labelledby="adL3Title">
+        <p class="ad-reserved-title" id="adL3Title">L3 · 预留条件（第一版暂不可用）</p>
+        <ul class="ad-reserved-list">
+          <li><span class="ad-tag-off">暂不可用</span>出生时辰：四柱排盘口径尚未建立可核验规则，本版不提供该输入。</li>
+          <li><span class="ad-tag-off">暂不可用</span>出生地 / 真太阳时：缺少经度修正与核验来源，本版不提供该输入。</li>
+          <li><span class="ad-tag-off">暂不可用</span>流派 / 权重档偏好：本版固定使用事项配置中的默认权重档，不开放自选流派。</li>
+        </ul>
+        <p class="hint tiny muted">以上三项在本版不渲染任何输入控件，避免出现填了也不会被使用的无效字段。</p>
+      </div>
+
+      <p class="actions">
+        <button class="btn" type="submit" id="adSubmit">查询</button>
+        <button class="btn ghost" type="button" id="adReset">清空条件</button>
+      </p>
+      <p class="status" id="adStatus" role="status" aria-live="polite" data-state="idle">等待输入</p>
+      <ul class="ad-error-list" id="adErrors" role="alert" aria-live="assertive" hidden></ul>
+    </form>
+  </section>
+
+  <section aria-labelledby="result-title">
+    <h2 id="result-title">第二步 · 逐日结果</h2>
+    <div class="card" id="adResult" aria-live="polite" aria-busy="false">
+      <div class="ad-block is-info"><p class="ad-block-title">尚未查询</p><p>选择事项与日期区间后点击「查询」，结果会显示在这里。</p></div>
+    </div>
+    <p class="tiny muted" style="margin-top:8px">提示类规则（advisory）一律显示在每一天的可见区域，不放进折叠面板：仅作传统历法参考提示，不参与评分，也不会自动排除该日期。</p>
+  </section>
+
+  <section aria-labelledby="panel-title">
+    <h2 id="panel-title">第三步 · 数据透明度</h2>
+    <div class="card" id="adPanel">
+      <p class="ad-note">正在加载配置…</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="rule-readme">
+    <h2 id="rule-readme">看结果前先读这 4 条</h2>
+    <div class="card">
+      <ul class="ad-rules intro">
+        <li><strong>分值口径</strong>：分值 = 50 + 50 ×（命中权重合计 ÷ 可评估权重合计），只计本事项可评估的评分规则。基线 50 是权重统计的起点，不是吉凶刻度中点，也不代表「中等吉利」或「刚刚及格」；分值与吉凶程度不存在线性对应。</li>
+        <li><strong>不计入分母的情况</strong>：维度未知（如未提供出生信息时的「日冲本人生肖」）、当前权重档缺少该权重键、权重被配置为 0，都不进分子也不进分母，并在详情里标注原因。</li>
+        <li><strong>提示类规则不进评分</strong>：advisory/info 类规则不参与评分、不影响排列、不进入排除清单，与评分构成分区展示，不显示为扣分项。三档提示在颜色、图标与文案前缀上明确区分：▲ 警示 / ● 注意 / ○ 参考。</li>
+        <li><strong>结论边界</strong>：规则来源状态目前全部为「待核验 / 不可追溯」，本工具输出的是自建口径下的规则命中情况。规则不足或存在影响判断的未知维度时，页面会显示「规则数据不足，当前结果仅供参考，尚不能形成可靠的综合择日判断。」</li>
+      </ul>
+    </div>
+  </section>
+
+  <aside class="ad-slot-static" aria-label="说明">
+    <p class="tiny muted">本页不加载第三方分析、追踪或广告脚本；历法计算使用本地内置的 lunar-javascript 1.7.8（MIT），仅取可交叉验证的历法字段，不使用其内置宜忌与吉神凶煞数据。</p>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="tiny muted">© 玄学小工具包 · 试玩站 · 娱乐向传统文化解读</p>
+    <p class="tiny muted">数据处置：事项、日期、出生信息只在当前页面内存中参与计算，不写入 localStorage、不上传、不写远程日志。本页不加载第三方分析脚本。</p>
+    <p class="tiny muted">计算内核：<code>assets/js/auspicious-date-calendar.js</code> · <code>auspicious-date-rules.js</code> · <code>auspicious-date-engine.js</code>；配置：<code>assets/data/auspicious-rules.json</code> · <code>auspicious-events.json</code> · <code>auspicious-weights.json</code>。</p>
+    <p class="tiny muted"><a href="../">返回主站</a> · <a href="../glossary/">术语表</a> · <a href="../tests/parity.html">口径校验</a></p>
+  </div>
+</footer>
+</body>
+</html>

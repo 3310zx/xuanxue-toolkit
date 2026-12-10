@@ -1,0 +1,351 @@
+/* assets/css/auspicious-date.css
+ * 择日助手（第三阶段 UI）专属样式。
+ * 只消费 base.css 的主题变量与通用组件，不改动 base.css，避免影响既有页面。
+ */
+
+:root {
+  --ad-caution: #B4761F;
+  --ad-caution-soft: #F7ECDA;
+  --ad-caution-line: #E0C89A;
+  --ad-warning-soft: #F6E2DE;
+  --ad-ok: #3F6B4E;
+  --ad-ok-soft: #E7F0E9;
+  --ad-never-strong: #4A6B86;
+  --ad-never-thin: #3E8C5A;
+}
+
+:root[data-theme="dark"] {
+  --ad-caution: #E0B166;
+  --ad-caution-soft: #33280F;
+  --ad-caution-line: #5C4A22;
+  --ad-warning-soft: #3A211D;
+  --ad-ok: #8FBFA0;
+  --ad-ok-soft: #1E2A22;
+  --ad-never-strong: #8FB4CE;
+  --ad-never-thin: #7FC79A;
+}
+
+/* ---------- 分步表单 ---------- */
+.ad-steps { display: grid; gap: 12px; margin: 0; }
+.ad-step {
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  margin: 0;
+}
+.ad-step > legend,
+.ad-step > .ad-step-head { padding: 0; }
+.ad-step-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  font-weight: 600; font-size: 14px; margin-bottom: 10px;
+}
+.ad-step-head .ad-step-no {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; color: var(--primary);
+  border: 1px solid var(--primary); border-radius: 999px;
+  padding: 1px 7px;
+}
+.ad-step-note { font-weight: 400; }
+
+/* details 折叠：L2 可选条件、L3 预留区 */
+.ad-fold > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 4px 0;
+  list-style-position: outside;
+}
+.ad-fold > summary::marker { color: var(--primary); }
+.ad-fold[open] > summary { margin-bottom: 10px; }
+.ad-fold-body { padding-top: 2px; }
+
+/* ---------- L3 预留区：只标注，不给输入框 ---------- */
+.ad-reserved {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px dashed var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.ad-reserved-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--on-surface); }
+.ad-reserved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ad-reserved-list li {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 10px;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  border-left: 3px solid var(--outline);
+  padding: 4px 0 4px 10px;
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+}
+.ad-reserved .ad-reserved-name { color: var(--on-surface); font-weight: 600; }
+.ad-reserved .ad-reserved-why { grid-column: 1 / -1; }
+.ad-tag-off {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  border: 1px dashed var(--outline);
+  border-radius: 6px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+/* ---------- 状态反馈 ---------- */
+.ad-status { margin-top: 12px; }
+.ad-status[data-state="error"] { color: var(--danger); }
+.ad-status[data-state="loading"] { color: var(--on-surface-variant); }
+.ad-error-list {
+  list-style: none; margin: 8px 0 0; padding: 0;
+  display: grid; gap: 6px; font-size: 13px;
+}
+.ad-error-list li {
+  border-left: 3px solid var(--danger);
+  padding-left: 10px;
+  color: var(--danger);
+}
+
+/* ---------- 结果概览 ---------- */
+.ad-result-head { display: grid; gap: 10px; }
+.ad-summary-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ad-chip {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  border: 1px solid var(--outline);
+  background: var(--surface);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+.ad-chip.is-partial { border-color: var(--ad-caution-line); color: var(--ad-caution); background: var(--ad-caution-soft); }
+.ad-chip.is-none { border-color: var(--danger); color: var(--danger); background: transparent; }
+.ad-chip.is-never { border-style: dashed; }
+
+/* 排序与口径说明 */
+.ad-note {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--on-surface-variant);
+  margin: 8px 0 0;
+}
+.ad-note strong { color: var(--on-surface); }
+
+/* ---------- 规则不足 / 数据缺失块 ---------- */
+.ad-block {
+  border: 1px solid var(--outline);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+.ad-block.is-insufficient { border-left-color: var(--danger); }
+.ad-block.is-insufficient .ad-block-title { color: var(--danger); }
+.ad-block.is-coverage { border-left-color: var(--ad-caution); }
+.ad-block.is-coverage .ad-block-title { color: var(--ad-caution); }
+.ad-block.is-info { border-left-color: var(--primary); }
+.ad-block .ad-block-title { font-weight: 600; margin: 0 0 4px; }
+.ad-block p { margin: 0; }
+.ad-block p + p { margin-top: 6px; }
+
+/* ---------- 逐日结果 ---------- */
+.ad-days { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.ad-day {
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  padding: 14px 16px;
+}
+.ad-day.is-rejected { background: var(--surface); border-style: dashed; }
+.ad-day-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px;
+  margin: 0 0 8px;
+}
+.ad-day-date {
+  font-size: 17px; font-weight: 600; color: var(--on-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ad-day-rank {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; color: var(--on-surface-variant);
+}
+.ad-day-score {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+.ad-day-score b { font-size: 16px; color: var(--on-surface); }
+.ad-kv { margin: 0; }
+.ad-kv dt { font-size: 12px; }
+.ad-kv dd { font-size: 14px; }
+
+/* ---------- advisory 可见层（永不可被折叠隐藏） ---------- */
+.ad-advisories {
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.ad-advisory {
+  border: 1px solid var(--outline);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ad-advisory .ad-adv-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--on-surface);
+}
+.ad-advisory .ad-adv-prefix {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.ad-advisory .ad-adv-body { margin: 0; color: var(--on-surface-variant); }
+.ad-advisory .ad-adv-scope {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 三档：info / caution / warning —— 颜色、图标、前缀三处同时区分 */
+.ad-advisory.is-info { border-left-color: var(--ad-never-strong); }
+.ad-advisory.is-info .ad-adv-prefix,
+.ad-advisory.is-info .ad-adv-scope { color: var(--ad-never-strong); }
+.ad-advisory.is-caution {
+  border-left-color: var(--ad-caution);
+  background: var(--ad-caution-soft);
+}
+.ad-advisory.is-caution .ad-adv-prefix,
+.ad-advisory.is-caution .ad-adv-scope { color: var(--ad-caution); }
+.ad-advisory.is-warning {
+  border-left-color: var(--danger);
+  background: var(--ad-warning-soft);
+}
+.ad-advisory.is-warning .ad-adv-prefix,
+.ad-advisory.is-warning .ad-adv-scope { color: var(--danger); }
+.ad-advisory-none {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+/* ---------- 图例 ---------- */
+.ad-legend {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+.ad-legend li { display: grid; grid-template-columns: max-content 1fr; gap: 8px; }
+.ad-legend .ad-legend-key { font-weight: 600; }
+.ad-legend .is-info .ad-legend-key { color: var(--ad-never-strong); }
+.ad-legend .is-caution .ad-legend-key { color: var(--ad-caution); }
+.ad-legend .is-warning .ad-legend-key { color: var(--danger); }
+
+/* ---------- 逐日详情折叠（不含 advisory） ---------- */
+.ad-detail { margin-top: 10px; border-top: 1px dashed var(--outline); padding-top: 8px; }
+.ad-detail > summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
+}
+.ad-detail-body { margin-top: 10px; display: grid; gap: 12px; }
+.ad-sub { font-size: 13px; margin: 0 0 6px; color: var(--on-surface); font-weight: 600; }
+.ad-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.ad-rules li {
+  border-left: 3px solid var(--outline);
+  padding-left: 10px;
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+}
+.ad-rules li.is-w {
+  border-left-color: var(--ad-ok);
+}
+.ad-rules li.is-unknown { border-left-color: var(--ad-caution); }
+.ad-rules .ad-r-name { color: var(--on-surface); font-weight: 600; }
+.ad-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.ad-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- 透明面板 ---------- */
+.ad-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+.ad-panel-block h3 { margin: 0 0 6px; }
+.ad-panel-block .ad-kv { font-size: 13px; }
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 640px) {
+  .ad-kv { grid-template-columns: 1fr; gap: 2px 0; }
+  .ad-kv dd { margin-bottom: 8px; }
+  .ad-panel-grid { grid-template-columns: 1fr; }
+  .ad-day { padding: 12px; }
+  .ad-day-score { margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .ad-step { padding: 10px 12px; }
+  .ad-form .actions { display: grid; grid-template-columns: 1fr; }
+  .ad-form .actions .btn { width: 100%; }
+  .ad-day-date { font-size: 16px; }
+  .ad-reserved li { grid-template-columns: 1fr; }
+  .ad-chip { white-space: normal; }
+}
+
+@media (max-width: 420px) {
+  .ad-day-head { gap: 4px 8px; }
+  .ad-advisory { padding: 8px 10px; }
+}
+
+/* ---------- 表单容器：字段集与跳转链接 ---------- */
+.ad-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 50;
+  background: var(--primary); color: #fff; padding: 8px 14px; border-radius: 0 0 10px 0;
+  font-size: 14px; text-decoration: none;
+}
+.ad-skip:focus { left: 0; }
+.ad-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ad-legend-title {
+  padding: 0; margin: 0 0 10px;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  color: var(--on-surface-variant); text-transform: none;
+}
+.ad-slot-static {
+  margin: 20px 0 8px; padding: 10px 12px;
+  border-left: 3px solid var(--outline); background: var(--surface-2);
+  border-radius: 0 8px 8px 0;
+}
+.ad-rules.intro li { border-left-color: var(--primary); }
+.ad-block .ad-block-title { line-height: 1.5; }
+
+@media (max-width: 560px) {
+  .ad-reserved { padding: 10px; }
+  .ad-reserved-list li { grid-template-columns: 1fr; }
+  .ad-day-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ad-day-score { font-size: 12px; }
+  .ad-panel-grid { grid-template-columns: 1fr; }
+  .ad-legend li { grid-template-columns: 1fr; }
+  .ad-skip { font-size: 13px; }
+}

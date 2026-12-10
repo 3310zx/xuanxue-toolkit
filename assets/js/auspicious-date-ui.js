@@ -1,0 +1,1076 @@
+/* assets/js/auspicious-date-ui.js
+ * 择日助手（第三阶段）UI 层。
+ *
+ * 设计要点：
+ * 1) 只消费引擎真实返回，不补造任何数据（分值为 null 就不显示分值，字段缺失就标注「引擎未返回」）；
+ * 2) 渲染逻辑写成纯函数（输入数据对象，输出 HTML 字符串），浏览器与 Node 测试共用同一份实现；
+ * 3) advisory 一律渲染在「可见层」（不放进任何 <details>），并显式声明不参与评分、不会排除该日期；
+ * 4) caution / warning / info 三档在颜色、图标、文案前缀三处同时区分。
+ *
+ * 依赖（浏览器按顺序 defer 加载）：XuanxueAuspiciousCalendar / XuanxueAuspiciousRules / XuanxueAuspiciousEngine。
+ */
+(function (root, factory) {
+  'use strict';
+  var api = factory(root);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root && typeof root === 'object') {
+    root.XuanxueAuspiciousDateUI = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (global) {
+  'use strict';
+
+  var UI_VERSION = 'auspicious-date-ui/0.1.0';
+  var MAX_RANGE_DAYS = 366; // UI 单次查询上限（含首尾），比引擎 4000 天更保守
+  // 引擎的冲煞方位冲突规则只认四正/四隅汉字方位，UI 先行拦截非法输入，避免出现「有框但引擎不用」的假交互。
+  var DIRECTIONS = ['东', '南', '西', '北', '东北', '东南', '西北', '西南'];
+
+  var TEXT = {
+    ADVISORY_SCOPE: '仅作传统历法参考提示，不参与评分，也不会自动排除该日期。',
+    INSUFFICIENT: '规则数据不足，当前结果仅供参考，尚不能形成可靠的综合择日判断。',
+    SORT_NOTE: '按当前规则命中情况排列',
+    SCORE_NOTE: '分值口径：50 + 50 ×（命中权重合计 ÷ 可评估权重合计），仅计入本事项可评估的评分规则。基线 50 只代表权重统计的起点，不是吉凶刻度中点，也不表示「中等吉利」或「刚刚及格」；分值仅用于同一次查询内的日期先后比较。',
+    ZODIAC_NOTE: '已婚配条件可选：出生日期仅用于「日冲本人生肖」判断，取立春口径年支；不做八字匹配、不排四柱。',
+    DIRECTION_NOTE: '出行方位仅对「出行」事项的「冲煞方位冲突」规则生效，只比对四正/四隅汉字方位，不做二十四山精算。',
+    PRIVACY: '出生信息只在本次浏览器的内存中参与计算：不写入 localStorage/sessionStorage、不上传、不写远程日志；刷新或关闭页面即失效。'
+  };
+
+  var LEVEL_META = {
+    warning: {
+      cls: 'is-warning',
+      prefix: '▲ 警示提示',
+      label: '警示',
+      legend: '警示：当前规则标记为需要优先关注的情形；同样不参与评分、也不会自动排除该日期。'
+    },
+    caution: {
+      cls: 'is-caution',
+      prefix: '● 注意提示',
+      label: '注意',
+      legend: '注意：当前规则给出的谨慎提示；不参与评分、也不会自动排除该日期。'
+    },
+    info: {
+      cls: 'is-info',
+      prefix: '○ 参考提示',
+      label: '参考',
+      legend: '参考：补充说明性质的传统历法提示；不参与评分、也不会自动排除该日期。'
+    }
+  };
+
+  var COVERAGE_LABEL = { full: '完整', partial: '部分', none: '无' };
+  var SOURCE_LABEL = {
+    traceable: '已核验可追溯',
+    pending: '待核验（来源尚不可追溯）',
+    non_traceable: '不可追溯'
+  };
+
+  /* ---------------- 基础工具 ---------------- */
+
+  function esc(value) {
+    if (value === null || value === undefined) {
+      return '';
+    }
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtScore(score) {
+    return typeof score === 'number' && isFinite(score) ? score.toFixed(1) : null;
+  }
+
+  function sourceLabel(status) {
+    return SOURCE_LABEL[status] || (status ? String(status) : '未标注');
+  }
+
+  function coverageLabel(coverage) {
+    return COVERAGE_LABEL[coverage] || (coverage ? String(coverage) : '未标注');
+  }
+
+  function ymdToUTC(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text == null ? '' : text));
+    if (!m) {
+      return null;
+    }
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var d = Number(m[3]);
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+      return null;
+    }
+    return t;
+  }
+
+  function diffDays(start, end) {
+    var s = ymdToUTC(start);
+    var e = ymdToUTC(end);
+    if (s === null || e === null) {
+      return null;
+    }
+    return Math.round((e - s) / 86400000);
+  }
+
+  /* ---------------- 输入校验 ---------------- */
+
+  /**
+   * 校验查询输入。返回 { ok, errors:[{field,message}], dayCount, event }。
+   * 区间合法性在这里判，因为 calendar.rangeDays 遇到起始晚于结束会直接抛错。
+   */
+  /**
+   * 把事项配置归一化为 id -> event 的索引。
+   * 允许传入三种形态：事件数组、事项配置对象（含 events 数组）、已建好的索引。
+   */
+  function toEventIndex(events) {
+    var map = {};
+    if (!events) {
+      return map;
+    }
+    var list = null;
+    if (Array.isArray(events)) {
+      list = events;
+    } else if (Array.isArray(events.events)) {
+      list = events.events;
+    }
+    if (list) {
+      list.forEach(function (ev) {
+        if (ev && ev.id) {
+          map[ev.id] = ev;
+        }
+      });
+      return map;
+    }
+    Object.keys(events).forEach(function (key) {
+      map[key] = events[key];
+    });
+    return map;
+  }
+
+  function validateQuery(input, events) {
+    input = input || {};
+    var errors = [];
+    var index = toEventIndex(events);
+    var eventId = input.eventId ? String(input.eventId).trim() : '';
+    var startDate = input.startDate ? String(input.startDate).trim() : '';
+    var endDate = input.endDate ? String(input.endDate).trim() : '';
+
+    if (!eventId) {
+      errors.push({ field: 'eventId', message: '请先选择要择日的事项' });
+    } else if (Object.keys(index).length && !index[eventId]) {
+      errors.push({ field: 'eventId', message: '所选择的事项不在事项配置中，请重新选择' });
+    }
+
+    if (!startDate) {
+      errors.push({ field: 'startDate', message: '请填写开始日期' });
+    } else if (ymdToUTC(startDate) === null) {
+      errors.push({ field: 'startDate', message: '开始日期格式不正确或日期不存在，应为 YYYY-MM-DD，例如 2026-12-08' });
+    }
+
+    if (!endDate) {
+      errors.push({ field: 'endDate', message: '请填写结束日期' });
+    } else if (ymdToUTC(endDate) === null) {
+      errors.push({ field: 'endDate', message: '结束日期格式不正确或日期不存在，应为 YYYY-MM-DD，例如 2026-12-14' });
+    }
+
+    var dayCount = null;
+    if (!errors.length) {
+      var d = diffDays(startDate, endDate);
+      if (d < 0) {
+        errors.push({ field: 'endDate', message: '开始日期（' + startDate + '）不能晚于结束日期（' + endDate + '）' });
+      } else {
+        dayCount = d + 1;
+        if (dayCount > MAX_RANGE_DAYS) {
+          errors.push({
+            field: 'endDate',
+            message: '查询区间共 ' + dayCount + ' 天，超过单次上限 ' + MAX_RANGE_DAYS + ' 天，请缩小范围后重试'
+          });
+          dayCount = null;
+        }
+      }
+    }
+
+    // L2 可选条件：只在对应字段真正启用时传入，避免「填了但引擎不用」。
+    var birthDate = input.birthDate ? String(input.birthDate).trim() : '';
+    if (birthDate && ymdToUTC(birthDate) === null) {
+      errors.push({ field: 'birthDate', message: '出生日期格式不正确或日期不存在，应为 YYYY-MM-DD，例如 1990-06-15' });
+    }
+    var travelDirection = input.travelDirection ? String(input.travelDirection).trim() : '';
+    if (travelDirection && DIRECTIONS.indexOf(travelDirection) < 0) {
+      errors.push({ field: 'travelDirection', message: '出行方位只支持四正/四隅汉字方位：东、南、西、北、东北、东南、西北、西南' });
+    }
+
+    return {
+      ok: errors.length === 0,
+      errors: errors,
+      dayCount: dayCount,
+      startDate: startDate,
+      endDate: endDate,
+      eventId: eventId,
+      birthDate: birthDate,
+      travelDirection: travelDirection
+    };
+  }
+
+  /**
+   * 判断某事项的规则集中是否真的包含某个条件类型（用于决定 L2 输入是否可用）。
+   * 只按配置里真实存在的规则判断，避免出现「有输入框但引擎不用」的假交互。
+   */
+  function eventSupportsCondition(rulesConfig, eventId, conditionType) {
+    var list = (rulesConfig && rulesConfig.rules) || [];
+    var needle = '"type":"' + conditionType + '"';
+    return list.some(function (r) {
+      if (!r || !r.enabled) {
+        return false;
+      }
+      var events = r.applicableEvents || [];
+      if (events.indexOf(eventId) < 0) {
+        return false;
+      }
+      var raw = '';
+      try {
+        raw = JSON.stringify(r.conditions || {});
+      } catch (e) {
+        raw = '';
+      }
+      return raw.indexOf(conditionType) >= 0 && (raw.indexOf(needle) >= 0 || raw.indexOf('"' + conditionType + '"') >= 0);
+    });
+  }
+
+  function supportsBirthZodiac(rulesConfig, eventId) {
+    return eventSupportsCondition(rulesConfig, eventId, 'dayClashesUserZodiac');
+  }
+
+  function supportsTravelDirection(rulesConfig, eventId) {
+    return eventSupportsCondition(rulesConfig, eventId, 'shaConflictsTravelDirection');
+  }
+
+  /* ---------------- 事项下拉 ---------------- */
+
+  /** 事项下拉：数据全部来自 auspicious-events.json，不在 UI 里写第二套事项。 */
+  function renderEventOptions(eventsList) {
+    var list = Array.isArray(eventsList) ? eventsList : ((eventsList && Array.isArray(eventsList.events)) ? eventsList.events : []);
+    var head = '<option value="">请选择事项（来自事项配置）</option>';
+    var body = list.map(function (ev) {
+      var coverage = ev.ruleCoverage || 'partial';
+      var suffix = coverage === 'none' ? '（规则覆盖：无，暂不可评分）' : '（规则覆盖：' + coverageLabel(coverage) + '）';
+      return '<option value="' + esc(ev.id) + '" data-coverage="' + esc(coverage) + '">' +
+        esc(ev.name) + suffix + '</option>';
+    }).join('');
+    return head + body;
+  }
+
+  function renderCoverageChip(coverage) {
+    if (coverage === 'none') {
+      return '<span class="ad-chip is-none" data-coverage="none">规则覆盖：无（无可用规则，不评分）</span>';
+    }
+    if (coverage === 'partial') {
+      return '<span class="ad-chip is-partial" data-coverage="partial">规则覆盖：部分（覆盖不完整）</span>';
+    }
+    return '<span class="ad-chip is-full" data-coverage="' + esc(coverage || 'full') + '">规则覆盖：' + esc(coverageLabel(coverage)) + '</span>';
+  }
+
+  /* ---------------- advisory（必须可见） ---------------- */
+
+  function renderAdvisoryBlock(day) {
+    var advisories = (day && day.advisories) || [];
+    if (!advisories.length) {
+      return '<p class="ad-advisory-none" data-testid="advisory-none">本日未命中提示类规则（advisory）。</p>';
+    }
+    var items = advisories.map(function (a) {
+      var meta = LEVEL_META[a.advisoryLevel] || LEVEL_META.info;
+      return '<div class="ad-advisory ' + meta.cls + '" role="note" data-advisory-level="' + esc(a.advisoryLevel || 'info') + '">' +
+        '<p class="ad-adv-head"><span class="ad-adv-prefix">' + esc(meta.prefix) + '</span><span>' + esc(a.name || a.id) + '</span></p>' +
+        '<p class="ad-adv-body">判定依据：<span class="ad-mono">' + esc(a.reason || a.reasonKey || '未标注') + '</span>；规则来源状态：' + esc(sourceLabel(a.sourceStatus)) + '</p>' +
+        '<p class="ad-adv-scope">' + esc(TEXT.ADVISORY_SCOPE) + '</p>' +
+        '</div>';
+    }).join('');
+    return '<div class="ad-advisories" data-testid="advisory-visible">' + items + '</div>';
+  }
+
+  function renderAdvisoryLegend() {
+    var order = ['warning', 'caution', 'info'];
+    return '<ul class="ad-legend">' + order.map(function (key) {
+      var meta = LEVEL_META[key];
+      return '<li class="' + meta.cls + '"><span class="ad-legend-key">' + esc(meta.prefix) + '</span><span>' + esc(meta.legend) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ---------------- 单日卡片 ---------------- */
+
+  function zodiacText(zodiac) {
+    if (!zodiac) {
+      return '引擎未返回';
+    }
+    if (typeof zodiac === 'string') {
+      return zodiac;
+    }
+    var value = zodiac.exact || zodiac.byLiChun || zodiac.byLunarNewYear;
+    if (!value) {
+      return '引擎未返回';
+    }
+    var caliber = zodiac.canonical === 'lunarNewYear' ? '农历年口径' : '立春口径';
+    return value + '（' + caliber + '）';
+  }
+
+  function jieQiText(jieQi) {
+    if (!jieQi || !jieQi.name) {
+      return '引擎未返回';
+    }
+    if (jieQi.onThisDay) {
+      return jieQi.name + '（当日交节 ' + (jieQi.at || '时刻未返回') + '）';
+    }
+    return jieQi.name + '（非当日交节' + (jieQi.at ? '，交节时刻 ' + jieQi.at : '') + '）';
+  }
+
+  function clashText(clash) {
+    if (!clash) {
+      return '引擎未返回';
+    }
+    if (typeof clash === 'string') {
+      return clash;
+    }
+    var desc = clash.desc || '';
+    var shengXiao = clash.shengXiao ? '（' + clash.shengXiao + '）' : '';
+    return (desc || clash.zhi || '引擎未返回') + shengXiao;
+  }
+
+  function renderDayFacts(day) {
+    var rows = [
+      ['公历', esc(day.solarDate || '引擎未返回') + (day.solarTime ? ' ' + esc(day.solarTime) : '')],
+      ['农历', esc(day.lunarDate || '引擎未返回') + (day.isLeapMonth ? '（闰月）' : '')],
+      ['干支', '年 ' + esc(day.ganzhiYear || '—') + ' · 月 ' + esc(day.ganzhiMonth || '—') + ' · 日 ' + esc(day.ganzhiDay || '—')],
+      ['节气', esc(jieQiText(day.jieQi))],
+      ['生肖', esc(zodiacText(day.zodiac))],
+      ['日冲', esc(clashText(day.clash))],
+      ['冲煞方向', esc(day.shaDirection || '引擎未返回')],
+      ['建除十二值', esc(day.jianChu || '引擎未返回')]
+    ];
+    return '<dl class="kv ad-kv">' + rows.map(function (row) {
+      return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
+    }).join('') + '</dl>';
+  }
+
+  function renderUnknownLine(day) {
+    var unknown = (day && day.unknownRules) || [];
+    if (!unknown.length) {
+      return '';
+    }
+    var names = unknown.map(function (u) { return u.name || u.id; }).join('、');
+    return '<p class="ad-note" data-testid="unknown-line">本日有 ' + unknown.length + ' 条规则因缺少数据未能判断：' +
+      esc(names) + '（不计入分值分子与分母，明细见下方「计算明细」）。</p>';
+  }
+
+  function renderScoreDetail(day) {
+    var sb = (day && day.scoreBreakdown) || {};
+    var entries = sb.entries || [];
+    if (!entries.length) {
+      return '<p class="ad-note">引擎未返回评分构成明细。</p>';
+    }
+    var items = entries.map(function (e) {
+      var weight = typeof e.weight === 'number' ? e.weight : null;
+      var weightText = weight === null ? '权重未提供（当前档位缺该权重键）' : '权重 ' + weight;
+      var statusText;
+      if (e.status === 'unknown') {
+        statusText = '未知：' + (e.reason || '缺少必要输入');
+      } else if (!e.countedInDenominator) {
+        statusText = (e.reason || '未计入分母');
+      } else if (e.status === 'matched') {
+        statusText = '命中，贡献 ' + (typeof e.contribution === 'number' ? e.contribution : 0);
+      } else {
+        statusText = '未命中，贡献 0（仍计入分母）';
+      }
+      var cls = e.status === 'unknown' ? 'is-unknown' : (e.status === 'matched' ? 'is-w' : '');
+      return '<li class="' + cls + '"><span class="ad-r-name">' + esc(e.name || e.ruleId) + '</span> · ' +
+        esc(weightText) + ' · ' + esc(statusText) + '</li>';
+    }).join('');
+    var totals = '分子 numerator = ' + (typeof sb.numerator === 'number' ? sb.numerator : '—') +
+      '；分母 denominator = ' + (typeof sb.denominator === 'number' ? sb.denominator : '—') +
+      (sb.normalization ? '；' + sb.normalization : '');
+    return '<p class="ad-sub">评分构成（只计可评估规则）</p>' +
+      '<ul class="ad-rules">' + items + '</ul>' +
+      '<p class="ad-note ad-mono">' + esc(totals) + '</p>';
+  }
+
+  function renderMatchedRules(day) {
+    var rules = ((day && day.matchedRules) || []).filter(function (r) {
+      return r.effect !== 'advisory' && r.effect !== 'info';
+    });
+    if (!rules.length) {
+      return '<p class="ad-note">本日没有评分类规则命中。</p>';
+    }
+    return '<p class="ad-sub">命中的评分类规则</p><ul class="ad-rules">' + rules.map(function (r) {
+      return '<li class="is-w"><span class="ad-r-name">' + esc(r.name || r.id) + '</span> · 类别 ' + esc(r.category || '—') +
+        ' · 来源状态 ' + esc(sourceLabel(r.sourceStatus)) + ' · 依据 <span class="ad-mono">' + esc(r.reason || '—') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderUnknownDetail(day) {
+    var unknown = (day && day.unknownRules) || [];
+    if (!unknown.length) {
+      return '<p class="ad-note">本日没有因缺少数据而未能判断的规则。</p>';
+    }
+    return '<p class="ad-sub">未能判断的规则（unknown）</p><ul class="ad-rules">' + unknown.map(function (u) {
+      var missing = (u.missing || []).join('；');
+      return '<li class="is-unknown"><span class="ad-r-name">' + esc(u.name || u.id) + '</span> · 缺少：' +
+        esc(missing || '未标注') + ' · 来源状态 ' + esc(sourceLabel(u.sourceStatus)) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderDayCard(day, opts) {
+    opts = opts || {};
+    var rank = typeof day.rank === 'number' ? day.rank : null;
+    var scoreText = fmtScore(day.score);
+    var head = '<div class="ad-day-head">' +
+      '<span class="ad-day-date">' + esc(day.solarDate || day.date || '日期未返回') + '</span>' +
+      (rank !== null
+        ? '<span class="ad-day-rank">' + esc(TEXT.SORT_NOTE) + ' · 第 ' + rank + ' 位</span>'
+        : '<span class="ad-day-rank">已排除，不参与排列</span>') +
+      (scoreText !== null
+        ? '<span class="ad-day-score">分值 <b>' + esc(scoreText) + '</b>（仅本次查询内比较）</span>'
+        : '<span class="ad-day-score">未生成分值</span>') +
+      '</div>';
+
+    var advisory = renderAdvisoryBlock(day);
+    var unknownLine = renderUnknownLine(day);
+
+    var detail = '<details class="ad-detail">' +
+      '<summary>展开「' + esc(day.solarDate || day.date || '') + '」的计算明细（规则命中与权重构成）</summary>' +
+      '<div class="ad-detail-body">' +
+      (day.explanation ? '<p class="ad-note">' + esc(day.explanation) + '</p>' : '') +
+      renderMatchedRules(day) +
+      renderUnknownDetail(day) +
+      renderScoreDetail(day) +
+      (day.rejectedRules && day.rejectedRules.length
+        ? '<p class="ad-sub">排除原因</p><ul class="ad-rules">' + day.rejectedRules.map(function (r) {
+          return '<li class="is-unknown">' + esc(r.name || r.id) + ' · ' + esc(r.message || r.reason || '') + '</li>';
+        }).join('') + '</ul>'
+        : '') +
+      (day.conflicts && day.conflicts.length
+        ? '<p class="ad-sub">同日并存情况</p><ul class="ad-rules">' + day.conflicts.map(function (c) {
+          return '<li>' + esc(c) + '</li>';
+        }).join('') + '</ul>'
+        : '') +
+      (day.warnings && day.warnings.length
+        ? '<p class="ad-sub">该日警告</p><ul class="ad-rules">' + day.warnings.map(function (w) {
+          return '<li>' + esc(w) + '</li>';
+        }).join('') + '</ul>'
+        : '') +
+      '</div></details>';
+
+    return '<li class="ad-day' + (opts.rejected ? ' is-rejected' : '') + '">' + head +
+      renderDayFacts(day) + advisory + unknownLine + detail + '</li>';
+  }
+
+  /* ---------------- 结果区 ---------------- */
+
+  function renderErrorBlock(result) {
+    var err = (result && result.error) || {};
+    var details = err.details;
+    var detailHtml = '';
+    if (details && details.length) {
+      detailHtml = '<ul class="ad-rules">' + details.map(function (d) {
+        if (typeof d === 'string') {
+          return '<li>' + esc(d) + '</li>';
+        }
+        return '<li>' + esc([d.path || d.field || '', d.message || ''].filter(Boolean).join('：')) + '</li>';
+      }).join('') + '</ul>';
+    }
+    return '<div class="ad-block is-insufficient" role="alert" data-testid="engine-error">' +
+      '<p class="ad-block-title">计算未完成（' + esc(err.code || 'UNKNOWN') + '）</p>' +
+      '<p>' + esc(err.message || '引擎未返回可用结果。') + '</p>' +
+      detailHtml +
+      '<p>这不是吉凶结论，只是本次查询没有成功执行；可调整事项或日期区间后重试。</p>' +
+      '</div>';
+  }
+
+  function renderInsufficient(result) {
+    var event = (result && result.event) || {};
+    var stats = (result && result.ruleStats) || {};
+    var coverage = event.ruleCoverage || 'none';
+    return '<div class="ad-block is-insufficient" role="status" data-testid="insufficient-rules">' +
+      '<p class="ad-block-title">规则数据不足：本次不输出评分与排列</p>' +
+      '<p>引擎返回：' + esc(result.message || '暂无足够规则数据') + '</p>' +
+      (result.detail ? '<p>' + esc(result.detail) + '</p>' : '') +
+      (event.coverageNote ? '<p>事项说明：' + esc(event.coverageNote) + '</p>' : '') +
+      '<p>' + esc(TEXT.INSUFFICIENT) + '</p>' +
+      '</div>' +
+      '<div class="ad-summary-row" style="margin-top:12px">' +
+      '<span class="ad-chip">事项：' + esc(event.name || '—') + '</span>' +
+      renderCoverageChip(coverage) +
+      '<span class="ad-chip">可用规则 ' + esc(String(stats.applicable != null ? stats.applicable : 0)) + ' 条 / 规则集 ' + esc(String(stats.total != null ? stats.total : 0)) + ' 条</span>' +
+      '</div>' +
+      '<p class="ad-note">当前事项没有任何已启用且可适用、来源状态可说明的规则，因此既不生成分值也不排序；没有结果不等于该日期吉或凶。</p>';
+  }
+
+  function renderResultHead(result) {
+    var q = result.query || {};
+    var chips = [];
+    chips.push('<span class="ad-chip">事项：' + esc(q.eventName || result.event && result.event.name || '—') + '</span>');
+    chips.push(renderCoverageChip(result.event && result.event.ruleCoverage));
+    chips.push('<span class="ad-chip">区间 ' + esc(q.startDate || '—') + ' ~ ' + esc(q.endDate || '—') +
+      (q.dayCount ? '（' + esc(String(q.dayCount)) + ' 天）' : '') + '</span>');
+    chips.push('<span class="ad-chip is-never">时区口径 ' + esc(q.timezone || 'Asia/Shanghai +08:00') + '</span>');
+    if (q.profileLabel) {
+      chips.push('<span class="ad-chip">权重档位 ' + esc(q.profileLabel) + '</span>');
+    }
+    if (q.userZodiac && q.userZodiac.branch) {
+      chips.push('<span class="ad-chip">当事人年支 ' + esc(q.userZodiac.branch) +
+        (q.userZodiac.zodiac ? '（' + esc(q.userZodiac.zodiac) + '）' : '') + ' · 立春口径</span>');
+    }
+    if (q.travelDirection) {
+      chips.push('<span class="ad-chip">出行方位 ' + esc(q.travelDirection) + '</span>');
+    }
+    return '<div class="ad-result-head"><div class="ad-summary-row">' + chips.join('') + '</div>' +
+      '<p class="ad-note">排序说明：<strong>' + esc(TEXT.SORT_NOTE) + '</strong>。列表只是本次查询内按规则命中情况的排列，不代表普遍意义上的先后优劣。</p>' +
+      '<p class="ad-note">' + esc(TEXT.SCORE_NOTE) + '</p>' +
+      '</div>';
+  }
+
+  function renderCoverageNote(result) {
+    var event = (result && result.event) || {};
+    var coverage = event.ruleCoverage;
+    if (coverage === 'none') {
+      return '<div class="ad-block is-coverage" data-testid="coverage-none"><p class="ad-block-title">规则覆盖：无</p>' +
+        '<p>该事项当前没有任何可用规则，缺少规则数据，不生成分值与排列。</p></div>';
+    }
+    if (coverage !== 'partial') {
+      return '';
+    }
+    return '<div class="ad-block is-coverage" data-testid="coverage-partial"><p class="ad-block-title">规则覆盖：部分（结论不完整）</p>' +
+      '<p>本事项只有部分维度有可计算规则，未覆盖的维度不会用推测补齐。</p>' +
+      (event.coverageNote ? '<p>覆盖说明：' + esc(event.coverageNote) + '</p>' : '') +
+      (event.sourceDisclosure ? '<p>' + esc(event.sourceDisclosure) + '</p>' : '') +
+      '</div>';
+  }
+
+  function renderUnknownSummary(result) {
+    var days = (result && result.results) || [];
+    var unknownDays = typeof result.summary === 'object' && result.summary && typeof result.summary.daysWithUnknownRules === 'number'
+      ? result.summary.daysWithUnknownRules
+      : days.filter(function (d) { return (d.unknownRules || []).length > 0; }).length;
+    if (!unknownDays) {
+      return '';
+    }
+    return '<div class="ad-block is-insufficient" data-testid="insufficient-unknown">' +
+      '<p class="ad-block-title">存在未能判断的规则（影响判断完整性）</p>' +
+      '<p>本次有 ' + esc(String(unknownDays)) + ' 天存在因缺少数据而未能判断的规则（例如未提供出生信息时的「日冲本人生肖」）。</p>' +
+      '<p>' + esc(TEXT.INSUFFICIENT) + '</p>' +
+      '</div>';
+  }
+
+  function renderAdvisorySummary(result) {
+    var days = (result && result.results) || [];
+    var advDays = days.filter(function (d) { return (d.advisories || []).length > 0; }).length;
+    if (!advDays) {
+      return '';
+    }
+    return '<div class="ad-block is-info" data-testid="advisory-summary">' +
+      '<p class="ad-block-title">提示类规则（advisory）说明</p>' +
+      '<p>本次有 ' + esc(String(advDays)) + ' 天命中提示类规则。这类规则' + esc(TEXT.ADVISORY_SCOPE) +
+      '它们与分值构成分区展示，不构成扣分项。</p>' +
+      renderAdvisoryLegend() +
+      '</div>';
+  }
+
+  function renderWarnings(result) {
+    var warnings = (result && result.warnings) || [];
+    if (!warnings.length) {
+      return '';
+    }
+    return '<details class="ad-detail"><summary>本次引擎警告（' + warnings.length + ' 条）</summary>' +
+      '<div class="ad-detail-body"><ul class="ad-rules">' + warnings.map(function (w) {
+        return '<li>' + esc(w) + '</li>';
+      }).join('') + '</ul></div></details>';
+  }
+
+  function renderComputed(result) {
+    var days = result.results || [];
+    var rejected = result.rejected || [];
+    var parts = [];
+    parts.push(renderResultHead(result));
+    parts.push(renderCoverageNote(result));
+    parts.push(renderUnknownSummary(result));
+    parts.push(renderAdvisorySummary(result));
+
+    if (!days.length) {
+      parts.push('<div class="ad-block is-insufficient" data-testid="empty-result"><p class="ad-block-title">区间内没有可参与排列的日期</p>' +
+        '<p>所有日期都被当前规则排除，或区间内没有可用结果；这不代表这些日期「凶」，只是本次自建口径下没有可展示的候选。</p></div>');
+    } else {
+      parts.push('<ul class="ad-days" data-testid="day-list">' + days.map(function (d) {
+        return renderDayCard(d, {});
+      }).join('') + '</ul>');
+    }
+
+    if (rejected.length) {
+      parts.push('<details class="ad-detail" data-testid="rejected-block"><summary>被排除的日期（' + rejected.length + ' 天，不参与排列）</summary>' +
+        '<div class="ad-detail-body"><ul class="ad-days">' + rejected.map(function (d) {
+          return renderDayCard(d, { rejected: true });
+        }).join('') + '</ul></div></details>');
+    }
+
+    parts.push(renderWarnings(result));
+    return parts.join('');
+  }
+
+  /**
+   * 渲染查询结果。result 为 engine.query 的真实返回（或 { ok:false, error } 结构）。
+   */
+  function renderResult(result, ctx) {
+    if (!result) {
+      return '<div class="ad-block is-info"><p class="ad-block-title">尚未查询</p>' +
+        '<p>选择事项与日期区间后点击「查询」，结果会显示在这里。</p></div>';
+    }
+    if (result.ok === false) {
+      return renderErrorBlock(result);
+    }
+    if (result.status === 'insufficient_rules') {
+      return renderInsufficient(result);
+    }
+    if (result.status === 'computed') {
+      return renderComputed(result);
+    }
+    return '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">未知返回状态</p>' +
+      '<p>引擎返回了无法识别的状态：' + esc(result.status || '（空）') + '，未渲染任何结论。</p></div>';
+  }
+
+  /* ---------------- 数据透明度面板 ---------------- */
+
+  function summarizeSources(rulesConfig) {
+    var list = (rulesConfig && rulesConfig.rules) || [];
+    var out = {
+      total: list.length,
+      enabled: 0,
+      traceable: 0,
+      pending: 0,
+      non_traceable: 0,
+      advisory: 0,
+      hardReject: 0,
+      score: 0
+    };
+    list.forEach(function (r) {
+      if (!r) {
+        return;
+      }
+      if (r.enabled) {
+        out.enabled += 1;
+      }
+      if (r.sourceStatus === 'traceable') {
+        out.traceable += 1;
+      } else if (r.sourceStatus === 'pending') {
+        out.pending += 1;
+      } else if (r.sourceStatus === 'non_traceable') {
+        out.non_traceable += 1;
+      }
+      var type = r.effect && r.effect.type;
+      if (type === 'advisory' || type === 'info') {
+        out.advisory += 1;
+      } else if (type === 'hardReject') {
+        out.hardReject += 1;
+      } else if (type === 'score') {
+        out.score += 1;
+      }
+    });
+    return out;
+  }
+
+  function kvList(pairs) {
+    return '<dl class="kv ad-kv">' + pairs.map(function (p) {
+      return '<dt>' + esc(p[0]) + '</dt><dd>' + p[1] + '</dd>';
+    }).join('') + '</dl>';
+  }
+
+  /**
+   * 数据透明度面板：规则集版本、历法库版本、来源核验状态、事项覆盖、已知限制、计算口径、数据处置。
+   * ctx = { rulesConfig, eventsConfig, weightsConfig, result, event, loadedAt }
+   */
+  function renderTransparency(ctx) {
+    ctx = ctx || {};
+    var rulesConfig = ctx.rulesConfig || null;
+    var eventsConfig = ctx.eventsConfig || null;
+    var weightsConfig = ctx.weightsConfig || null;
+    var result = ctx.result || null;
+
+    if (!rulesConfig || !eventsConfig) {
+      return '<p class="ad-note">配置尚未加载完成，版本与来源状态将在加载后显示。</p>';
+    }
+
+    var src = summarizeSources(rulesConfig);
+    var calcVersion = (result && result.calculationVersion) || (global.XuanxueAuspiciousCalendar && global.XuanxueAuspiciousCalendar.CALCULATION_VERSION) || '未知';
+    var engineVersion = (result && result.engineVersion) || (global.XuanxueAuspiciousEngine && global.XuanxueAuspiciousEngine.ENGINE_VERSION) || '未知';
+    var rulesVersion = (result && result.rulesVersion) || rulesConfig.rulesVersion || '未知';
+    var weightsVersion = (result && result.weightsVersion) || (weightsConfig && weightsConfig.weightsVersion) || '未知';
+    var eventsVersion = (result && result.eventsVersion) || eventsConfig.eventsVersion || '未知';
+    var event = ctx.event || (result && result.event) || null;
+
+    var versionBlock = kvList([
+      ['规则集版本', esc(rulesVersion)],
+      ['权重配置版本', esc(weightsVersion)],
+      ['事项配置版本', esc(eventsVersion)],
+      ['历法库版本', esc(calcVersion)],
+      ['引擎版本', esc(engineVersion)]
+    ]);
+
+    var sourceBlock = kvList([
+      ['规则总数', esc(String(src.total)) + ' 条（已启用 ' + esc(String(src.enabled)) + ' 条）'],
+      ['已核验可追溯', esc(String(src.traceable)) + ' 条'],
+      ['待核验', esc(String(src.pending)) + ' 条'],
+      ['不可追溯', esc(String(src.non_traceable)) + ' 条'],
+      ['评分类 / 提示类 / 硬排除', esc(String(src.score)) + ' / ' + esc(String(src.advisory)) + ' / ' + esc(String(src.hardReject)) + ' 条']
+    ]) + '<p class="ad-note">当前规则集没有「已核验可追溯」的条文依据，全部为平台自建口径；铭刻出处字段为空并标记 unverified。</p>';
+
+    var coverageBlock = event
+      ? kvList([
+        ['当前事项', esc(event.name || event.id || '—') + '（' + esc(event.id || '') + '）'],
+        ['规则覆盖', esc(coverageLabel(event.ruleCoverage))],
+        ['覆盖说明', esc(event.coverageNote || '未提供')]
+      ])
+      : '<p class="ad-note">尚未选择事项；选择后可查看该事项的规则覆盖状态。</p>';
+
+    var statements = (rulesConfig.meta && rulesConfig.meta.statement) || [];
+    var limitItems = statements.slice();
+    if (eventsConfig.meta && eventsConfig.meta.disclaimer) {
+      limitItems.push(eventsConfig.meta.disclaimer);
+    }
+    if (weightsConfig && weightsConfig.meta && weightsConfig.meta.disclaimer) {
+      limitItems.push(weightsConfig.meta.disclaimer);
+    }
+    var limitsBlock = limitItems.length
+      ? '<ul class="ad-rules">' + limitItems.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'
+      : '<p class="ad-note">配置未声明已知限制。</p>';
+
+    var caliberBlock = kvList([
+      ['日期语义', '按 Asia/Shanghai（+08:00）的日历日计算，每日取 00:00'],
+      ['区间语义', '含开始与结束日期，逐日计算'],
+      ['分值公式', 'score = 50 + 50 × 分子 ÷ 分母（只计可评估规则）'],
+      ['不计入分母', '维度未知（unknown）、当前权重档缺该权重键、权重被配置为 0'],
+      ['提示类规则', 'advisory/info 不参与评分、不影响排列、不进入排除清单'],
+      ['排序依据', TEXT.SORT_NOTE + '（仅同一次查询内）']
+    ]) + (result && result.ruleStats
+      ? '<p class="ad-note">本次规则统计：规则集 ' + esc(String(result.ruleStats.total)) + ' 条 · 已启用 ' +
+      esc(String(result.ruleStats.enabled)) + ' 条 · 本事项适用 ' + esc(String(result.ruleStats.applicable)) + ' 条。</p>'
+      : '');
+
+    return '<div class="ad-panel-grid">' +
+      '<div class="ad-panel-block"><h3>版本信息</h3>' + versionBlock + '</div>' +
+      '<div class="ad-panel-block"><h3>规则来源核验状态</h3>' + sourceBlock + '</div>' +
+      '<div class="ad-panel-block"><h3>当前事项规则覆盖</h3>' + coverageBlock + '</div>' +
+      '<div class="ad-panel-block"><h3>已知限制</h3>' + limitsBlock + '</div>' +
+      '<div class="ad-panel-block"><h3>本次计算口径</h3>' + caliberBlock + '</div>' +
+      '<div class="ad-panel-block"><h3>出生信息与数据处置</h3><p class="ad-note">' + esc(TEXT.PRIVACY) +
+      '</p><p class="ad-note">' + esc(TEXT.ZODIAC_NOTE) + '</p></div>' +
+      '</div>';
+  }
+
+  /* ---------------- 浏览器交互 ---------------- */
+
+  function scriptBase(doc) {
+    var scripts = doc.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i += 1) {
+      var src = scripts[i].getAttribute('src') || '';
+      if (/auspicious-date-ui\.js/.test(src)) {
+        return src.replace(/assets\/js\/auspicious-date-ui\.js.*$/, '');
+      }
+    }
+    return '../';
+  }
+
+  function boot() {
+    var doc = typeof document !== 'undefined' ? document : null;
+    if (!doc) {
+      return;
+    }
+    var form = doc.getElementById('adForm');
+    if (!form) {
+      return;
+    }
+
+    var els = {
+      form: form,
+      event: doc.getElementById('eventId'),
+      start: doc.getElementById('startDate'),
+      end: doc.getElementById('endDate'),
+      birth: doc.getElementById('birthDate'),
+      birthField: doc.getElementById('birthField'),
+      birthNote: doc.getElementById('birthNote'),
+      dir: doc.getElementById('travelDirection'),
+      dirField: doc.getElementById('travelDirectionField'),
+      dirNote: doc.getElementById('travelDirectionNote'),
+      submit: doc.getElementById('adSubmit'),
+      reset: doc.getElementById('adReset'),
+      status: doc.getElementById('adStatus'),
+      errors: doc.getElementById('adErrors'),
+      result: doc.getElementById('adResult'),
+      panel: doc.getElementById('adPanel')
+    };
+
+    var base = scriptBase(doc);
+    var state = { rules: null, events: null, weights: null, eventIndex: null, lastResult: null };
+
+    function setStatus(text, kind) {
+      if (!els.status) {
+        return;
+      }
+      els.status.textContent = text || '';
+      els.status.setAttribute('data-state', kind || 'idle');
+    }
+
+    function setErrors(errors) {
+      if (!els.errors) {
+        return;
+      }
+      if (!errors || !errors.length) {
+        els.errors.innerHTML = '';
+        els.errors.hidden = true;
+        return;
+      }
+      els.errors.hidden = false;
+      els.errors.innerHTML = errors.map(function (e) {
+        return '<li data-field="' + esc(e.field) + '">' + esc(e.message) + '</li>';
+      }).join('');
+    }
+
+    function setBusy(busy) {
+      if (els.submit) {
+        els.submit.disabled = !!busy;
+        els.submit.textContent = busy ? '正在计算…' : '查询';
+      }
+    }
+
+    function loadJson(rel) {
+      return fetch(base + rel, { cache: 'no-store' }).then(function (res) {
+        if (!res.ok) {
+          throw new Error('读取配置失败（HTTP ' + res.status + '）：' + rel);
+        }
+        return res.json();
+      });
+    }
+
+    function ensureLunar() {
+      var cal = global.XuanxueAuspiciousCalendar;
+      var loader = global.XuanxueLunarLoader;
+      if (!cal) {
+        return Promise.reject(new Error('历法模块未加载（auspicious-date-calendar.js）'));
+      }
+      if (cal.isReady && cal.isReady()) {
+        return Promise.resolve();
+      }
+      if (!loader || !loader.load) {
+        return Promise.reject(new Error('lunar-loader.js 未加载，无法取得历法库'));
+      }
+      return loader.load().then(function (lib) {
+        cal.attach(lib);
+      });
+    }
+
+    function ensureConfig() {
+      if (state.rules && state.events && state.weights) {
+        return Promise.resolve(state);
+      }
+      return Promise.all([
+        loadJson('assets/data/auspicious-rules.json'),
+        loadJson('assets/data/auspicious-events.json'),
+        loadJson('assets/data/auspicious-weights.json')
+      ]).then(function (res) {
+        state.rules = res[0];
+        state.events = res[1];
+        state.weights = res[2];
+        state.eventIndex = {};
+        (state.events.events || []).forEach(function (ev) { state.eventIndex[ev.id] = ev; });
+        if (els.event) {
+          els.event.innerHTML = renderEventOptions(state.events.events || []);
+        }
+        renderPanel();
+        syncEventDependents();
+        return state;
+      });
+    }
+
+    function renderPanel() {
+      if (!els.panel) {
+        return;
+      }
+      els.panel.innerHTML = renderTransparency({
+        rulesConfig: state.rules,
+        eventsConfig: state.events,
+        weightsConfig: state.weights,
+        result: state.lastResult,
+        event: currentEvent()
+      });
+    }
+
+    function currentEvent() {
+      var id = els.event ? els.event.value : '';
+      return (state.eventIndex && state.eventIndex[id]) || null;
+    }
+
+    function applyFieldState(field, note, enabled, noteText) {
+      if (!field) {
+        return;
+      }
+      field.hidden = !enabled;
+      var input = field.querySelector('input, select');
+      if (input) {
+        input.disabled = !enabled;
+        if (!enabled) {
+          input.value = '';
+        }
+      }
+      if (note) {
+        note.textContent = noteText;
+      }
+    }
+
+    function syncEventDependents() {
+      var ev = currentEvent();
+      var id = ev ? ev.id : '';
+      var birthOk = !!id && supportsBirthZodiac(state.rules, id);
+      var dirOk = !!id && supportsTravelDirection(state.rules, id);
+
+      applyFieldState(els.birthField, els.birthNote, birthOk,
+        birthOk ? '已启用：该事项规则集中含「日冲本人生肖」维度，仅取立春口径年支，不做八字匹配。'
+          : '当前事项的规则集中没有依赖当事人年支的规则，因此本项不启用。');
+      applyFieldState(els.dirField, els.dirNote, dirOk,
+        dirOk ? '已启用：该事项规则集中含「冲煞方位冲突」维度，仅比对四正/四隅汉字方位。'
+          : '仅「出行」事项的规则集包含「冲煞方位冲突」，当前事项不启用本项。');
+    }
+
+    function onSubmit(event) {
+      event.preventDefault();
+      var check = validateQuery({
+        eventId: els.event ? els.event.value : '',
+        startDate: els.start ? els.start.value : '',
+        endDate: els.end ? els.end.value : '',
+        birthDate: els.birth && !els.birth.disabled ? els.birth.value : '',
+        travelDirection: els.dir && !els.dir.disabled ? els.dir.value : ''
+      }, state.eventIndex || {});
+      setErrors(check.errors);
+      if (!check.ok) {
+        setStatus('输入有误，请按提示修正后重试', 'error');
+        if (els.result) {
+          els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">未执行查询</p>' +
+            '<p>请先修正上方标注的输入问题。</p></div>';
+        }
+        return;
+      }
+
+      setStatus('正在读取配置与历法库…', 'loading');
+      setBusy(true);
+
+      ensureConfig()
+        .then(function () { return ensureLunar(); })
+        .then(function () {
+          setStatus('正在计算…', 'loading');
+          var engine = global.XuanxueAuspiciousEngine;
+          if (!engine) {
+            throw new Error('择日引擎未加载（auspicious-date-engine.js）');
+          }
+          var birth = els.birth && !els.birth.disabled ? els.birth.value : '';
+          var dir = els.dir && !els.dir.disabled ? els.dir.value : '';
+          var result = engine.query({
+            config: { rules: state.rules, events: state.events, weights: state.weights },
+            eventId: check.eventId,
+            startDate: check.startDate,
+            endDate: check.endDate,
+            birth: birth || null,
+            travelDirection: dir || null
+          });
+          state.lastResult = result && result.ok !== false ? result : null;
+          if (els.result) {
+            els.result.innerHTML = renderResult(result);
+          }
+          renderPanel();
+          if (result && result.ok === false) {
+            setStatus('未完成计算：' + ((result.error && result.error.message) || '引擎返回错误'), 'error');
+          } else if (result && result.status === 'insufficient_rules') {
+            setStatus('已计算：该事项规则数据不足，未生成分值与排列', 'done');
+          } else {
+            var days = (result.results || []).length;
+            setStatus('已完成：' + days + ' 天参与排列，' + ((result.rejected || []).length) + ' 天被排除', 'done');
+          }
+        })
+        .catch(function (error) {
+          setStatus('计算失败：' + (error && error.message ? error.message : '未知错误'), 'error');
+          if (els.result) {
+            els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">计算失败</p>' +
+              '<p>' + esc(error && error.message ? error.message : '未知错误') + '</p>' +
+              '<p>常见原因：区间超过上限、本地以 file:// 打开导致无法读取配置、历法库加载失败。可用本地静态服务器重试。</p></div>';
+          }
+        })
+        .then(function () {
+          setBusy(false);
+        });
+    }
+
+    function onReset() {
+      if (els.form) {
+        els.form.reset();
+      }
+      setErrors([]);
+      setStatus('已清空，可重新选择条件', 'idle');
+      state.lastResult = null;
+      if (els.result) {
+        els.result.innerHTML = renderResult(null);
+      }
+      syncEventDependents();
+      renderPanel();
+    }
+
+    form.addEventListener('submit', onSubmit);
+    if (els.event) {
+      els.event.addEventListener('change', syncEventDependents);
+    }
+    if (els.reset) {
+      els.reset.addEventListener('click', onReset);
+    }
+
+    if (els.result) {
+      els.result.innerHTML = renderResult(null);
+    }
+    if (els.panel) {
+      els.panel.innerHTML = '<p class="ad-note">正在加载配置…</p>';
+    }
+    ensureConfig().catch(function (error) {
+      setStatus('配置加载失败：' + (error && error.message ? error.message : '未知错误'), 'error');
+      if (els.panel) {
+        els.panel.innerHTML = '<p class="ad-note">配置加载失败：' + esc(error && error.message ? error.message : '未知错误') + '</p>';
+      }
+    });
+  }
+
+  var api = {
+    UI_VERSION: UI_VERSION,
+    MAX_RANGE_DAYS: MAX_RANGE_DAYS,
+    DIRECTIONS: DIRECTIONS,
+    TEXT: TEXT,
+    LEVEL_META: LEVEL_META,
+    esc: esc,
+    fmtScore: fmtScore,
+    validateQuery: validateQuery,
+    diffDays: diffDays,
+    supportsBirthZodiac: supportsBirthZodiac,
+    supportsTravelDirection: supportsTravelDirection,
+    renderEventOptions: renderEventOptions,
+    renderCoverageChip: renderCoverageChip,
+    renderAdvisoryBlock: renderAdvisoryBlock,
+    renderAdvisoryLegend: renderAdvisoryLegend,
+    renderDayCard: renderDayCard,
+    renderResult: renderResult,
+    renderTransparency: renderTransparency,
+    summarizeSources: summarizeSources,
+    boot: boot
+  };
+
+  if (global && typeof global === 'object' && typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  }
+
+  return api;
+});

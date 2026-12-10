@@ -46,7 +46,8 @@
       "category": "建除十二值",
       "applicableEvents": ["marriage", "engagement"],
       "conditions": { "all": [{ "type": "jianChuInList", "values": ["破"] }] },
-      "effect": { "type": "hardReject", "reasonKey": "jianchu.break" },
+      "effect": { "type": "advisory", "reasonKey": "jianchu.break", "advisoryLevel": "caution" },
+      "statusNote": "来源待核（pending）：本规则仅作提示（advisory），不参与综合评分，也不排除候选日期。",
       "severity": "critical",
       "provenance": {
         "kind": "calendar_derived",
@@ -106,7 +107,8 @@
       "category": "建除十二值",
       "applicableEvents": ["moving", "opening", "signing", "travel", "groundbreaking"],
       "conditions": { "all": [{ "type": "jianChuInList", "values": ["破"] }] },
-      "effect": { "type": "hardReject", "reasonKey": "jianchu.break" },
+      "effect": { "type": "advisory", "reasonKey": "jianchu.break", "advisoryLevel": "caution" },
+      "statusNote": "来源待核（pending）：本规则仅作提示（advisory），不参与综合评分，也不排除候选日期。",
       "severity": "critical",
       "provenance": {
         "kind": "calendar_derived",
@@ -246,7 +248,8 @@
       "category": "日冲",
       "applicableEvents": ["marriage", "engagement", "moving", "opening", "signing", "travel", "groundbreaking"],
       "conditions": { "all": [{ "type": "dayClashesUserZodiac" }] },
-      "effect": { "type": "hardReject", "reasonKey": "clash.self" },
+      "effect": { "type": "advisory", "reasonKey": "clash.self", "advisoryLevel": "caution" },
+      "statusNote": "来源待核（pending）：本规则仅作提示（advisory），不参与综合评分，也不排除候选日期。",
       "severity": "critical",
       "provenance": {
         "kind": "calendar_derived",

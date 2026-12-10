@@ -23,7 +23,14 @@
 
   const SEVERITY_ENUM = ['info', 'low', 'medium', 'high', 'critical'];
   const SOURCE_STATUS_ENUM = ['traceable', 'pending', 'non_traceable'];
-  const EFFECT_TYPE_ENUM = ['score', 'hardReject', 'info'];
+  // advisory：仅提示（advisory / informational 语义），不参与评分、不排除日期
+  const EFFECT_TYPE_ENUM = ['score', 'hardReject', 'info', 'advisory'];
+  const ADVISORY_LEVEL_ENUM = ['info', 'caution', 'warning'];
+  // hardReject 来源状态约束的错误码（校验阶段明确报错，不静默降级）
+  const HARD_REJECT_ERROR = {
+    SOURCE_STATUS: 'E_HARDREJECT_SOURCE_STATUS',
+    AUTHORIZATION: 'E_HARDREJECT_AUTHORIZATION'
+  };
   const PROVENANCE_KIND_ENUM = ['calendar_derived', 'modern_product'];
   const COVERAGE_ENUM = ['full', 'partial', 'none'];
   const REQUIRED_RULE_FIELDS = [
@@ -298,6 +305,40 @@
   }
 
   /**
+   * hardReject 合规判定：只有「可追溯来源 + 明确授权」的规则才允许硬性排除日期。
+   * 授权字段（最小设计）：
+   *   effect.authorization = { granted: true, basis: '<授权依据，非空>' }
+   * 返回 { allowed, code, field, message }；不允许时 code 为明确错误码，不静默降级。
+   */
+  function checkHardRejectEligibility(rule, path) {
+    const p = path || 'rule';
+    if (!rule || !rule.effect || rule.effect.type !== 'hardReject') {
+      return { allowed: false, code: 'E_NOT_HARDREJECT', field: p + '.effect.type', message: '该规则不是 hardReject 型规则' };
+    }
+    if (rule.sourceStatus !== 'traceable') {
+      return {
+        allowed: false,
+        code: HARD_REJECT_ERROR.SOURCE_STATUS,
+        field: p + '.effect.type',
+        message: 'hardReject 仅允许 sourceStatus=traceable 的规则使用，当前为 ' + rule.sourceStatus
+          + '；来源待核（pending）或不可追溯（non_traceable）的规则不得硬性排除日期，请改用 advisory'
+      };
+    }
+    const auth = rule.effect.authorization;
+    const okAuth = !!auth && auth.granted === true
+      && typeof auth.basis === 'string' && auth.basis.trim() !== '';
+    if (!okAuth) {
+      return {
+        allowed: false,
+        code: HARD_REJECT_ERROR.AUTHORIZATION,
+        field: p + '.effect.authorization',
+        message: 'hardReject 必须携带明确授权：effect.authorization = {granted: true, basis: "<授权依据>"}，当前缺失或 basis 为空'
+      };
+    }
+    return { allowed: true, code: null, field: p + '.effect.type', message: 'ok' };
+  }
+
+  /**
    * 校验整套配置。返回 {ok, errors, warnings}。
    * 任一 error 存在时，引擎必须拒绝计算（不得带病运行）。
    */
@@ -430,6 +471,20 @@
         }
       } else if (rule.effect.type === 'hardReject' && !rule.effect.reasonKey) {
         errors.push(p + '：hardReject 型规则必须有 reasonKey');
+      }
+
+      // advisory 型：仅提示，不参与评分、不排除日期；级别字段可选
+      if (rule.effect.type === 'advisory' && rule.effect.advisoryLevel !== undefined
+        && ADVISORY_LEVEL_ENUM.indexOf(rule.effect.advisoryLevel) < 0) {
+        errors.push(p + '：effect.advisoryLevel 必须是 ' + ADVISORY_LEVEL_ENUM.join('/'));
+      }
+
+      // 来源状态约束：pending / non_traceable 不得使用 hardReject（校验阶段明确报错，不静默降级）
+      if (rule.effect.type === 'hardReject') {
+        const hr = checkHardRejectEligibility(rule, p);
+        if (!hr.allowed) {
+          errors.push('[' + hr.code + '] ' + hr.field + '：' + hr.message);
+        }
       }
 
       if (SEVERITY_ENUM.indexOf(rule.severity) < 0) {
@@ -623,6 +678,9 @@
     SEVERITY_ENUM: SEVERITY_ENUM,
     SOURCE_STATUS_ENUM: SOURCE_STATUS_ENUM,
     EFFECT_TYPE_ENUM: EFFECT_TYPE_ENUM,
+    ADVISORY_LEVEL_ENUM: ADVISORY_LEVEL_ENUM,
+    HARD_REJECT_ERROR: HARD_REJECT_ERROR,
+    checkHardRejectEligibility: checkHardRejectEligibility,
     validateConfig: validateConfig,
     validateCondition: validateCondition,
     evaluateRule: evaluateRule,

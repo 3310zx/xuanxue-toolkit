@@ -86,6 +86,10 @@
 
     const weightMap = input.weights || {};
     const hardRejects = match.matched.filter(function (r) { return r.effect.type === 'hardReject'; });
+    // advisory / info：仅提示，不参与评分、不进入排除清单（来源待核规则只能走这条通道）
+    const advisories = match.matched.filter(function (r) {
+      return r.effect.type === 'advisory' || r.effect.type === 'info';
+    });
 
     // 软性评分：只统计可评估（非 unknown）且 effect=score 的适用规则
     let numerator = 0;
@@ -161,6 +165,8 @@
     match.matched.forEach(function (r) {
       if (r.effect.type === 'hardReject') {
         explain.push('排除：' + r.name + '（' + r.details.map(function (d) { return d.actual; }).join('；') + '）');
+      } else if (r.effect.type === 'advisory' || r.effect.type === 'info') {
+        explain.push('提示（不参与评分、不排除日期）：' + r.name + '（来源状态 ' + r.sourceStatus + '）');
       } else {
         const w = weightMap[r.effect.weightKey];
         explain.push('加分依据：' + r.name + '（权重 ' + w + '，来源状态 ' + r.sourceStatus + '）');
@@ -239,6 +245,19 @@
           reasonKey: r.effect.reasonKey,
           severity: r.severity,
           sourceStatus: r.sourceStatus,
+          reason: r.details.map(function (d) { return d.type + '：' + d.actual; }).join('；')
+        };
+      }),
+      // 仅提示项：不参与评分、不影响排序、不进入排除清单
+      advisories: advisories.map(function (r) {
+        return {
+          id: r.id,
+          name: r.name,
+          reasonKey: r.effect.reasonKey || null,
+          advisoryLevel: r.effect.advisoryLevel || 'info',
+          severity: r.severity,
+          sourceStatus: r.sourceStatus,
+          impact: 'informational_only',
           reason: r.details.map(function (d) { return d.type + '：' + d.actual; }).join('；')
         };
       }),

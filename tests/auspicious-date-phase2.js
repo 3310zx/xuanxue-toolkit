@@ -278,6 +278,28 @@ function ok(group, name, input, cond, note) {
 (function () {
   const g = '12. 规则冲突';
   const mutated = JSON.parse(JSON.stringify(config.rules));
+  // 硬性排除机制的合法路径：sourceStatus=traceable + 明确授权（effect.authorization）。
+  // 注意：这里的 citation 是测试夹具，仅用于跑通「授权成立」链路，不代表任何真实典籍来源，
+  // 也不写回 assets/data；产品配置中的待核规则一律不得 hardReject。
+  mutated.rules.forEach(function (r) {
+    if (r.id === 'marriage-jianchu-break') {
+      r.sourceStatus = 'traceable';
+      r.effect = {
+        type: 'hardReject',
+        reasonKey: 'jianchu.break',
+        authorization: { granted: true, basis: '测试夹具：仅验证授权链路，非真实来源授权' }
+      };
+      r.citation = {
+        title: '测试夹具（不构成真实引用）',
+        author: '',
+        edition: '',
+        chapter: '',
+        page: '',
+        quoteOrSummary: '仅测试用',
+        verificationStatus: 'verified'
+      };
+    }
+  });
   mutated.rules.push({
     id: 'test-always-bonus',
     name: '测试·恒加分规则',
@@ -458,7 +480,7 @@ function ok(group, name, input, cond, note) {
   const r1 = noBirth.results[0];
   const unknownRule = r1.unknownRules.filter(function (r) { return r.id === 'common-clash-self-filter'; })[0];
   ok(g, '未提供出生信息时「日冲本命」记为 unknown', '在 unknownRules 中', !!unknownRule);
-  ok(g, '硬性过滤类 unknown 规则不进入软评分明细', '不在 scoreBreakdown.entries 中',
+  ok(g, '非评分型（advisory）unknown 规则不进入软评分明细', '不在 scoreBreakdown.entries 中',
     r1.scoreBreakdown.entries.every(function (e) { return e.ruleId !== 'common-clash-self-filter'; }));
 
   // 软评分规则的 unknown：出行未提供方位时，方位冲突规则应为 unknown 且不计入分母
@@ -479,8 +501,14 @@ function ok(group, name, input, cond, note) {
     config: config, eventId: 'marriage', startDate: '2026-12-10', endDate: '2026-12-10', birth: '1996-06-01'
   });
   eq(g, '提供出生信息后推断年支（立春口径）', '1996-06-01', '子', withBirth.query.userZodiac.branch);
-  ok(g, '年支与当日冲支相同 → 硬性排除', '2026-12-10 进入 rejected',
-    withBirth.rejected.length === 1 && withBirth.rejected[0].solarDate === '2026-12-10');
+  ok(g, '年支与当日冲支相同 → 仅提示，不硬性排除', '2026-12-10 不进入 rejected',
+    withBirth.rejected.length === 0);
+  const withBirthDay = withBirth.results[0];
+  ok(g, '来源待核冲日规则不剔除日期且仍给分', '2026-12-10 在 results 且 score 为数值',
+    !!withBirthDay && withBirthDay.solarDate === '2026-12-10' && typeof withBirthDay.score === 'number',
+    withBirthDay ? 'score=' + withBirthDay.score : '未命中');
+  ok(g, '来源待核冲日规则只出现在 advisory 输出', 'advisories 含 common-clash-self-filter',
+    !!withBirthDay && withBirthDay.advisories.some(function (a) { return a.id === 'common-clash-self-filter'; }));
   ok(g, 'birth 不写入任何持久化存储', '代码中无 localStorage 调用',
     fs.readFileSync(path.join(repoRoot, 'assets/js/auspicious-date-engine.js'), 'utf8').indexOf('localStorage') < 0
     && fs.readFileSync(path.join(repoRoot, 'assets/js/auspicious-date-rules.js'), 'utf8').indexOf('localStorage') < 0

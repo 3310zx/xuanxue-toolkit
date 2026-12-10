@@ -41,23 +41,23 @@
     },
     {
       "id": "marriage-jianchu-break",
-      "name": "结婚·建除破日排除",
-      "description": "建除十二值为「破」的日子不列为结婚候选日（硬性过滤）。",
+      "name": "结婚·建除破日提示",
+      "description": "建除十二值为「破」的日子，按常见择日习惯提示慎用于结婚（订盟）。来源尚待核验，本规则仅作传统历法参考提示，不参与评分，也不会自动排除该日期。",
       "category": "建除十二值",
       "applicableEvents": ["marriage", "engagement"],
       "conditions": { "all": [{ "type": "jianChuInList", "values": ["破"] }] },
       "effect": { "type": "advisory", "reasonKey": "jianchu.break", "advisoryLevel": "caution" },
-      "statusNote": "来源待核（pending）：本规则仅作提示（advisory），不参与综合评分，也不排除候选日期。",
+      "statusNote": "来源待核（pending）：本规则仅作传统历法参考提示（advisory），不参与综合评分，也不排除候选日期。",
       "severity": "critical",
       "provenance": {
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
-        "note": "「破日不用」为常见择日习惯，本版按自建口径处理为硬性排除。"
+        "note": "「破日不用」为常见择日习惯，本版按自建口径仅作提示，不参与评分，也不排除日期。"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
-      "limitations": ["硬性排除只影响候选集，不代表该日对其他事项同样不可用"],
+      "limitations": ["仅作提示，不参与评分、不影响候选排序；不代表该日对其他事项同样不宜"],
       "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
     },
     {
@@ -102,23 +102,23 @@
     },
     {
       "id": "moving-jianchu-break",
-      "name": "搬家入宅·建除破日排除",
-      "description": "建除为「破」的日子不列为入宅候选日。",
+      "name": "搬家入宅·建除破日提示",
+      "description": "建除为「破」的日子，按常见择日习惯提示慎用于入宅、开业、签约、出行、动土等事项。来源尚待核验，本规则仅作传统历法参考提示，不参与评分，也不会自动排除该日期。",
       "category": "建除十二值",
       "applicableEvents": ["moving", "opening", "signing", "travel", "groundbreaking"],
       "conditions": { "all": [{ "type": "jianChuInList", "values": ["破"] }] },
       "effect": { "type": "advisory", "reasonKey": "jianchu.break", "advisoryLevel": "caution" },
-      "statusNote": "来源待核（pending）：本规则仅作提示（advisory），不参与综合评分，也不排除候选日期。",
+      "statusNote": "来源待核（pending）：本规则仅作传统历法参考提示（advisory），不参与综合评分，也不排除候选日期。",
       "severity": "critical",
       "provenance": {
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
-        "note": "「破日不用」为常见择日习惯，本版按自建口径处理为硬性排除。"
+        "note": "「破日不用」为常见择日习惯，本版按自建口径仅作提示，不参与评分，也不排除日期。"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
-      "limitations": ["不区分事项强度，统一排除"],
+      "limitations": ["不区分事项强度，统一给同一提示；不参与评分，不影响候选排序"],
       "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
     },
     {
@@ -243,18 +243,18 @@
     },
     {
       "id": "common-clash-self-filter",
-      "name": "日冲本人生肖排除",
-      "description": "当日地支冲当事人生肖时，该日不列为候选（需当事人出生信息）。",
+      "name": "日冲本人生肖提示",
+      "description": "当日地支冲当事人生肖时，提示该日与当事人年支相冲（需当事人出生信息）。来源尚待核验，本规则仅作传统历法参考提示，不参与评分，也不会自动排除该日期。",
       "category": "日冲",
       "applicableEvents": ["marriage", "engagement", "moving", "opening", "signing", "travel", "groundbreaking"],
       "conditions": { "all": [{ "type": "dayClashesUserZodiac" }] },
       "effect": { "type": "advisory", "reasonKey": "clash.self", "advisoryLevel": "caution" },
-      "statusNote": "来源待核（pending）：本规则仅作提示（advisory），不参与综合评分，也不排除候选日期。",
+      "statusNote": "来源待核（pending）：本规则仅作传统历法参考提示（advisory），不参与综合评分，也不排除候选日期。",
       "severity": "critical",
       "provenance": {
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getDayChongShengXiao() + 当事人年支（本地计算）",
-        "note": "「冲本命不用」为常见择日习惯，本版按自建口径硬性排除。"
+        "note": "「冲本命不用」为常见择日习惯，本版按自建口径仅作提示，不参与评分，也不排除日期。"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",

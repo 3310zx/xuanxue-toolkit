@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "1.0.0",
+  "meta": {
+    "title": "择日助手 · 自建口径基础择日规则集（第一版）",
+    "nature": "platform_authored",
+    "statement": [
+      "本规则集为自建口径：只使用可由 lunar-javascript 1.7.8 直接计算并可交叉验证的维度（公历、农历与闰月、干支年月日、节气与交节时刻、生肖、日冲、冲煞方向、建除十二值）。",
+      "本规则集不是《协纪辨方书》《象吉通书》《玉匣记》等典籍的原文、节选或转述；所有 citation 字段均为空并标记 unverified，禁止据此声称典籍依据。",
+      "lunar 库内置的每日宜忌（getDayYi/getDayJi）、吉神凶煞（getDayJiShen/getDayXiongSha）来源不可追溯，第一版严禁参与评分，规则条件类型表内也不提供对应条件类型。",
+      "规则结论只用于同批日期内部比较，不代表吉凶概率、准确率或客观吉凶。"
+    ],
+    "forbiddenConditionTypes": [
+      "almanacYi", "almanacJi", "dayYi", "dayJi", "jiShen", "xiongSha", "tianShen", "xiu", "pengZu", "jiuXing"
+    ],
+    "provenanceKinds": {
+      "calendar_derived": "由可验证历法维度直接派生（建除、节气、干支、冲煞等），算法可复算",
+      "modern_product": "现代产品筛选口径（如周末），无典籍来源"
+    }
+  },
+  "rules": [
+    {
+      "id": "marriage-jianchu-auspicious",
+      "name": "结婚·建除成开定日",
+      "description": "建除十二值为「成」「开」「定」的日子，作为结婚用日的加分依据。",
+      "category": "建除十二值",
+      "applicableEvents": ["marriage", "engagement"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["成", "开", "定"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.auspicious" },
+      "severity": "medium",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "取「成/开/定」为吉属常见择日习惯，本版按自建口径固定，未逐条核对典籍。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["仅看日建除，未结合月令、值神与神煞", "未区分结婚仪式的具体环节"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "marriage-jianchu-break",
+      "name": "结婚·建除破日排除",
+      "description": "建除十二值为「破」的日子不列为结婚候选日（硬性过滤）。",
+      "category": "建除十二值",
+      "applicableEvents": ["marriage", "engagement"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["破"] }] },
+      "effect": { "type": "hardReject", "reasonKey": "jianchu.break" },
+      "severity": "critical",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "「破日不用」为常见择日习惯，本版按自建口径处理为硬性排除。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["硬性排除只影响候选集，不代表该日对其他事项同样不可用"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "engagement-jianchu-ding-bonus",
+      "name": "订婚·建除定日加成",
+      "description": "建除为「定」的日子对订婚额外加分（订盟取「定」）。",
+      "category": "建除十二值",
+      "applicableEvents": ["engagement"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["定"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.ding" },
+      "severity": "low",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "「定」取安定之意，属自建口径。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["与 marriage-jianchu-auspicious 叠加时需在解释中说明叠加来源"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "moving-jianchu-auspicious",
+      "name": "搬家入宅·建除成开满日",
+      "description": "建除为「成」「开」「满」的日子，作为入宅用日的加分依据。",
+      "category": "建除十二值",
+      "applicableEvents": ["moving"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["成", "开", "满"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.auspicious" },
+      "severity": "medium",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "自建口径，未核对典籍。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["未考虑宅向与日冲方位的匹配（宅向未采集）"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "moving-jianchu-break",
+      "name": "搬家入宅·建除破日排除",
+      "description": "建除为「破」的日子不列为入宅候选日。",
+      "category": "建除十二值",
+      "applicableEvents": ["moving", "opening", "signing", "travel", "groundbreaking"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["破"] }] },
+      "effect": { "type": "hardReject", "reasonKey": "jianchu.break" },
+      "severity": "critical",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "「破日不用」为常见择日习惯，本版按自建口径处理为硬性排除。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["不区分事项强度，统一排除"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "opening-jianchu-auspicious",
+      "name": "开业·建除开成日",
+      "description": "建除为「开」「成」的日子，作为开业用日的加分依据。",
+      "category": "建除十二值",
+      "applicableEvents": ["opening"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["开", "成"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.auspicious" },
+      "severity": "medium",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "自建口径。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["不含行业属性、税期、人流等现实因素"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "opening-jianchu-closed",
+      "name": "开业·建除闭日降权",
+      "description": "建除为「闭」的日子对开业降权（不硬性排除）。",
+      "category": "建除十二值",
+      "applicableEvents": ["opening", "signing"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["闭"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.closed" },
+      "severity": "low",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "「闭」取闭塞之意，本版按自建口径仅降权不排除。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["降权幅度为产品口径，非典籍定量"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "signing-jianchu-auspicious",
+      "name": "签约·建除定成日",
+      "description": "建除为「定」「成」的日子，作为签约用日的加分依据。",
+      "category": "建除十二值",
+      "applicableEvents": ["signing"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["定", "成"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.auspicious" },
+      "severity": "medium",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "自建口径。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["与法律效力、合同条款无关，仅作日期筛选"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "travel-jianchu-auspicious",
+      "name": "出行·建除开成满日",
+      "description": "建除为「开」「成」「满」的日子，作为出行启程的加分依据。",
+      "category": "建除十二值",
+      "applicableEvents": ["travel"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["开", "成", "满"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.auspicious" },
+      "severity": "medium",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "自建口径。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["不含天气、路况、航班等现实因素"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "groundbreaking-jianchu-auspicious",
+      "name": "动土·建除开成定日",
+      "description": "建除为「开」「成」「定」的日子，作为动土用日的加分依据。",
+      "category": "建除十二值",
+      "applicableEvents": ["groundbreaking"],
+      "conditions": { "all": [{ "type": "jianChuInList", "values": ["开", "成", "定"] }] },
+      "effect": { "type": "score", "weightKey": "jianchu.auspicious" },
+      "severity": "medium",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
+        "note": "自建口径。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["不涉及太岁、土府、月破等神煞口径", "不含安葬类破土"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "common-jieqi-boundary-caution",
+      "name": "交节当日谨慎",
+      "description": "当日有节气交节时，对婚嫁、入宅、开业、动土类事项轻微降权（交节为气场切换点，属自建口径）。",
+      "category": "节气",
+      "applicableEvents": ["marriage", "engagement", "moving", "opening", "groundbreaking"],
+      "conditions": { "all": [{ "type": "jieQiOnDay", "value": true }] },
+      "effect": { "type": "score", "weightKey": "jieqi.boundary" },
+      "severity": "low",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getJieQiTable()（24 节气交节时刻）",
+        "note": "「交节日慎用」为自建口径，仅降权不排除。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["未区分节与气、未区分交节具体时辰的吉凶"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "common-clash-self-filter",
+      "name": "日冲本人生肖排除",
+      "description": "当日地支冲当事人生肖时，该日不列为候选（需当事人出生信息）。",
+      "category": "日冲",
+      "applicableEvents": ["marriage", "engagement", "moving", "opening", "signing", "travel", "groundbreaking"],
+      "conditions": { "all": [{ "type": "dayClashesUserZodiac" }] },
+      "effect": { "type": "hardReject", "reasonKey": "clash.self" },
+      "severity": "critical",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getDayChongShengXiao() + 当事人年支（本地计算）",
+        "note": "「冲本命不用」为常见择日习惯，本版按自建口径硬性排除。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["未提供出生信息时该规则状态为 unknown，不计入评分分母", "仅用年支，不做完整八字合参"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "travel-sha-direction-conflict",
+      "name": "出行·冲煞方位冲突",
+      "description": "当日冲煞方位与出行方位相同时提示冲突（需出行方位）。",
+      "category": "冲煞方位",
+      "applicableEvents": ["travel"],
+      "conditions": { "all": [{ "type": "shaConflictsTravelDirection" }] },
+      "effect": { "type": "score", "weightKey": "sha.directionConflict" },
+      "severity": "low",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getDaySha() + 用户提供的出行方位",
+        "note": "方位比对为自建口径。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["仅比对四正/四隅的汉字方位，不做二十四山精算", "未提供出行方位时为 unknown"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "common-weekend-modern-filter",
+      "name": "周末加成（现代产品口径）",
+      "description": "周六、周日对婚礼、订婚、搬家类事项加成（便于宾客到场，属现代产品筛选，非传统规则）。",
+      "category": "现代筛选",
+      "applicableEvents": ["marriage", "engagement", "moving"],
+      "conditions": { "all": [{ "type": "weekdayInList", "values": [0, 6] }] },
+      "effect": { "type": "score", "weightKey": "modern.weekend" },
+      "severity": "low",
+      "provenance": {
+        "kind": "modern_product",
+        "basis": "公历星期（可验证）",
+        "note": "纯现代实用考虑，与传统择日无关，来源状态标为 non_traceable。"
+      },
+      "sourceStatus": "non_traceable",
+      "version": "1.0.0",
+      "enabled": true,
+      "limitations": ["与吉凶无关，仅反映现代时间便利性；UI 必须与历法类规则分开展示"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    },
+    {
+      "id": "common-lunar-first-month-caution",
+      "name": "农历正月降权",
+      "description": "农历正月内对动土类事项降权（正月不动土的民间习惯，属待考证口径）。",
+      "category": "农历月份",
+      "applicableEvents": ["groundbreaking"],
+      "conditions": { "all": [{ "type": "lunarMonthInList", "values": [1] }] },
+      "effect": { "type": "score", "weightKey": "lunar.firstMonth" },
+      "severity": "low",
+      "provenance": {
+        "kind": "calendar_derived",
+        "basis": "lunar-javascript 1.7.8 Lunar.getMonth()",
+        "note": "民间习惯，未见统一文献定本，标为待考证。"
+      },
+      "sourceStatus": "pending",
+      "version": "1.0.0",
+      "enabled": false,
+      "limitations": ["默认关闭：缺乏可核验文献支持，需用户在设置中显式开启"],
+      "citation": { "title": "", "author": "", "edition": "", "chapter": "", "page": "", "quoteOrSummary": "", "verificationStatus": "unverified" }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "eventsVersion": "1.0.0",
+  "meta": {
+    "title": "择日助手 · 事项配置（第一版）",
+    "disclaimer": "本配置只声明「要选什么事的日期」与当前规则覆盖状态，不包含任何吉凶结论；覆盖不足的事项必须由引擎返回「暂无足够规则数据」，不得用推测补齐。",
+    "sourceStatusEnum": ["traceable", "pending", "non_traceable"],
+    "coverageEnum": ["full", "partial", "none"]
+  },
+  "events": [
+    {
+      "id": "marriage",
+      "name": "结婚",
+      "aliases": ["嫁娶", "婚嫁", "成亲"],
+      "description": "举行婚礼、办理婚宴等正式结婚仪式。",
+      "ruleCoverage": "partial",
+      "coverageNote": "仅基于建除十二值、节气交节、日冲本人生肖等可计算维度；未纳入三书六礼、嫁娶周堂、阴阳不将等需专门文献的口径。"
+    },
+    {
+      "id": "engagement",
+      "name": "订婚",
+      "aliases": ["定亲", "文定", "纳采"],
+      "description": "双方确定婚约、交换信物等订婚仪式。",
+      "ruleCoverage": "partial",
+      "coverageNote": "与结婚共用部分建除口径，另有「定日」加成；同样不含需专门文献的纳采细则。"
+    },
+    {
+      "id": "moving",
+      "name": "搬家入宅",
+      "aliases": ["入宅", "迁居", "乔迁"],
+      "description": "迁入新居、正式入住。",
+      "ruleCoverage": "partial",
+      "coverageNote": "基于建除、节气交节、日冲本人生肖；宅向未提供时，方位类规则记为未知（不按 0 分处理）。"
+    },
+    {
+      "id": "opening",
+      "name": "开业",
+      "aliases": ["开市", "开张", "营业"],
+      "description": "店铺、公司正式开张营业。",
+      "ruleCoverage": "partial",
+      "coverageNote": "基于建除十二值（开/成/闭）、节气交节、日冲本人生肖；不含行业性、流年财位等无法验证的口径。"
+    },
+    {
+      "id": "signing",
+      "name": "签约",
+      "aliases": ["立契", "签合同", "订盟"],
+      "description": "签订合同、协议、契约等文书行为。",
+      "ruleCoverage": "partial",
+      "coverageNote": "基于建除十二值（定/成/破/闭）、日冲本人生肖；不对合同内容与当事人资格作任何判断。"
+    },
+    {
+      "id": "travel",
+      "name": "出行",
+      "aliases": ["远行", "启程", "出发"],
+      "description": "长途出行、启程、赴外办事。",
+      "ruleCoverage": "partial",
+      "coverageNote": "基于建除、日冲本人生肖、冲煞方向与出行方位冲突检测；出行方位未提供时，方位规则记为未知。"
+    },
+    {
+      "id": "groundbreaking",
+      "name": "动土",
+      "aliases": ["破土", "兴工", "开工动土"],
+      "description": "建房、装修前的破土动工（不含安葬类破土）。",
+      "ruleCoverage": "partial",
+      "coverageNote": "基于建除与节气交节；太岁方位、土府、月破等需神煞口径，第一版不纳入（邪煞表来源不可追溯）。"
+    },
+    {
+      "id": "renovation",
+      "name": "装修",
+      "aliases": ["室内装修", "翻新"],
+      "description": "已入住房屋的室内翻新与整修。",
+      "ruleCoverage": "none",
+      "coverageNote": "第一版未建立任何可核验的装修类规则。选择该事项时，引擎必须返回「暂无足够规则数据」，禁止给出分数或排序。"
+    }
+  ]
+}

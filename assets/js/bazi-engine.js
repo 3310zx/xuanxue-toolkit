@@ -12,7 +12,9 @@
   const SolarTime = root.XuanxueSolarTime;
   const Cities = root.XuanxueCities;
 
-  const ENGINE_VERSION = '1.3.1+lunar.1.7.9';
+  // 版本串口径统一：实际加载的 vendor 库为 lunar-1.7.8.js（见 lunar-loader.js 与文件头），
+  // 此前标注 1.7.9 与实际依赖不一致，第二阶段按最小修正改为 1.7.8。仅字符串变更，算法无改动。
+  const ENGINE_VERSION = '1.3.1+lunar.1.7.8';
   const SCHEMA_VERSION = 1;
 
   const GANS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];

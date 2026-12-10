@@ -99,7 +99,7 @@ dart run tool/web_export.dart --out ../../web-try
 - 时柱：时支 `((hour + 1) % 24) ~/ 2`，时干五鼠遁 `(dayIdx % 5) * 2 + zhiIndex`。
 - 真太阳时：先扣历史夏令时得标准时，再叠加经度校正 `(lon − 120) × 4` 分/度与均时差 EoT（±16 分钟），按 `round` 取整；默认只作用于时辰语义（`trueSolarTimeApplyToHourOnly = true`）。
 - 夏令时：浏览器侧用 `Intl` 真实偏移 + 与 `DstResolver` 等价的采样算法（±48h 每 6h + 1/15、7/15 baseline，标准偏移取最小），覆盖 1986–1991 中国大陆 DST 及港澳台历史夏令时。
-- 引擎版本 `1.3.1+lunar.1.7.9`，`schemaVersion = 1`。
+- 引擎版本 `1.3.1+lunar.1.7.8`，`schemaVersion = 1`。
 
 ### 必须成立的边界锚点
 

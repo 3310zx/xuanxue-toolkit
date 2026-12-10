@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "weightsVersion": "1.0.0",
+  "meta": {
+    "title": "择日助手 · 评分权重（第一版）",
+    "scale": "权重为相对值，最终分数按「已评估且适用于该事项的规则权重绝对值之和」归一化到 0–100。",
+    "disclaimer": "分值是产品内部排序指标，只用于同一次查询内的日期比较；不表示吉凶概率、准确率、也不构成任何客观吉凶结论。",
+    "normalizer": "sum-abs-evaluable-applicable",
+    "missingDimensionPolicy": "unknown/N-A 的规则不计入分子，也不计入分母；禁止当作 0 分或满分。"
+  },
+  "profiles": [
+    {
+      "id": "default",
+      "label": "默认（均衡）",
+      "description": "建除与交节权重适中，现代便利性仅作轻微加分。",
+      "weights": {
+        "jianchu.auspicious": 20,
+        "jianchu.ding": 6,
+        "jianchu.closed": -10,
+        "jieqi.boundary": -8,
+        "sha.directionConflict": -6,
+        "lunar.firstMonth": -6,
+        "modern.weekend": 4
+      }
+    },
+    {
+      "id": "caution",
+      "label": "保守（重禁忌）",
+      "description": "提高交节与方位冲突的降权幅度、压低建除加分，用于偏好稳妥的查询。",
+      "weights": {
+        "jianchu.auspicious": 12,
+        "jianchu.ding": 4,
+        "jianchu.closed": -16,
+        "jieqi.boundary": -18,
+        "sha.directionConflict": -14,
+        "lunar.firstMonth": -10,
+        "modern.weekend": 1
+      }
+    }
+  ],
+  "defaultProfile": "default"
+}

@@ -331,21 +331,22 @@ p { margin: 0 0 12px; }
   .bazi-grid { grid-template-columns: 2.8em repeat(4, minmax(0, 1fr)); }
   .bazi-grid .cell { padding: 7px 3px; }
   .bazi-grid .ganzhi { font-size: clamp(22px, 8vw, 28px); }
-  /* 窄屏导航：品牌与主题切换一行，导航整体换到第二行并可横向滚动，
-     避免 5 个入口在 390px 下被挤成多行。 */
+  /* 窄屏导航：品牌与主题切换一行，导航整体换到第二行；
+     第二行改为可换行的多行排列，保证 390px 下所有入口（含新增「择日助手」）
+     与主题切换都完整可见，不再被横向滚动容器裁剪。 */
   .site-header .wrap { gap: 8px; min-height: 0; flex-wrap: wrap; padding: 6px 0; }
-  .brand { font-size: 15px; order: 1; }
-  .theme-switch { order: 2; margin-left: auto; }
+  .brand { font-size: 15px; order: 1; flex: 0 1 auto; }
+  .theme-switch { order: 2; margin-left: auto; flex: 0 0 auto; }
   .nav {
     order: 3;
     width: 100%;
+    min-width: 0;
     margin-left: 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    overflow-x: visible;
     padding-bottom: 2px;
   }
-  .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 6px 8px; font-size: 13px; white-space: nowrap; flex: 0 0 auto; }
 }
 

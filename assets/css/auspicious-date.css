@@ -97,6 +97,7 @@
 /* ---------- 状态反馈 ---------- */
 .ad-status { margin-top: 12px; }
 .ad-status[data-state="error"] { color: var(--danger); }
+.ad-status[data-state="config-error"] { color: var(--danger); font-weight: 600; }
 .ad-status[data-state="loading"] { color: var(--on-surface-variant); }
 .ad-error-list {
   list-style: none; margin: 8px 0 0; padding: 0;

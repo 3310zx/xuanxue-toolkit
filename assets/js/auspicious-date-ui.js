@@ -58,6 +58,24 @@
   };
 
   var COVERAGE_LABEL = { full: '完整', partial: '部分', none: '无' };
+
+  var CONFIG_ERROR_PREFIX = '配置加载失败：';
+
+  // 配置读取失败与用户输入校验失败必须使用不同状态，避免把配置故障误导为填写错误。
+  function configError(message) {
+    var error = new Error(message);
+    error.isConfigError = true;
+    return error;
+  }
+
+  function isConfigError(error) {
+    return !!(error && error.isConfigError === true);
+  }
+
+  function describeConfigError(error) {
+    return CONFIG_ERROR_PREFIX + (error && error.message ? error.message : '未知错误');
+  }
+
   var SOURCE_LABEL = {
     traceable: '已核验可追溯',
     pending: '待核验（来源尚不可追溯）',
@@ -808,7 +826,7 @@
     };
 
     var base = scriptBase(doc);
-    var state = { rules: null, events: null, weights: null, eventIndex: null, lastResult: null };
+    var state = { rules: null, events: null, weights: null, eventIndex: null, lastResult: null, configError: null };
 
     function setStatus(text, kind) {
       if (!els.status) {
@@ -840,12 +858,32 @@
       }
     }
 
+    function showConfigError(error) {
+      state.configError = error || configError('未知错误');
+      setErrors([]);
+      setStatus(describeConfigError(state.configError), 'config-error');
+      if (els.result) {
+        els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">' + esc(CONFIG_ERROR_PREFIX.slice(0, -1)) + '</p>' +
+          '<p>' + esc(state.configError.message) + '</p>' +
+          '<p>规则与事项配置未能读取，因此不会执行查询，也不会生成任何分值与排列。</p></div>';
+      }
+      if (els.panel) {
+        els.panel.innerHTML = '<p class="ad-note">' + esc(describeConfigError(state.configError)) + '</p>';
+      }
+    }
+
+    function clearConfigError() {
+      state.configError = null;
+    }
+
     function loadJson(rel) {
       return fetch(base + rel, { cache: 'no-store' }).then(function (res) {
         if (!res.ok) {
-          throw new Error('读取配置失败（HTTP ' + res.status + '）：' + rel);
+          throw configError('读取配置失败（HTTP ' + res.status + '）：' + rel);
         }
-        return res.json();
+        return res.json().catch(function (parseError) {
+          throw configError('配置解析失败（' + rel + '）：' + (parseError && parseError.message ? parseError.message : '非法 JSON'));
+        });
       });
     }
 
@@ -875,6 +913,8 @@
         loadJson('assets/data/auspicious-events.json'),
         loadJson('assets/data/auspicious-weights.json')
       ]).then(function (res) {
+        var recovered = state.configError !== null;
+        clearConfigError();
         state.rules = res[0];
         state.events = res[1];
         state.weights = res[2];
@@ -885,6 +925,9 @@
         }
         renderPanel();
         syncEventDependents();
+        if (recovered) {
+          setStatus('配置已恢复，可重新选择条件后查询', 'idle');
+        }
         return state;
       });
     }
@@ -940,59 +983,62 @@
 
     function onSubmit(event) {
       event.preventDefault();
-      var check = validateQuery({
-        eventId: els.event ? els.event.value : '',
-        startDate: els.start ? els.start.value : '',
-        endDate: els.end ? els.end.value : '',
-        birthDate: els.birth && !els.birth.disabled ? els.birth.value : '',
-        travelDirection: els.dir && !els.dir.disabled ? els.dir.value : ''
-      }, state.eventIndex || {});
-      setErrors(check.errors);
-      if (!check.ok) {
-        setStatus('输入有误，请按提示修正后重试', 'error');
-        if (els.result) {
-          els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">未执行查询</p>' +
-            '<p>请先修正上方标注的输入问题。</p></div>';
-        }
-        return;
-      }
-
-      setStatus('正在读取配置与历法库…', 'loading');
       setBusy(true);
-
+      setStatus('正在读取配置…', 'loading');
       ensureConfig()
-        .then(function () { return ensureLunar(); })
         .then(function () {
-          setStatus('正在计算…', 'loading');
-          var engine = global.XuanxueAuspiciousEngine;
-          if (!engine) {
-            throw new Error('择日引擎未加载（auspicious-date-engine.js）');
+          var check = validateQuery({
+            eventId: els.event ? els.event.value : '',
+            startDate: els.start ? els.start.value : '',
+            endDate: els.end ? els.end.value : '',
+            birthDate: els.birth && !els.birth.disabled ? els.birth.value : '',
+            travelDirection: els.dir && !els.dir.disabled ? els.dir.value : ''
+          }, state.eventIndex || {});
+          setErrors(check.errors);
+          if (!check.ok) {
+            setStatus('输入有误，请按提示修正后重试', 'error');
+            if (els.result) {
+              els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">未执行查询</p>' +
+                '<p>请先修正上方标注的输入问题。</p></div>';
+            }
+            return null;
           }
-          var birth = els.birth && !els.birth.disabled ? els.birth.value : '';
-          var dir = els.dir && !els.dir.disabled ? els.dir.value : '';
-          var result = engine.query({
-            config: { rules: state.rules, events: state.events, weights: state.weights },
-            eventId: check.eventId,
-            startDate: check.startDate,
-            endDate: check.endDate,
-            birth: birth || null,
-            travelDirection: dir || null
+          return ensureLunar().then(function () {
+            setStatus('正在计算…', 'loading');
+            var engine = global.XuanxueAuspiciousEngine;
+            if (!engine) {
+              throw new Error('择日引擎未加载（auspicious-date-engine.js）');
+            }
+            var birth = els.birth && !els.birth.disabled ? els.birth.value : '';
+            var dir = els.dir && !els.dir.disabled ? els.dir.value : '';
+            var result = engine.query({
+              config: { rules: state.rules, events: state.events, weights: state.weights },
+              eventId: check.eventId,
+              startDate: check.startDate,
+              endDate: check.endDate,
+              birth: birth || null,
+              travelDirection: dir || null
+            });
+            state.lastResult = result && result.ok !== false ? result : null;
+            if (els.result) {
+              els.result.innerHTML = renderResult(result);
+            }
+            renderPanel();
+            if (result && result.ok === false) {
+              setStatus('未完成计算：' + ((result.error && result.error.message) || '引擎返回错误'), 'error');
+            } else if (result && result.status === 'insufficient_rules') {
+              setStatus('已计算：该事项规则数据不足，未生成分值与排列', 'done');
+            } else {
+              var days = (result.results || []).length;
+              setStatus('已完成：' + days + ' 天参与排列，' + ((result.rejected || []).length) + ' 天被排除', 'done');
+            }
           });
-          state.lastResult = result && result.ok !== false ? result : null;
-          if (els.result) {
-            els.result.innerHTML = renderResult(result);
-          }
-          renderPanel();
-          if (result && result.ok === false) {
-            setStatus('未完成计算：' + ((result.error && result.error.message) || '引擎返回错误'), 'error');
-          } else if (result && result.status === 'insufficient_rules') {
-            setStatus('已计算：该事项规则数据不足，未生成分值与排列', 'done');
-          } else {
-            var days = (result.results || []).length;
-            setStatus('已完成：' + days + ' 天参与排列，' + ((result.rejected || []).length) + ' 天被排除', 'done');
-          }
         })
         .catch(function (error) {
+          if (isConfigError(error)) {
+            showConfigError(error);
+            return;
+          }
           setStatus('计算失败：' + (error && error.message ? error.message : '未知错误'), 'error');
           if (els.result) {
             els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">计算失败</p>' +
@@ -1010,6 +1056,10 @@
         els.form.reset();
       }
       setErrors([]);
+      if (state.configError) {
+        setStatus(describeConfigError(state.configError), 'config-error');
+        return;
+      }
       setStatus('已清空，可重新选择条件', 'idle');
       state.lastResult = null;
       if (els.result) {
@@ -1034,10 +1084,7 @@
       els.panel.innerHTML = '<p class="ad-note">正在加载配置…</p>';
     }
     ensureConfig().catch(function (error) {
-      setStatus('配置加载失败：' + (error && error.message ? error.message : '未知错误'), 'error');
-      if (els.panel) {
-        els.panel.innerHTML = '<p class="ad-note">配置加载失败：' + esc(error && error.message ? error.message : '未知错误') + '</p>';
-      }
+      showConfigError(isConfigError(error) ? error : configError(error && error.message ? error.message : '未知错误'));
     });
   }
 
@@ -1061,7 +1108,11 @@
     renderResult: renderResult,
     renderTransparency: renderTransparency,
     summarizeSources: summarizeSources,
-    boot: boot
+    boot: boot,
+    CONFIG_ERROR_PREFIX: CONFIG_ERROR_PREFIX,
+    configError: configError,
+    isConfigError: isConfigError,
+    describeConfigError: describeConfigError
   };
 
   if (global && typeof global === 'object' && typeof document !== 'undefined') {

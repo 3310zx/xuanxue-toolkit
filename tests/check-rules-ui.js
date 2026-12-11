@@ -8,7 +8,8 @@
 
 const { spawn } = require('child_process');
 
-const BASE = 'http://127.0.0.1:8089/web-try';
+// 站点挂载前缀可用 BASE_URL 覆盖：默认本地 8089 静态服务的 /web-try/
+const BASE = process.env.BASE_URL || 'http://127.0.0.1:8089/web-try';
 // 站内已投放 AdSense：离线校验环境下外站脚本报错与页面自身无关，单独归入 external。
 const EXTERNAL = /googlesyndication\.com|googleadservices\.com|doubleclick\.net|pagead2|adsbygoogle/;
 

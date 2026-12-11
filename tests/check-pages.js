@@ -5,7 +5,8 @@ const path = require('node:path');
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9343;
-const BASE = 'http://127.0.0.1:8089/web-try';
+// 站点挂载前缀可用 BASE_URL 覆盖：默认本地 8089 静态服务的 /web-try/
+const BASE = process.env.BASE_URL || 'http://127.0.0.1:8089/web-try';
 
 const pages = [
   { name: 'index', url: BASE + '/', expect: ['main h1', '.nav a', '[data-theme-mode-btn]'], collect: "document.querySelector('h1').textContent" },

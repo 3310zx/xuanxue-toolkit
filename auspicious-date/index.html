@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
-<link rel="stylesheet" href="../assets/css/base.css?v=20261210.2">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261211.1">
 <link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261210.1">
 <script type="application/ld+json">
 {
@@ -76,7 +76,7 @@
           "name": "填写的出生信息会被保存或上传吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。出生日期只在当前页面内存中参与「日冲本人生肖」判断，取立春口径年支，不做八字匹配；不写入 localStorage、不进 URL、不上传、不写远程日志，刷新即清。"
+            "text": "不会。出生日期只在当前页面内存中参与「日冲本人生肖」判断，取立春口径年支，不做八字匹配；不写入 localStorage、不进 URL、不上传、不写远程日志，刷新即清。页面统计（Google Analytics）只记录页面访问，同样不接收上述输入。"
           }
         }
       ]
@@ -249,14 +249,14 @@
   </section>
 
   <aside class="ad-slot-static" aria-label="说明">
-    <p class="tiny muted">本页不加载第三方分析、追踪或广告脚本；历法计算使用本地内置的 lunar-javascript 1.7.8（MIT），仅取可交叉验证的历法字段，不使用其内置宜忌与吉神凶煞数据。</p>
+    <p class="tiny muted">本页不加载广告脚本与追踪像素；页面接入 Google Analytics（G-JCKX59J312）仅统计页面访问，不接收事项、日期与出生信息。历法计算使用本地内置的 lunar-javascript 1.7.8（MIT），仅取可交叉验证的历法字段，不使用其内置宜忌与吉神凶煞数据。</p>
   </aside>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <p class="tiny muted">© 玄学小工具包 · 试玩站 · 娱乐向传统文化解读</p>
-    <p class="tiny muted">数据处置：事项、日期、出生信息只在当前页面内存中参与计算，不写入 localStorage、不上传、不写远程日志。本页不加载第三方分析脚本。</p>
+    <p class="tiny muted">数据处置：事项、日期、出生信息只在当前页面内存中参与计算，不写入 localStorage、不上传、不写远程日志；页面统计脚本也只记录访问页与时间，不接收这些输入。</p>
     <p class="tiny muted">计算内核：<code>assets/js/auspicious-date-calendar.js</code> · <code>auspicious-date-rules.js</code> · <code>auspicious-date-engine.js</code>；配置：<code>assets/data/auspicious-rules.json</code> · <code>auspicious-events.json</code> · <code>auspicious-weights.json</code>。</p>
     <p class="tiny muted"><a href="../">返回主站</a> · <a href="../glossary/">术语表</a> · <a href="../tests/parity.html">口径校验</a></p>
   </div>

@@ -417,12 +417,23 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   while ((ms = srcRe.exec(pageHtml)) !== null) {
     sources.push(ms[1]);
   }
-  ok(g, '脚本全部同源相对路径', sources.length > 0 && sources.every((s) => s.indexOf('http://') < 0 && s.indexOf('https://') < 0 && s.indexOf('//') !== 0), sources.join(','));
-  ['gtag', 'analytics', 'googletagmanager', 'adsbygoogle', 'baidu.com/hm.js'].forEach((word) => {
-    ok(g, '不引入第三方分析/广告脚本「' + word + '」', pageHtml.indexOf(word) < 0);
+  // GA4（G-JCKX59J312）自 0a70225 起上线，是唯一允许的第三方脚本
+  const GA4_ID = 'G-JCKX59J312';
+  const ga4Src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+  const external = (u) => u.indexOf('http://') >= 0 || u.indexOf('https://') >= 0 || u.indexOf('//') === 0;
+  const thirdParty = sources.filter(external);
+  ok(g, '第三方脚本仅 GA4 统计一个', thirdParty.length === 1 && thirdParty[0] === ga4Src, thirdParty.join(','));
+  const localSources = sources.filter((s) => !external(s));
+  ok(g, '其余脚本全部同源相对路径', localSources.length > 0 && localSources.every((s) => !external(s)), localSources.join(','));
+  ok(g, 'GA4 仅初始化一次且 ID 与页面一致', (pageHtml.match(/gtag\('config'/g) || []).length === 1 && pageHtml.indexOf("gtag('config', '" + GA4_ID + "')") >= 0);
+  ['adsbygoogle', 'baidu.com/hm.js', 'clarity.ms', 'facebook.net'].forEach((word) => {
+    ok(g, '不引入广告/追踪像素「' + word + '」', pageHtml.indexOf(word) < 0);
   });
   ok(g, '不引入前端框架', !/react|vue|angular|jquery|bootstrap/i.test(pageHtml));
-  ok(g, '脚本使用 defer 顺序加载', (pageHtml.match(/defer/g) || []).length >= sources.length);
+  ok(g, '本地脚本使用 defer 顺序加载', (pageHtml.match(/defer/g) || []).length >= localSources.length);
+  // 隐私声明必须与 GA4 事实一致：不得声称不加载第三方分析脚本，且须说明统计不接收输入
+  ok(g, '隐私声明不否认已加载的统计脚本', pageHtml.indexOf('不加载第三方分析') < 0 && pageHtml.indexOf('不加载分析') < 0);
+  ok(g, '隐私声明说明统计不接收输入', /不接收(事项|上述)/.test(pageHtml));
   ok(g, '复用站点主题脚本', sources.some((s) => s.indexOf('theme.js') >= 0));
   ok(g, '复用站点样式体系', pageHtml.indexOf('base.css') >= 0 && pageHtml.indexOf('wuxing-tokens.css') >= 0);
 })();

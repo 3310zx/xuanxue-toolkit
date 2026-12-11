@@ -297,6 +297,10 @@ p { margin: 0 0 12px; }
      若脚本返回 unfilled（广告库暂无匹配）或被拦截，再收起整块，避免留白与 CLS。 */
   display: block;
   margin: 24px 0;
+  /* 移动端兜底：AdSense 可能按桌面尺寸回填固定宽 iframe（实测 960px），
+     容器裁剪，避免撑破视口产生横向滚动。 */
+  max-width: 100%;
+  overflow: hidden;
 }
 .ad-slot:has(ins[data-ad-status="unfilled"]) {
   display: none;
@@ -309,10 +313,21 @@ p { margin: 0 0 12px; }
   text-align: center;
   opacity: 0.7;
 }
+.ad-slot .ad-frame {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
 .ad-slot ins.adsbygoogle,
 .ad-slot .adsbygoogle {
   display: block;
   min-height: 100px;
+  max-width: 100%;
+}
+/* 广告 iframe 的宽由 Google 脚本内联写入，这里用 max-width 兜住超宽情形 */
+.ad-slot iframe,
+.ad-slot ins iframe {
+  max-width: 100%;
 }
 .site-footer {
   border-top: 1px solid var(--outline);

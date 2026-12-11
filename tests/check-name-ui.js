@@ -222,7 +222,10 @@ async function main() {
     /1990/.test(lifeWithYear.note) && /岁/.test(lifeWithYear.note),
     'act=' + lifeWithYear.nowAct + ' line=' + lifeWithYear.nowLine);
   check('出生年份不进 URL', lifeWithYear.url === PAGE, lifeWithYear.url);
-  check('出生年份不用 localStorage 存', lifeWithYear.dump === '[]', lifeWithYear.dump);
+  // AdSense 会写自有键（google_adsense_settings），不再要求 localStorage 全空，只断言无业务键
+  const dumpKeys = (() => { try { return JSON.parse(lifeWithYear.dump || '[]'); } catch (e) { return null; } })();
+  const bizKeys = Array.isArray(dumpKeys) ? dumpKeys.filter((k) => !/^google_adsense_settings$/.test(k)) : ['<parse-error>'];
+  check('出生年份不用 localStorage 存', bizKeys.length === 0, lifeWithYear.dump);
 
   // 重置年份，避免影响后续隐私断言
   await evalPage(`(() => { const by = document.getElementById('birthYear'); by.value = ''; by.dispatchEvent(new Event('change', { bubbles: true })); return 1; })()`);
@@ -280,15 +283,32 @@ async function main() {
     by.dispatchEvent(new Event('change', { bubbles: true }));
     return 1;
   })()`);
-  const mobileLife = JSON.parse(await evalPage(`JSON.stringify({
-    sw: document.documentElement.scrollWidth,
-    cw: document.documentElement.clientWidth,
-    acts: document.querySelectorAll('#nameResult .life-act').length,
-    actsWide: [...document.querySelectorAll('#nameResult .life-act')].filter((a) => a.scrollWidth > a.clientWidth + 1).length,
-  })`));
+  const mobileLife = JSON.parse(await evalPage(`(() => {
+    const cw = document.documentElement.clientWidth;
+    // 站点自身元素（排除 AdSense 注入的第三方节点）不得超出视口
+    const offenders = [...document.querySelectorAll('body *')]
+      .filter((el) => !el.closest('.ad-slot'))
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.right > cw + 1; })
+      .map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className ? '.' + String(el.className).split(' ')[0] : ''));
+    // 广告容器自身必须裁掉超宽 iframe，不产生横向滚动
+    const adSlots = [...document.querySelectorAll('.ad-slot')];
+    const adClipped = adSlots.every((el) => el.scrollWidth <= el.clientWidth + 1);
+    return JSON.stringify({
+      sw: document.documentElement.scrollWidth,
+      cw: cw,
+      acts: document.querySelectorAll('#nameResult .life-act').length,
+      actsWide: [...document.querySelectorAll('#nameResult .life-act')].filter((a) => a.scrollWidth > a.clientWidth + 1).length,
+      offenders: offenders.slice(0, 5),
+      adClipped: adClipped,
+      adCount: adSlots.length,
+    });
+  })()`));
   check('375 宽下四幕不横向溢出',
-    mobileLife.sw <= mobileLife.cw + 1 && mobileLife.acts === 4 && mobileLife.actsWide === 0,
-    'scrollW=' + mobileLife.sw + ' clientW=' + mobileLife.cw + ' actsWide=' + mobileLife.actsWide);
+    mobileLife.offenders.length === 0 && mobileLife.acts === 4 && mobileLife.actsWide === 0,
+    'offenders=' + mobileLife.offenders.join(',') + ' actsWide=' + mobileLife.actsWide);
+  check('375 宽下广告容器裁掉超宽 iframe',
+    mobileLife.adCount > 0 && mobileLife.adClipped,
+    'adSlots=' + mobileLife.adCount + ' clipped=' + mobileLife.adClipped + ' docSW=' + mobileLife.sw);
   await send('Emulation.clearDeviceMetricsOverride', {}, sid);
 
   // 3) 表外字：不猜笔画，要求手动补填；补填后能算
@@ -369,8 +389,8 @@ async function main() {
     if (ev.method === 'Network.requestWillBeSent') requests.push(ev.params.request.url);
   }
   const external = requests.filter((u) => !u.startsWith('data:') && !u.startsWith('about:') && !u.startsWith(origin));
-  // 外站请求只允许 AdSense 域
-  const unexpectedExternal = external.filter((u) => !/googlesyndication|googleadservices|doubleclick|adsbygoogle|adtrafficquality\.google|google\.com\/recaptcha/.test(u));
+  // 外站请求只允许 AdSense 域与 GA4 统计域（G-JCKX59J312）
+  const unexpectedExternal = external.filter((u) => !/googlesyndication|googleadservices|doubleclick|adsbygoogle|adtrafficquality\.google|google\.com\/recaptcha|googletagmanager\.com|google-analytics\.com/.test(u));
   check('无站内 JS 异常', errors.length === 0, errors.slice(0, 2).join(' | ') +
     (externalErrors.length ? ' (+外站脚本异常 ' + externalErrors.length + ' 条，归 external)' : ''));
   check('无预期外的外站请求', unexpectedExternal.length === 0, unexpectedExternal.slice(0, 3).join(' | '));

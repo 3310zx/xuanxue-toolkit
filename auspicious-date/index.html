@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
 <link rel="stylesheet" href="../assets/css/base.css?v=20261211.1">
-<link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261210.1">
+<link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261211.1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,7 +76,7 @@
           "name": "填写的出生信息会被保存或上传吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不会。出生日期只在当前页面内存中参与「日冲本人生肖」判断，取立春口径年支，不做八字匹配；不写入 localStorage、不进 URL、不上传、不写远程日志，刷新即清。页面统计（Google Analytics）只记录页面访问，同样不接收上述输入。"
+            "text": "不会。出生日期只在当前页面内存中参与「日冲本人生肖」判断，取立春口径年支，不做八字匹配；不写入 localStorage、不进 URL、不上传、不写远程日志，刷新即清。「最近查询」只在本机保存事项与日期区间，不含出生信息，可一键清除；导出的图片同样不含出生信息。页面接入 Google AdSense 广告与 Google Analytics 访问统计，两者只接收页面地址与常规设备信息，不接收出生日期。"
           }
         }
       ]
@@ -88,7 +88,7 @@
 <script src="../assets/js/auspicious-date-calendar.js?v=20261210.1" defer></script>
 <script src="../assets/js/auspicious-date-rules.js?v=20261210.1" defer></script>
 <script src="../assets/js/auspicious-date-engine.js?v=20261210.1" defer></script>
-<script src="../assets/js/auspicious-date-ui.js?v=20261211.2" defer></script>
+<script src="../assets/js/auspicious-date-ui.js?v=20261211.3" defer></script>
 <script src="../assets/js/theme.js?v=20261210.1" defer></script>
 <script type="application/ld+json">
 {
@@ -110,6 +110,9 @@
   ]
 }
 </script>
+<!-- AdSense（ca-pub-8250844529483545） -->
+<meta name="google-adsense-account" content="ca-pub-8250844529483545">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
 <!-- GA4（G-JCKX59J312） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
 <script>
@@ -219,6 +222,14 @@
       <p class="status" id="adStatus" role="status" aria-live="polite" data-state="idle">等待输入</p>
       <ul class="ad-error-list" id="adErrors" role="alert" aria-live="assertive" hidden></ul>
     </form>
+    <div class="ad-history" id="adHistory" hidden>
+      <div class="ad-history-head">
+        <p class="ad-history-title">最近查询</p>
+        <button class="btn ghost ad-history-clear" type="button" id="adHistoryClear">清除历史</button>
+      </div>
+      <ul class="ad-history-list" id="adHistoryList"></ul>
+      <p class="hint tiny muted">只在本机保存最近 8 次查询的事项与日期区间，不含出生信息、不上传；点条目可复现该次查询。</p>
+    </div>
   </section>
 
   <section aria-labelledby="result-title">
@@ -226,8 +237,20 @@
     <div class="card" id="adResult" aria-live="polite" aria-busy="false">
       <div class="ad-block is-info"><p class="ad-block-title">尚未查询</p><p>选择事项与日期区间后点击「查询」，结果会显示在这里。</p></div>
     </div>
+    <p class="ad-tools" id="adTools" hidden>
+      <button class="btn ghost" type="button" id="adExport">导出结果为图片</button>
+      <span class="hint tiny muted" id="adExportNote">图片只含事项、日期区间与逐日结果，不含出生信息；在浏览器本机生成，不上传。</span>
+    </p>
     <p class="tiny muted" style="margin-top:8px">提示类规则（advisory）一律显示在每一天的可见区域，不放进折叠面板：仅作传统历法参考提示，不参与评分，也不会自动排除该日期。</p>
   </section>
+
+  <aside class="ad-slot" id="ad-slot-auspicious-date" aria-label="广告">
+    <p class="ad-label">广告</p>
+    <div class="ad-frame">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8250844529483545" data-ad-slot="5966315493" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+    </div>
+  </aside>
 
   <section aria-labelledby="panel-title">
     <h2 id="panel-title">第三步 · 数据透明度</h2>
@@ -249,14 +272,18 @@
   </section>
 
   <aside class="ad-slot-static" aria-label="说明">
-    <p class="tiny muted">本页不加载广告脚本与追踪像素；页面接入 Google Analytics（G-JCKX59J312）仅统计页面访问，不接收事项、日期与出生信息。历法计算使用本地内置的 lunar-javascript 1.7.8（MIT），仅取可交叉验证的历法字段，不使用其内置宜忌与吉神凶煞数据。</p>
+    <p class="tiny muted">本页加载 Google AdSense 广告（ca-pub-8250844529483545）与 Google Analytics（G-JCKX59J312）访问统计。点击「查询」后，事项与日期区间会写入页面地址以便复现与分享；出生信息不写入页面地址、不写入本机存储、不进导出图片。历法计算使用本地内置的 lunar-javascript 1.7.8（MIT），仅取可交叉验证的历法字段，不使用其内置宜忌与吉神凶煞数据。</p>
   </aside>
+  <div class="ad-sticky" id="adSticky" hidden>
+    <button class="btn ad-sticky-btn" type="button" id="adStickySubmit">查询</button>
+    <button class="btn ghost ad-sticky-btn" type="button" id="adStickyExport">导出图片</button>
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <p class="tiny muted">© 玄学小工具包 · 试玩站 · 娱乐向传统文化解读</p>
-    <p class="tiny muted">数据处置：事项、日期、出生信息只在当前页面内存中参与计算，不写入 localStorage、不上传、不写远程日志；页面统计脚本也只记录访问页与时间，不接收这些输入。</p>
+    <p class="tiny muted">数据处置：事项、日期、出生信息先在当前页面内存中参与计算。事项与日期区间会写入页面地址（用于复现与分享），并在本机保存最近 8 次查询记录（不含出生信息，可随时清除）；出生信息不写入 localStorage、不进 URL、不上传、不写远程日志。广告与统计脚本只接收页面地址与常规设备信息，不接收出生日期。</p>
     <p class="tiny muted">计算内核：<code>assets/js/auspicious-date-calendar.js</code> · <code>auspicious-date-rules.js</code> · <code>auspicious-date-engine.js</code>；配置：<code>assets/data/auspicious-rules.json</code> · <code>auspicious-events.json</code> · <code>auspicious-weights.json</code>。</p>
     <p class="tiny muted"><a href="../">返回主站</a> · <a href="../glossary/">术语表</a> · <a href="../tests/parity.html">口径校验</a></p>
   </div>

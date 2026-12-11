@@ -33,7 +33,7 @@
     SCORE_NOTE: '分值口径：50 + 50 ×（命中权重合计 ÷ 可评估权重合计），仅计入本事项可评估的评分规则。基线 50 只代表权重统计的起点，不是吉凶刻度中点，也不表示「中等吉利」或「刚刚及格」；分值仅用于同一次查询内的日期先后比较。',
     ZODIAC_NOTE: '已婚配条件可选：出生日期仅用于「日冲本人生肖」判断，取立春口径年支；不做八字匹配、不排四柱。',
     DIRECTION_NOTE: '出行方位仅对「出行」事项的「冲煞方位冲突」规则生效，只比对四正/四隅汉字方位，不做二十四山精算。',
-    PRIVACY: '出生信息只在本次浏览器的内存中参与计算：不写入 localStorage/sessionStorage、不上传、不写远程日志；刷新或关闭页面即失效。'
+    PRIVACY: '出生信息只在本次浏览器的内存中参与计算：不写入 localStorage、不进 URL、不上传、不写远程日志，刷新或关闭页面即失效。「最近查询」只在本机保存事项与日期区间，不含出生信息，可随时清除。'
   };
 
   var LEVEL_META = {
@@ -56,6 +56,277 @@
       legend: '参考：补充说明性质的传统历法提示；不参与评分、也不会自动排除该日期。'
     }
   };
+
+
+  /* ---------------- 查询复现 / 本机历史 / 导出模型（纯函数，浏览器与 Node 测试共用） ---------------- */
+
+  var HISTORY_KEY = 'xuanxue-auspicious-history-v1';
+  var HISTORY_LIMIT = 8;
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var EVENT_ID_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
+  // 分享地址只认这三个键；出生日期等任何其他参数一律不解析、不回写。
+  var SHARE_PARAMS = ['event', 'start', 'end'];
+
+  function isValidIsoDate(value) {
+    if (typeof value !== 'string' || !DATE_RE.test(value)) {
+      return false;
+    }
+    var y = parseInt(value.slice(0, 4), 10);
+    var m = parseInt(value.slice(5, 7), 10);
+    var d = parseInt(value.slice(8, 10), 10);
+    if (m < 1 || m > 12 || d < 1 || d > 31) {
+      return false;
+    }
+    var probe = new Date(y, m - 1, d);
+    return probe.getFullYear() === y && probe.getMonth() === m - 1 && probe.getDate() === d;
+  }
+
+  function decodeParam(raw) {
+    if (typeof raw !== 'string' || !raw) {
+      return '';
+    }
+    var v = raw.replace(/\+/g, ' ');
+    try {
+      return decodeURIComponent(v);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function parseShareQuery(search) {
+    var out = { eventId: '', startDate: '', endDate: '' };
+    var q = typeof search === 'string' ? search : '';
+    if (q.charAt(0) === '?') {
+      q = q.slice(1);
+    }
+    if (!q) {
+      return out;
+    }
+    var map = {};
+    q.split('&').forEach(function (pair) {
+      if (!pair) {
+        return;
+      }
+      var idx = pair.indexOf('=');
+      var key = idx < 0 ? pair : pair.slice(0, idx);
+      var val = idx < 0 ? '' : pair.slice(idx + 1);
+      if (SHARE_PARAMS.indexOf(key) >= 0) {
+        map[key] = val;
+      }
+    });
+    var ev = decodeParam(map.event);
+    if (EVENT_ID_RE.test(ev)) {
+      out.eventId = ev;
+    }
+    var st = decodeParam(map.start);
+    if (isValidIsoDate(st)) {
+      out.startDate = st;
+    }
+    var en = decodeParam(map.end);
+    if (isValidIsoDate(en)) {
+      out.endDate = en;
+    }
+    return out;
+  }
+
+  function buildShareSearch(params) {
+    params = params || {};
+    var parts = [];
+    if (EVENT_ID_RE.test(params.eventId || '')) {
+      parts.push('event=' + encodeURIComponent(params.eventId));
+    }
+    if (isValidIsoDate(params.startDate || '')) {
+      parts.push('start=' + encodeURIComponent(params.startDate));
+    }
+    if (isValidIsoDate(params.endDate || '')) {
+      parts.push('end=' + encodeURIComponent(params.endDate));
+    }
+    return parts.length ? '?' + parts.join('&') : '';
+  }
+
+  function makeHistoryItem(params, at) {
+    params = params || {};
+    var ev = params.eventId || '';
+    var st = params.startDate || '';
+    var en = params.endDate || '';
+    if (!EVENT_ID_RE.test(ev) || !isValidIsoDate(st) || !isValidIsoDate(en)) {
+      return null;
+    }
+    // 只保留事项与日期区间：出生日期及任何其他输入都不接收、不写入。
+    return { eventId: ev, startDate: st, endDate: en, at: typeof at === 'number' ? at : 0 };
+  }
+
+  function pushHistory(list, item, limit) {
+    var cap = typeof limit === 'number' && limit > 0 ? limit : HISTORY_LIMIT;
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (raw) {
+      var norm = makeHistoryItem(raw, raw && typeof raw.at === 'number' ? raw.at : 0);
+      if (norm) {
+        out.push(norm);
+      }
+    });
+    if (!item) {
+      return out.slice(0, cap);
+    }
+    out = out.filter(function (x) {
+      return !(x.eventId === item.eventId && x.startDate === item.startDate && x.endDate === item.endDate);
+    });
+    out.unshift(item);
+    return out.slice(0, cap);
+  }
+
+  function pad2(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function formatStamp(date) {
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+      return '';
+    }
+    return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate()) +
+      ' ' + pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+  }
+
+  var EXPORT_ROW_LIMIT = 30;
+
+  /**
+   * 把引擎返回整理成导图用的极简模型。
+   * 刻意不读取 birthDate 之类字段：导出物只含事项、区间与逐日结果。
+   */
+  function buildExportModel(result, meta) {
+    meta = meta || {};
+    var days = (result && result.results) || [];
+    var rejected = (result && result.rejected) || [];
+    var rows = days.slice(0, EXPORT_ROW_LIMIT).map(function (day) {
+      var hits = ((day && day.matchedRules) || []).filter(function (r) {
+        return r && r.effect !== 'advisory' && r.effect !== 'info';
+      }).map(function (r) {
+        return r.name || r.id || '';
+      }).filter(function (x) {
+        return !!x;
+      });
+      var score = fmtScore(day && day.score);
+      return {
+        date: (day && (day.solarDate || day.date)) || '',
+        rankText: typeof (day && day.rank) === 'number' ? '第 ' + day.rank + ' 位' : '已排除',
+        scoreText: score === null || score === undefined || score === '' ? '—' : String(score),
+        hits: hits.join(' · ')
+      };
+    });
+    var range = [meta.startDate || '', meta.endDate || ''].filter(function (x) {
+      return !!x;
+    }).join(' 至 ');
+    return {
+      title: '智能综合择日 · ' + (meta.eventName || (result && result.event && result.event.name) || '查询结果'),
+      subtitle: range + ' · ' + days.length + ' 天参与排列、' + rejected.length + ' 天被排除',
+      generatedAt: formatStamp(meta.generatedAt),
+      fileTag: (meta.startDate || '') + '_' + (meta.endDate || ''),
+      rows: rows,
+      truncated: days.length > EXPORT_ROW_LIMIT ? days.length - EXPORT_ROW_LIMIT : 0,
+      footnote: '分值 = 50 + 50 ×（命中权重合计 ÷ 可评估权重合计），只在本事项内比较先后，不代表吉凶程度；提示类规则不参与评分、也不会自动排除日期。',
+      privacyNote: '本图由浏览器本机生成：只含事项、日期区间与逐日结果，不含出生信息，不上传。'
+    };
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    var line = '';
+    for (var i = 0; i < text.length; i += 1) {
+      var test = line + text.charAt(i);
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, y);
+        y += lineHeight;
+        line = text.charAt(i);
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, y);
+      y += lineHeight;
+    }
+    return y;
+  }
+
+  function drawExportCanvas(model, doc, scale) {
+    if (!model || !doc || typeof doc.createElement !== 'function') {
+      return null;
+    }
+    var ratio = typeof scale === 'number' && scale > 0 ? scale : 2;
+    var W = 900;
+    var pad = 48;
+    var rowH = 58;
+    var rows = model.rows || [];
+    var H = 240 + rows.length * rowH + (model.truncated ? 34 : 0) + 130;
+    var canvas = doc.createElement('canvas');
+    canvas.width = Math.round(W * ratio);
+    canvas.height = Math.round(H * ratio);
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) {
+      return null;
+    }
+    ctx.scale(ratio, ratio);
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FBF8F2';
+    ctx.fillRect(0, 0, W, H);
+
+    var font = '"PingFang SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif';
+    var y = pad + 24;
+    ctx.fillStyle = '#1F1B16';
+    ctx.font = 'bold 26px ' + font;
+    ctx.fillText(model.title, pad, y);
+
+    y += 36;
+    ctx.font = '15px ' + font;
+    ctx.fillStyle = '#5C5347';
+    ctx.fillText(model.subtitle, pad, y);
+
+    if (model.generatedAt) {
+      y += 24;
+      ctx.fillStyle = '#8A8073';
+      ctx.font = '13px ' + font;
+      ctx.fillText('生成于 ' + model.generatedAt, pad, y);
+    }
+
+    y += 26;
+    ctx.strokeStyle = '#E3D9C8';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, y);
+    ctx.lineTo(W - pad, y);
+    ctx.stroke();
+    y += 30;
+
+    rows.forEach(function (row) {
+      ctx.fillStyle = '#1F1B16';
+      ctx.font = 'bold 18px ' + font;
+      ctx.fillText(row.date || '—', pad, y);
+      ctx.fillStyle = '#5C5347';
+      ctx.font = '14px ' + font;
+      ctx.fillText(row.rankText + ' · 分值 ' + row.scoreText, pad + 150, y);
+      if (row.hits) {
+        ctx.fillStyle = '#8A8073';
+        ctx.font = '12px ' + font;
+        ctx.fillText(row.hits, pad + 320, y);
+      }
+      y += rowH;
+    });
+
+    if (model.truncated) {
+      ctx.fillStyle = '#8A8073';
+      ctx.font = '12px ' + font;
+      ctx.fillText('另有 ' + model.truncated + ' 天未画入图片，请在页面查看完整结果。', pad, y);
+      y += 34;
+    }
+
+    y += 14;
+    ctx.fillStyle = '#6B6154';
+    ctx.font = '12px ' + font;
+    y = wrapCanvasText(ctx, model.footnote, pad, y, W - pad * 2, 20);
+    y += 6;
+    ctx.fillStyle = '#8A8073';
+    y = wrapCanvasText(ctx, model.privacyNote, pad, y, W - pad * 2, 20);
+    return canvas;
+  }
 
   var COVERAGE_LABEL = { full: '完整', partial: '部分', none: '无' };
 
@@ -820,7 +1091,15 @@
       status: doc.getElementById('adStatus'),
       errors: doc.getElementById('adErrors'),
       result: doc.getElementById('adResult'),
-      panel: doc.getElementById('adPanel')
+      panel: doc.getElementById('adPanel'),
+      history: doc.getElementById('adHistory'),
+      historyList: doc.getElementById('adHistoryList'),
+      historyClear: doc.getElementById('adHistoryClear'),
+      tools: doc.getElementById('adTools'),
+      exportBtn: doc.getElementById('adExport'),
+      sticky: doc.getElementById('adSticky'),
+      stickySubmit: doc.getElementById('adStickySubmit'),
+      stickyExport: doc.getElementById('adStickyExport')
     };
 
     var base = scriptBase(doc);
@@ -1022,6 +1301,11 @@
               els.result.innerHTML = renderResult(result);
             }
             renderPanel();
+            if (state.lastResult) {
+              syncShareUrl();
+              refreshTools();
+              rememberQuery();
+            }
             if (result && result.ok === false) {
               setStatus('未完成计算：' + ((result.error && result.error.message) || '引擎返回错误'), 'error');
             } else if (result && result.status === 'insufficient_rules') {
@@ -1060,11 +1344,209 @@
       }
       setStatus('已清空，可重新选择条件', 'idle');
       state.lastResult = null;
+      refreshTools();
       if (els.result) {
         els.result.innerHTML = renderResult(null);
       }
       syncEventDependents();
       renderPanel();
+    }
+
+    function refreshTools() {
+      if (els.tools) {
+        els.tools.hidden = !state.lastResult;
+      }
+      if (els.stickyExport) {
+        els.stickyExport.disabled = !state.lastResult;
+      }
+    }
+
+    function syncShareUrl() {
+      if (!global || !global.history || !global.location) {
+        return;
+      }
+      var search = buildShareSearch({
+        eventId: els.event ? els.event.value : '',
+        startDate: els.start ? els.start.value : '',
+        endDate: els.end ? els.end.value : ''
+      });
+      try {
+        global.history.replaceState(null, '', global.location.pathname + search + (global.location.hash || ''));
+      } catch (e) {
+        // file:// 或受限环境下静默失败：不写地址也不影响查询结果。
+      }
+    }
+
+    function readHistory() {
+      if (!global || !global.localStorage) {
+        return [];
+      }
+      try {
+        var raw = global.localStorage.getItem(HISTORY_KEY);
+        if (!raw) {
+          return [];
+        }
+        var parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          return [];
+        }
+        return parsed.map(function (item) {
+          return makeHistoryItem(item, item && typeof item.at === 'number' ? item.at : 0);
+        }).filter(function (x) {
+          return !!x;
+        }).slice(0, HISTORY_LIMIT);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeHistory(list) {
+      if (!global || !global.localStorage) {
+        return;
+      }
+      try {
+        global.localStorage.setItem(HISTORY_KEY, JSON.stringify(list || []));
+      } catch (e) {
+        // 隐私模式或配额不足时静默放弃，不影响查询。
+      }
+    }
+
+    function renderHistory(list) {
+      if (!els.history || !els.historyList) {
+        return;
+      }
+      var items = Array.isArray(list) ? list : [];
+      if (!items.length) {
+        els.history.hidden = true;
+        els.historyList.innerHTML = '';
+        return;
+      }
+      els.history.hidden = false;
+      els.historyList.innerHTML = items.map(function (item, index) {
+        var ev = (state.eventIndex && state.eventIndex[item.eventId]) || null;
+        var label = (ev && ev.name ? ev.name : item.eventId) + ' · ' + item.startDate + ' 至 ' + item.endDate;
+        return '<li><button class="ad-history-item" type="button" data-index="' + index + '">' + esc(label) + '</button></li>';
+      }).join('');
+    }
+
+    function rememberQuery() {
+      var item = makeHistoryItem({
+        eventId: els.event ? els.event.value : '',
+        startDate: els.start ? els.start.value : '',
+        endDate: els.end ? els.end.value : ''
+      }, Date.now());
+      if (!item) {
+        return;
+      }
+      var list = pushHistory(readHistory(), item, HISTORY_LIMIT);
+      writeHistory(list);
+      renderHistory(list);
+    }
+
+    function applyHistoryItem(item) {
+      if (!item) {
+        return;
+      }
+      if (els.event) {
+        els.event.value = item.eventId;
+      }
+      syncEventDependents();
+      if (els.start) {
+        els.start.value = item.startDate;
+      }
+      if (els.end) {
+        els.end.value = item.endDate;
+      }
+      submitForm();
+    }
+
+    function submitForm() {
+      if (!form) {
+        return;
+      }
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+        return;
+      }
+      var view = doc.defaultView || global;
+      if (view && typeof view.Event === 'function') {
+        form.dispatchEvent(new view.Event('submit', { cancelable: true, bubbles: true }));
+        return;
+      }
+      onSubmit({ preventDefault: function () {} });
+    }
+
+    function restoreFromUrl() {
+      var list = readHistory();
+      renderHistory(list);
+      if (!global || !global.location) {
+        return;
+      }
+      var params = parseShareQuery(global.location.search || '');
+      if (!params.eventId || !params.startDate || !params.endDate) {
+        return;
+      }
+      if (!state.eventIndex || !state.eventIndex[params.eventId]) {
+        return;
+      }
+      if (els.event) {
+        els.event.value = params.eventId;
+      }
+      syncEventDependents();
+      if (els.start) {
+        els.start.value = params.startDate;
+      }
+      if (els.end) {
+        els.end.value = params.endDate;
+      }
+      submitForm();
+    }
+
+    function doExport() {
+      if (!state.lastResult) {
+        setStatus('先完成一次查询，再导出图片', 'idle');
+        return;
+      }
+      var ev = currentEvent();
+      var model = buildExportModel(state.lastResult, {
+        eventName: ev && ev.name ? ev.name : ((state.lastResult.event && state.lastResult.event.name) || ''),
+        startDate: els.start ? els.start.value : '',
+        endDate: els.end ? els.end.value : '',
+        generatedAt: new Date()
+      });
+      var canvas = drawExportCanvas(model, doc, 2);
+      if (!canvas) {
+        setStatus('导出失败：当前环境不支持画布导出', 'error');
+        return;
+      }
+      var name = 'auspicious-date' + (model.fileTag ? '-' + model.fileTag : '') + '.png';
+      var trigger = function (href) {
+        var a = doc.createElement('a');
+        a.href = href;
+        a.download = name;
+        a.rel = 'noopener';
+        doc.body.appendChild(a);
+        a.click();
+        doc.body.removeChild(a);
+      };
+      if (typeof canvas.toBlob === 'function' && global && (global.URL || global.webkitURL)) {
+        var urlApi = global.URL || global.webkitURL;
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            setStatus('导出失败：图片生成失败，请重试', 'error');
+            return;
+          }
+          var href = urlApi.createObjectURL(blob);
+          trigger(href);
+          setTimeout(function () {
+            urlApi.revokeObjectURL(href);
+          }, 5000);
+          setStatus('已导出图片：' + name, 'done');
+        }, 'image/png');
+        return;
+      }
+      trigger(canvas.toDataURL('image/png'));
+      setStatus('已导出图片：' + name, 'done');
     }
 
     form.addEventListener('submit', onSubmit);
@@ -1074,6 +1556,44 @@
     if (els.reset) {
       els.reset.addEventListener('click', onReset);
     }
+    if (els.exportBtn) {
+      els.exportBtn.addEventListener('click', doExport);
+    }
+    if (els.stickyExport) {
+      els.stickyExport.addEventListener('click', doExport);
+    }
+    if (els.stickySubmit) {
+      els.stickySubmit.addEventListener('click', submitForm);
+    }
+    if (els.historyClear) {
+      els.historyClear.addEventListener('click', function () {
+        writeHistory([]);
+        renderHistory([]);
+        setStatus('已清除本机保存的查询历史', 'idle');
+      });
+    }
+    if (els.historyList) {
+      els.historyList.addEventListener('click', function (event) {
+        var target = event.target;
+        while (target && target !== els.historyList && !(target.getAttribute && target.getAttribute('data-index') !== null)) {
+          target = target.parentNode;
+        }
+        if (!target || target === els.historyList || !target.getAttribute) {
+          return;
+        }
+        var index = parseInt(target.getAttribute('data-index'), 10);
+        var list = readHistory();
+        if (isNaN(index) || !list[index]) {
+          return;
+        }
+        applyHistoryItem(list[index]);
+      });
+    }
+    if (els.sticky && doc.documentElement && typeof doc.documentElement.clientWidth === 'number' &&
+        doc.documentElement.clientWidth <= 720) {
+      els.sticky.hidden = false;
+    }
+    refreshTools();
 
     if (els.result) {
       els.result.innerHTML = renderResult(null);
@@ -1081,7 +1601,9 @@
     if (els.panel) {
       els.panel.innerHTML = '<p class="ad-note">正在加载配置…</p>';
     }
-    ensureConfig().catch(function (error) {
+    ensureConfig().then(function () {
+      restoreFromUrl();
+    }).catch(function (error) {
       showConfigError(isConfigError(error) ? error : configError(error && error.message ? error.message : '未知错误'));
     });
   }
@@ -1105,6 +1627,14 @@
     renderDayCard: renderDayCard,
     renderResult: renderResult,
     renderTransparency: renderTransparency,
+    HISTORY_KEY: HISTORY_KEY,
+    HISTORY_LIMIT: HISTORY_LIMIT,
+    parseShareQuery: parseShareQuery,
+    buildShareSearch: buildShareSearch,
+    makeHistoryItem: makeHistoryItem,
+    pushHistory: pushHistory,
+    buildExportModel: buildExportModel,
+    drawExportCanvas: drawExportCanvas,
     summarizeSources: summarizeSources,
     boot: boot,
     CONFIG_ERROR_PREFIX: CONFIG_ERROR_PREFIX,

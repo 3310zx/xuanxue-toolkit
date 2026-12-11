@@ -350,3 +350,124 @@
   .ad-legend li { grid-template-columns: 1fr; }
   .ad-skip { font-size: 13px; }
 }
+
+
+/* ---------------- 最近查询历史 / 导出图片 / 移动端粘性底栏 ---------------- */
+
+.ad-history {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #E7DFD2;
+  border-radius: 12px;
+  background: #FFFDF8;
+}
+
+.ad-history[hidden] {
+  display: none;
+}
+
+.ad-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ad-history-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ad-history-clear {
+  flex: none;
+}
+
+.ad-history-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ad-history-list li {
+  max-width: 100%;
+}
+
+.ad-history-item {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #E0D6C6;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.ad-history-item:hover,
+.ad-history-item:focus-visible {
+  border-color: #C9A97A;
+}
+
+.ad-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+
+.ad-tools[hidden] {
+  display: none;
+}
+
+.ad-sticky,
+.ad-sticky[hidden] {
+  display: none;
+}
+
+.ad-sticky-btn {
+  min-width: 0;
+}
+
+.ad-sticky-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .ad-sticky:not([hidden]) {
+    display: flex;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(251, 248, 242, 0.96);
+    border-top: 1px solid #E7DFD2;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .ad-sticky-btn {
+    flex: 1 1 0;
+  }
+
+  body {
+    padding-bottom: 72px;
+  }
+}

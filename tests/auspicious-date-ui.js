@@ -159,6 +159,9 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   ok(g, '规则不足不渲染具体分值', htmlRenovation.indexOf('ad-day-score') < 0 && htmlRenovation.indexOf('分值 <b>') < 0);
   ok(g, '规则不足明示既不生成分值也不排序', htmlRenovation.indexOf('既不生成分值也不排序') >= 0);
   ok(g, '规则不足仍展示事项覆盖说明', htmlRenovation.indexOf('data-coverage="none"') >= 0);
+  // coverage=none 的可达提示由 insufficient-rules 承担，不应再出现已废弃的 coverage-none 块
+  ok(g, 'coverage=none 走 insufficient-rules 而非已移除的 coverage-none 块',
+    htmlRenovation.indexOf('data-testid="insufficient-rules"') >= 0 && htmlRenovation.indexOf('data-testid="coverage-none"') < 0);
 })();
 
 // ============ 3. 真实返回字段渲染（不补造） ============

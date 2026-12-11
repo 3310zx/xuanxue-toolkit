@@ -548,13 +548,11 @@
       '</div>';
   }
 
+  // 注意：coverage='none' 不会走到这里。引擎在该状态下返回 status='insufficient_rules'，
+  // 由 renderInsufficient 承担提示，本函数只需处理 partial（结论不完整）情形。
   function renderCoverageNote(result) {
     var event = (result && result.event) || {};
     var coverage = event.ruleCoverage;
-    if (coverage === 'none') {
-      return '<div class="ad-block is-coverage" data-testid="coverage-none"><p class="ad-block-title">规则覆盖：无</p>' +
-        '<p>该事项当前没有任何可用规则，缺少规则数据，不生成分值与排列。</p></div>';
-    }
     if (coverage !== 'partial') {
       return '';
     }

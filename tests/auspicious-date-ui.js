@@ -420,23 +420,46 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   while ((ms = srcRe.exec(pageHtml)) !== null) {
     sources.push(ms[1]);
   }
-  // GA4（G-JCKX59J312）自 0a70225 起上线，是唯一允许的第三方脚本
+  // 允许的第三方脚本只有两个：GA4（G-JCKX59J312）访问统计 + AdSense（2026-12-11 决定接入广告位）
   const GA4_ID = 'G-JCKX59J312';
+  const ADSENSE_CLIENT = 'ca-pub-8250844529483545';
   const ga4Src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+  const adSenseSrc = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
   const external = (u) => u.indexOf('http://') >= 0 || u.indexOf('https://') >= 0 || u.indexOf('//') === 0;
   const thirdParty = sources.filter(external);
-  ok(g, '第三方脚本仅 GA4 统计一个', thirdParty.length === 1 && thirdParty[0] === ga4Src, thirdParty.join(','));
+  ok(g, '第三方脚本仅 GA4 与 AdSense 两个',
+    thirdParty.length === 2 && thirdParty.indexOf(ga4Src) >= 0 && thirdParty.indexOf(adSenseSrc) >= 0,
+    thirdParty.join(','));
   const localSources = sources.filter((s) => !external(s));
   ok(g, '其余脚本全部同源相对路径', localSources.length > 0 && localSources.every((s) => !external(s)), localSources.join(','));
   ok(g, 'GA4 仅初始化一次且 ID 与页面一致', (pageHtml.match(/gtag\('config'/g) || []).length === 1 && pageHtml.indexOf("gtag('config', '" + GA4_ID + "')") >= 0);
-  ['adsbygoogle', 'baidu.com/hm.js', 'clarity.ms', 'facebook.net'].forEach((word) => {
-    ok(g, '不引入广告/追踪像素「' + word + '」', pageHtml.indexOf(word) < 0);
+  ['baidu.com/hm.js', 'clarity.ms', 'facebook.net', 'google-analytics.com/analytics.js', 'doubleclick.net'].forEach((word) => {
+    ok(g, '不引入额外广告/追踪像素「' + word + '」', pageHtml.indexOf(word) < 0);
   });
+  // 广告位：与站内其他页面同口径（1 个固定单元 + 自适应格式 + 裁切容器）
+  const adSlotStart = pageHtml.indexOf('id="ad-slot-auspicious-date"');
+  const adSlotEnd = adSlotStart >= 0 ? pageHtml.indexOf('</aside>', adSlotStart) : -1;
+  const adSlot = adSlotStart >= 0 && adSlotEnd > adSlotStart ? pageHtml.slice(adSlotStart, adSlotEnd) : '';
+  ok(g, '择日页含 AdSense 广告位', adSlotStart >= 0);
+  ok(g, '广告位客户端 ID 与站内一致', adSlot.indexOf('data-ad-client="' + ADSENSE_CLIENT + '"') >= 0);
+  ok(g, '广告位使用自适应格式', adSlot.indexOf('data-ad-format="auto"') >= 0 && adSlot.indexOf('data-full-width-responsive="true"') >= 0);
+  ok(g, '广告位只 push 一次', (adSlot.match(/\.push\(\{\}\);/g) || []).length === 1, String((adSlot.match(/\.push\(\{\}\);/g) || []).length));
+  ok(g, '广告容器带裁切类名（防 iframe 溢出）', adSlot.indexOf('ad-frame') >= 0);
+  ok(g, 'head 声明 adsense 账号', pageHtml.indexOf('name="google-adsense-account"') >= 0);
+
+  // 体验项：导出图片 / 最近查询 / 移动端粘性底栏
+  ok(g, '结果区含导出图片按钮', pageHtml.indexOf('id="adExport"') >= 0);
+  ok(g, '导出说明标注不含出生信息', pageHtml.indexOf('不含出生信息') >= 0);
+  ok(g, '含最近查询容器与清除按钮', pageHtml.indexOf('id="adHistory"') >= 0 && pageHtml.indexOf('id="adHistoryClear"') >= 0);
+  ok(g, '粘性底栏默认隐藏（仅窄屏显示）', /id="adSticky"[^>]*hidden/.test(pageHtml));
+  ok(g, '隐私声明披露 AdSense 广告', pageHtml.indexOf('AdSense') >= 0);
+  ok(g, '隐私声明披露历史可清除', pageHtml.indexOf('清除') >= 0);
+
   ok(g, '不引入前端框架', !/react|vue|angular|jquery|bootstrap/i.test(pageHtml));
   ok(g, '本地脚本使用 defer 顺序加载', (pageHtml.match(/defer/g) || []).length >= localSources.length);
   // 隐私声明必须与 GA4 事实一致：不得声称不加载第三方分析脚本，且须说明统计不接收输入
   ok(g, '隐私声明不否认已加载的统计脚本', pageHtml.indexOf('不加载第三方分析') < 0 && pageHtml.indexOf('不加载分析') < 0);
-  ok(g, '隐私声明说明统计不接收输入', /不接收(事项|上述)/.test(pageHtml));
+  ok(g, '隐私声明说明脚本不接收敏感输入', /不接收(出生|事项|上述)/.test(pageHtml));
   ok(g, '复用站点主题脚本', sources.some((s) => s.indexOf('theme.js') >= 0));
   ok(g, '复用站点样式体系', pageHtml.indexOf('base.css') >= 0 && pageHtml.indexOf('wuxing-tokens.css') >= 0);
 })();
@@ -456,6 +479,59 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   ok(g, '面板说明出生信息仅本地处理', panel.indexOf('内存') >= 0 || panel.indexOf('不上传') >= 0);
   ok(g, '页面说明不写 localStorage', pageHtml.indexOf('localStorage') >= 0 || ui.TEXT.PRIVACY.indexOf('localStorage') >= 0);
   eq(g, '规则总条数与配置一致', config.rules.rules.length, stats.total);
+})();
+
+// ============ 12. 查询复现 / 本机历史 / 导出模型 ============
+(function () {
+  const g = '12. 查询复现与导出模型';
+  const BIRTH = '1993-07-22';
+
+  const parsed = ui.parseShareQuery('?event=marriage&start=2026-12-24&end=2026-12-26&birthDate=' + BIRTH);
+  eq(g, '地址参数只取事项与区间', ['marriage', '2026-12-24', '2026-12-26'], [parsed.eventId, parsed.startDate, parsed.endDate]);
+  ok(g, '地址参数里的出生日期被忽略', JSON.stringify(parsed).indexOf(BIRTH) < 0, JSON.stringify(parsed));
+
+  const badQuery = ui.parseShareQuery('?event=%3Cscript%3E&start=2026-13-01&end=abc&birth=1');
+  eq(g, '非法事项与日期一律丢弃', ['', '', ''], [badQuery.eventId, badQuery.startDate, badQuery.endDate]);
+
+  const search = ui.buildShareSearch({ eventId: 'marriage', startDate: '2026-12-24', endDate: '2026-12-26', birthDate: BIRTH });
+  eq(g, '地址只拼三个键且顺序固定', '?event=marriage&start=2026-12-24&end=2026-12-26', search);
+  ok(g, '拼出的地址不含出生日期', search.indexOf(BIRTH) < 0 && search.indexOf('birth') < 0, search);
+
+  const item = ui.makeHistoryItem({ eventId: 'travel', startDate: '2026-12-24', endDate: '2026-12-26', birthDate: BIRTH, travelDirection: '东北' }, 1700000000000);
+  eq(g, '历史条目字段白名单', ['eventId', 'startDate', 'endDate', 'at'], Object.keys(item));
+  ok(g, '历史条目不保存出生日期与方位', JSON.stringify(item).indexOf(BIRTH) < 0 && JSON.stringify(item).indexOf('东北') < 0);
+  ok(g, '字段不全的历史条目被拒绝', ui.makeHistoryItem({ eventId: 'travel', startDate: '2026-12-24' }, 1) === null);
+
+  const seeded = [{ eventId: 'palm', startDate: '2026-01-01', endDate: '2026-01-02', at: 1, birthDate: BIRTH }];
+  const merged = ui.pushHistory(seeded, item, 8);
+  eq(g, '新条目置顶且旧条目兼容归一', ['travel', 'palm'], merged.map((x) => x.eventId));
+  ok(g, '归一化丢掉历史输入里的违规字段', JSON.stringify(merged).indexOf(BIRTH) < 0, JSON.stringify(merged));
+
+  const dup = ui.pushHistory(merged, item, 8);
+  eq(g, '同一条件不重复堆积', 2, dup.length);
+
+  const capped = ui.pushHistory([], item, 1);
+  eq(g, '历史上限生效', 1, ui.pushHistory(uid(capped), { eventId: 'palm', startDate: '2026-02-02', endDate: '2026-02-03', at: 2 }, 1).length);
+  function uid(list) { return list; }
+
+  const model = ui.buildExportModel({
+    results: [
+      { solarDate: '2026-12-24', rank: 1, score: 88, birthDate: BIRTH, matchedRules: [{ name: '天德', effect: 'score' }, { name: '提示', effect: 'advisory' }] },
+      { solarDate: '2026-12-25', rank: 2, score: 76.5, matchedRules: [] }
+    ],
+    rejected: [{ solarDate: '2026-12-26' }]
+  }, { eventName: '嫁娶', startDate: '2026-12-24', endDate: '2026-12-26', generatedAt: new Date(2026, 11, 11, 10, 5) });
+
+  eq(g, '导出模型行数与结果一致', 2, model.rows.length);
+  eq(g, '导出首行摘要', ['2026-12-24', '第 1 位', '88.0', '天德'], [model.rows[0].date, model.rows[0].rankText, model.rows[0].scoreText, model.rows[0].hits]);
+  ok(g, '导出标题含事项名', model.title.indexOf('嫁娶') >= 0);
+  ok(g, '导出副标题含区间与排除数', model.subtitle.indexOf('2026-12-24 至 2026-12-26') >= 0 && model.subtitle.indexOf('1 天被排除') >= 0);
+  ok(g, '导图模型序列化后不含出生日期', JSON.stringify(model).indexOf(BIRTH) < 0, JSON.stringify(model).slice(0, 120));
+  ok(g, '导出说明声明不含出生信息', model.privacyNote.indexOf('不含出生信息') >= 0);
+  ok(g, '提示类规则不进导图命中摘要', JSON.stringify(model).indexOf('提示') < 0 || model.rows[0].hits === '天德');
+
+  const longModel = ui.buildExportModel({ results: new Array(40).fill({ solarDate: '2026-12-24', rank: 1, score: 50, matchedRules: [] }), rejected: [] }, {});
+  eq(g, '导图行数上限 30 并标注剩余', [30, 10], [longModel.rows.length, longModel.truncated]);
 })();
 
 // ---------------- 静态快照（仓库外 temp，供人工/浏览器复核） ----------------

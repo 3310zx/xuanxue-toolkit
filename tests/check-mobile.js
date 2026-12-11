@@ -9,7 +9,7 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9341;
 // 站点挂载前缀可用 BASE_URL 覆盖：默认本地 8089 静态服务的 /web-try/
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:8089/web-try';
-const urls = ['/', '/try/', '/palm/', '/name/', '/tests/parity.html'];
+const urls = ['/', '/try/', '/palm/', '/name/', '/auspicious-date/', '/auspicious-date/?event=marriage&start=2026-12-24&end=2026-12-26', '/tests/parity.html'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
@@ -79,7 +79,13 @@ async function main() {
           overflowX: doc.scrollWidth > doc.clientWidth,
           gridW: g ? Math.round(g.getBoundingClientRect().width) : null,
           cells: cells.length, overflowCells: bad,
-          cols: g ? getComputedStyle(g).gridTemplateColumns : null
+          cols: g ? getComputedStyle(g).gridTemplateColumns : null,
+          sticky: ['.ad-sticky', '#adSticky'].map((sel) => {
+            const el = document.querySelector(sel);
+            if (!el) return null;
+            const cs = getComputedStyle(el);
+            return { sel, display: cs.display, hidden: el.hasAttribute('hidden'), w: Math.round(el.getBoundingClientRect().width) };
+          }).filter(Boolean)
         });
       })()`, returnByValue: true,
     }, sid);

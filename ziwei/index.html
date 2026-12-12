@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
 <link rel="stylesheet" href="../assets/css/base.css?v=20261211.1">
-<link rel="stylesheet" href="../assets/css/ziwei.css?v=20261212.1">
+<link rel="stylesheet" href="../assets/css/ziwei.css?v=20261212.3">
 </head>
 <body>
 <header class="site-header">
@@ -48,9 +48,15 @@
 
 <main class="wrap">
   <h1>紫微斗数本命盘</h1>
-  <p class="lede">按公历生日与出生时间排出十二宫盘面：先做真太阳时校正（扣历史夏令时，再叠加经度差与均时差），再映射时辰排盘。展示宫位干支、主星与亮度、生年四化、大限区间，不做吉凶判断、不打分。</p>
+  <p class="lede">填三样：生日、出生时间、出生地。点「排盘」先给一句话结论，想看细节再点对应的宫位。只呈现盘面结构，不判吉凶。</p>
 
   <form id="form" class="card" novalidate>
+    <div class="zw-examples">
+      <span class="zw-examples-label">不想自己填？点一个示例：</span>
+      <button type="button" class="zw-chip-btn" data-example="0">北京 1993-07-22 11:05 男</button>
+      <button type="button" class="zw-chip-btn" data-example="1">上海 1990-03-15 08:20 女</button>
+      <button type="button" class="zw-chip-btn" data-example="2">广州 2000-11-02 23:40 男</button>
+    </div>
     <div class="form-grid">
       <div class="field">
         <label for="date">出生日期（公历）</label>
@@ -59,19 +65,19 @@
       <div class="field">
         <label for="time">出生时间</label>
         <input type="time" id="time" name="time" value="12:00">
-        <span class="hint">按出生地当时的标准时填写</span>
+        <span class="hint">按出生地当时的标准时填</span>
       </div>
       <div class="field">
         <label for="city">出生地城市</label>
         <select id="city" name="city"></select>
-        <span class="hint">经度与时区取自 core 内置城市表</span>
       </div>
       <div class="field">
-        <label for="gender">性别（决定大限顺逆）</label>
-        <select id="gender" name="gender">
-          <option value="male">男</option>
-          <option value="female">女</option>
-        </select>
+        <span class="field-label" id="genderLabel">性别</span>
+        <div class="zw-pill" role="radiogroup" aria-labelledby="genderLabel">
+          <label class="zw-pill-opt"><input type="radio" name="gender" value="male" checked><span>男</span></label>
+          <label class="zw-pill-opt"><input type="radio" name="gender" value="female"><span>女</span></label>
+        </div>
+        <span class="hint">决定大限顺逆</span>
       </div>
     </div>
     <div class="checks">
@@ -81,23 +87,51 @@
       <button class="btn" type="submit" id="submit">排盘</button>
       <span class="status" id="status" role="status" aria-live="polite"></span>
     </div>
-    <p class="tiny muted" style="margin:10px 0 0">出生信息只在你的浏览器内存里参与计算，不上传、不写入本地存储；关闭页面即丢弃。历史夏令时按 IANA 时区规则自动扣减（如中国大陆 1986–1991 年夏令时段）。</p>
+    <p class="tiny muted" style="margin:10px 0 0">出生信息只在你的浏览器内存里参与计算，不上传、不写入本地存储；关闭页面即丢弃。</p>
   </form>
 
-  <section class="card hidden" id="solarCard" aria-labelledby="solarH">
-    <h2 class="sec-h" id="solarH">时间口径</h2>
-    <dl class="kv" id="solarKv"></dl>
-    <p class="tiny muted" id="solarNote"></p>
+  <section class="card hidden" id="briefCard" aria-labelledby="briefH">
+    <h2 class="sec-h" id="briefH">一句话结论</h2>
+    <div class="zw-brief">
+      <p class="zw-brief-main" id="briefMain" tabindex="-1"></p>
+      <div class="zw-chips" id="briefChips"></div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="solarCard">
+    <details class="zw-fold" id="solarFold">
+      <summary>
+        <span class="sec-h" role="heading" aria-level="2">时间口径</span>
+        <span class="zw-fold-sub" id="solarSummary"></span>
+      </summary>
+      <dl class="kv" id="solarKv"></dl>
+      <p class="tiny muted" id="solarNote"></p>
+    </details>
   </section>
 
   <section class="card hidden" id="chartCard" aria-labelledby="chartH">
     <h2 class="sec-h" id="chartH">十二宫盘面</h2>
-    <div class="zw-board" id="board" role="table" aria-label="紫微斗数本命盘十二宫"></div>
+    <div class="zw-toolbar">
+      <div class="zw-seg" role="radiogroup" aria-label="盘面信息密度">
+        <button type="button" class="zw-seg-btn is-on" id="densityCompact" role="radio" aria-checked="true" data-density="compact">精简</button>
+        <button type="button" class="zw-seg-btn" id="densityFull" role="radio" aria-checked="false" data-density="full">完整</button>
+      </div>
+      <button type="button" class="zw-chip-btn" id="viewToggle">看列表</button>
+      <p class="zw-toolbar-hint" id="densityHint">精简：只显示宫名、干支、主星与生年四化。点任意宫位看全部星曜。</p>
+    </div>
+    <div class="zw-board" id="board" role="group" aria-label="紫微斗数本命盘十二宫"></div>
+    <div class="zw-detail hidden" id="palaceDetail">
+      <div class="zw-detail-head">
+        <h3 id="pdTitle"></h3>
+        <button type="button" class="zw-detail-close" id="pdClose">收起</button>
+      </div>
+      <dl id="pdBody"></dl>
+    </div>
     <p class="tiny muted" id="chartNote" style="margin:10px 0 0"></p>
   </section>
 
-  <section class="card" id="how">
-    <h2 class="sec-h">怎么读这张盘</h2>
+  <details class="card zw-fold" id="how">
+    <summary><span class="sec-h" role="heading" aria-level="2">怎么读这张盘</span><span class="zw-fold-sub">5 条要点</span></summary>
     <ul class="small">
       <li><strong>宫位</strong>：外圈十二格按地支固定排布（左上巳、顺时针至左下寅），每格标宫名与干支；命宫所在格高亮，带身宫标记的格子会额外标出。</li>
       <li><strong>主星与亮度</strong>：主星名后右上角的小字是亮度档（庙 / 旺 / 得 / 利 / 平 / 不 / 陷），只表示该星在该宫的庙旺程度，不代表吉凶结论。</li>
@@ -105,10 +139,10 @@
       <li><strong>大限</strong>：每格底部的数字区间为该宫对应的大限年龄区间，方向由性别与年干阴阳决定。</li>
       <li><strong>无主星</strong>：部分宫位本身不含十四主星，会显示「无主星」，这是正常结构，不是数据缺失。</li>
     </ul>
-  </section>
+  </details>
 
-  <section class="card" id="scope">
-    <h2 class="sec-h">口径与边界</h2>
+  <details class="card zw-fold" id="scope">
+    <summary><span class="sec-h" role="heading" aria-level="2">口径与边界</span><span class="zw-fold-sub">历法 / 时辰 / 真太阳时 / 不做什么</span></summary>
     <ul class="small">
       <li><strong>历法</strong>：输入为公历，农历日期与干支由排盘内核换算；闰月按「初一至十五算当月、十六起算下月」处理。</li>
       <li><strong>时辰</strong>：早子时 00:00–01:00、丑时 01:00–03:00……亥时 21:00–23:00、晚子时 23:00–24:00。启用真太阳时后，先校正再判时辰，跨日时日期同步顺延或回退。</li>
@@ -116,12 +150,12 @@
       <li><strong>不做什么</strong>：不解读宫位含义、不给吉凶结论、不打分、不做改名或择日建议，也不保存你的出生信息。</li>
     </ul>
     <p class="tiny muted">排盘内核：iztro 2.6.5（MIT 许可，自托管于 <code>assets/vendor/iztro/</code>，许可证见同目录 LICENSE）。时间校正在本仓库实现（<code>assets/js/solar-time.js</code>、<code>assets/js/dst.js</code>、<code>assets/js/wall.js</code>）。</p>
-  </section>
+  </details>
 
-  <section class="card disclaimer" id="disclaimer">
-    <h2 class="sec-h">免责声明</h2>
+  <details class="card zw-fold disclaimer" id="disclaimer">
+    <summary><span class="sec-h" role="heading" aria-level="2">免责声明</span><span class="zw-fold-sub">文化资料展示，不构成预测或决策建议</span></summary>
     <p class="small">本页把传统命理文献中的排盘规则整理成可复算的结构化结果，属于文化资料展示，不构成任何形式的预测、诊断、投资或人生决策建议。盘面如何理解，取决于你所依据的流派与文献，本站不对解读结论负责。若你正面临健康、法律、财务等具体问题，请咨询相应专业人士。</p>
-  </section>
+  </details>
 </main>
 
 <footer class="site-footer">
@@ -141,7 +175,7 @@
 <script src="../assets/js/dst.js?v=20261212.1" defer></script>
 <script src="../assets/js/solar-time.js?v=20261212.1" defer></script>
 <script src="../assets/vendor/iztro/iztro.min.js?v=20261212.1" defer></script>
-<script src="../assets/js/ziwei-ui.js?v=20261212.1" defer></script>
+<script src="../assets/js/ziwei-ui.js?v=20261212.3" defer></script>
 <script src="../assets/js/theme.js?v=20261208.1" defer></script>
 </body>
 </html>

@@ -1,0 +1,38 @@
+iztro (vendored)
+================
+
+本目录下的 iztro.min.js 为第三方库 iztro 的官方发行文件，自托管于此以便静态站直接引用。
+
+- 版本：2.6.5
+- 官方发布地址：https://www.npmjs.com/package/iztro
+- 源码仓库：https://github.com/SylarLong/iztro
+- 发行文件来源：https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js
+- 文件大小：481968 bytes
+- SHA-256：bbd57604b2d167676295e5f68da0fc41b6a5855980b8377a3f1b072a178fed79
+- 许可：MIT（全文见下）
+
+本项目未修改该文件，仅原样引入；页面口径、文案、真太阳时校正与免责说明均由本仓库自行实现，
+不属于 iztro 的一部分，也不代表 iztro 作者的观点。
+
+----------------------------------------------------------------------
+MIT License
+
+Copyright (c) SylarLong
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,154 @@
+/* assets/css/ziwei.css
+ * 紫微斗数本命盘：4×4 方阵，外圈 12 宫按地支固定位，中宫放基础信息。
+ * 依赖 base.css 的变量（--surface / --outline / --primary-soft 等），不新增色板。
+ */
+
+.zw-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, auto);
+  gap: 1px;
+  background: var(--outline);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.zw-palace {
+  background: var(--surface-2);
+  padding: 6px 6px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.zw-palace.ming { background: var(--primary-soft); }
+
+.zw-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.zw-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+.zw-flag {
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.zw-ganzhi {
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--on-surface-variant);
+}
+
+.zw-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  min-width: 0;
+}
+
+.zw-major {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+.zw-major.none { font-weight: 400; color: var(--on-surface-variant); }
+
+.zw-br {
+  font-size: 9px;
+  vertical-align: super;
+  margin-left: 1px;
+  color: var(--on-surface-variant);
+}
+
+.zw-br.good { color: #2F7D5B; }
+.zw-br.bad { color: var(--danger); }
+
+.zw-mut {
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 1px;
+  vertical-align: super;
+}
+
+.zw-mut.lu { color: #2F7D5B; }
+.zw-mut.quan { color: #2A6FB0; }
+.zw-mut.ke { color: #8A6D1F; }
+.zw-mut.ji { color: var(--danger); }
+
+.zw-minor,
+.zw-adj {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--on-surface-variant);
+  word-break: break-word;
+}
+
+.zw-decadal {
+  margin-top: auto;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--on-surface-variant);
+}
+
+.zw-center {
+  padding: 10px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.zw-center-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.zw-center dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 8px;
+}
+
+.zw-center dt {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.zw-center dd {
+  margin: 0;
+  font-size: 11px;
+  word-break: break-word;
+}
+
+@media (max-width: 430px) {
+  .zw-palace { padding: 5px 4px 6px; gap: 2px; }
+  .zw-name { font-size: 12px; }
+  .zw-major { font-size: 12px; }
+  .zw-minor, .zw-adj { font-size: 10px; }
+  .zw-br { font-size: 8px; }
+  .zw-center { padding: 8px 6px; }
+  .zw-center dd, .zw-center dt { font-size: 10px; }
+}

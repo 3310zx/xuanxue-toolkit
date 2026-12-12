@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紫微斗数本命盘 · 十二宫排盘（真太阳时校正） | 玄学小工具包试玩</title>
+<meta name="description" content="输入公历生日、出生时间与出生地，先把时刻按经度差与均时差校正到真太阳时（并扣减历史夏令时），再排出紫微斗数本命盘十二宫：宫位干支、主星与亮度、生年四化、大限区间。只做盘面结构呈现，不做吉凶判断、不打分，出生信息只在浏览器内存中计算，不上传、不保存。">
+<meta name="keywords" content="紫微斗数,本命盘,十二宫,真太阳时,排盘,紫微盘,生年四化,大限">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://3310zx.github.io/xuanxue-toolkit/ziwei/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://3310zx.github.io/xuanxue-toolkit/ziwei/">
+<meta property="og:title" content="紫微斗数本命盘 · 十二宫排盘（真太阳时校正）">
+<meta property="og:description" content="真太阳时校正后的紫微斗数十二宫盘面：宫位干支、主星亮度、生年四化、大限区间；只呈现盘面结构，不判吉凶。">
+<meta property="og:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="玄学小工具包 · 紫微斗数本命盘">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="紫微斗数本命盘 · 十二宫排盘（真太阳时校正）">
+<meta name="twitter:description" content="真太阳时校正后的十二宫盘面：宫位干支、主星亮度、生年四化、大限区间。">
+<meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261211.1">
+<link rel="stylesheet" href="../assets/css/ziwei.css?v=20261212.1">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学小工具包 · 试玩</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="../try/">八字排盘</a>
+      <a href="../palm/">手型图鉴</a>
+      <a href="../name/">姓名三才</a>
+      <a href="./">紫微斗数</a>
+      <a href="../auspicious-date/">择日助手</a>
+      <a href="../topics/">专题</a>
+      <a href="../glossary/">术语</a>
+      <a href="../tests/parity.html">口径校验</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>紫微斗数本命盘</h1>
+  <p class="lede">按公历生日与出生时间排出十二宫盘面：先做真太阳时校正（扣历史夏令时，再叠加经度差与均时差），再映射时辰排盘。展示宫位干支、主星与亮度、生年四化、大限区间，不做吉凶判断、不打分。</p>
+
+  <form id="form" class="card" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="date">出生日期（公历）</label>
+        <input type="date" id="date" name="date" value="1993-07-22" required>
+      </div>
+      <div class="field">
+        <label for="time">出生时间</label>
+        <input type="time" id="time" name="time" value="12:00">
+        <span class="hint">按出生地当时的标准时填写</span>
+      </div>
+      <div class="field">
+        <label for="city">出生地城市</label>
+        <select id="city" name="city"></select>
+        <span class="hint">经度与时区取自 core 内置城市表</span>
+      </div>
+      <div class="field">
+        <label for="gender">性别（决定大限顺逆）</label>
+        <select id="gender" name="gender">
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="trueSolar" name="trueSolar" checked> 使用真太阳时（经度 + 均时差）</label>
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" id="submit">排盘</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="tiny muted" style="margin:10px 0 0">出生信息只在你的浏览器内存里参与计算，不上传、不写入本地存储；关闭页面即丢弃。历史夏令时按 IANA 时区规则自动扣减（如中国大陆 1986–1991 年夏令时段）。</p>
+  </form>
+
+  <section class="card hidden" id="solarCard" aria-labelledby="solarH">
+    <h2 class="sec-h" id="solarH">时间口径</h2>
+    <dl class="kv" id="solarKv"></dl>
+    <p class="tiny muted" id="solarNote"></p>
+  </section>
+
+  <section class="card hidden" id="chartCard" aria-labelledby="chartH">
+    <h2 class="sec-h" id="chartH">十二宫盘面</h2>
+    <div class="zw-board" id="board" role="table" aria-label="紫微斗数本命盘十二宫"></div>
+    <p class="tiny muted" id="chartNote" style="margin:10px 0 0"></p>
+  </section>
+
+  <section class="card" id="how">
+    <h2 class="sec-h">怎么读这张盘</h2>
+    <ul class="small">
+      <li><strong>宫位</strong>：外圈十二格按地支固定排布（左上巳、顺时针至左下寅），每格标宫名与干支；命宫所在格高亮，带身宫标记的格子会额外标出。</li>
+      <li><strong>主星与亮度</strong>：主星名后右上角的小字是亮度档（庙 / 旺 / 得 / 利 / 平 / 不 / 陷），只表示该星在该宫的庙旺程度，不代表吉凶结论。</li>
+      <li><strong>四化</strong>：星名后右上角的禄 / 权 / 科 / 忌为生年四化标记，颜色区分不同化象。</li>
+      <li><strong>大限</strong>：每格底部的数字区间为该宫对应的大限年龄区间，方向由性别与年干阴阳决定。</li>
+      <li><strong>无主星</strong>：部分宫位本身不含十四主星，会显示「无主星」，这是正常结构，不是数据缺失。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="scope">
+    <h2 class="sec-h">口径与边界</h2>
+    <ul class="small">
+      <li><strong>历法</strong>：输入为公历，农历日期与干支由排盘内核换算；闰月按「初一至十五算当月、十六起算下月」处理。</li>
+      <li><strong>时辰</strong>：早子时 00:00–01:00、丑时 01:00–03:00……亥时 21:00–23:00、晚子时 23:00–24:00。启用真太阳时后，先校正再判时辰，跨日时日期同步顺延或回退。</li>
+      <li><strong>真太阳时</strong>：标准时 − 历史夏令时 + (经度 − 120) × 4 分钟 + 均时差；分钟以下截断。经度取自内置城市表，同一城市内不同地点仍有几十分钟差异，本页不细化到区县以下。</li>
+      <li><strong>不做什么</strong>：不解读宫位含义、不给吉凶结论、不打分、不做改名或择日建议，也不保存你的出生信息。</li>
+    </ul>
+    <p class="tiny muted">排盘内核：iztro 2.6.5（MIT 许可，自托管于 <code>assets/vendor/iztro/</code>，许可证见同目录 LICENSE）。时间校正在本仓库实现（<code>assets/js/solar-time.js</code>、<code>assets/js/dst.js</code>、<code>assets/js/wall.js</code>）。</p>
+  </section>
+
+  <section class="card disclaimer" id="disclaimer">
+    <h2 class="sec-h">免责声明</h2>
+    <p class="small">本页把传统命理文献中的排盘规则整理成可复算的结构化结果，属于文化资料展示，不构成任何形式的预测、诊断、投资或人生决策建议。盘面如何理解，取决于你所依据的流派与文献，本站不对解读结论负责。若你正面临健康、法律、财务等具体问题，请咨询相应专业人士。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>本页不采集、不上传、不保存出生日期、出生时间与出生地，也不申请任何设备权限。</p>
+    <p>计算链路：<code>assets/js/cities.js</code>（城市经度与时区）→ <code>assets/js/dst.js</code>（历史夏令时）→ <code>assets/js/solar-time.js</code>（真太阳时）→ <code>assets/vendor/iztro/iztro.min.js</code>（排盘）。</p>
+    <p class="sister-sites">姊妹站：
+      <a href="https://3310zx.github.io/mbti-test/">MBTI 认知功能测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/high-need-test/">「高需求朋友」测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/country/">最适合生活的国家测试</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/cities.js?v=20261212.1" defer></script>
+<script src="../assets/js/wall.js?v=20261212.1" defer></script>
+<script src="../assets/js/dst.js?v=20261212.1" defer></script>
+<script src="../assets/js/solar-time.js?v=20261212.1" defer></script>
+<script src="../assets/vendor/iztro/iztro.min.js?v=20261212.1" defer></script>
+<script src="../assets/js/ziwei-ui.js?v=20261212.1" defer></script>
+<script src="../assets/js/theme.js?v=20261208.1" defer></script>
+</body>
+</html>

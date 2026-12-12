@@ -26,6 +26,10 @@
   };
 
   var TIME_NAMES = ['早子时', '丑时', '寅时', '卯时', '辰时', '巳时', '午时', '未时', '申时', '酉时', '戌时', '亥时', '晚子时'];
+  // 命宫起手，再看三方四正：命 → 财帛 / 官禄 / 迁移
+  var SANFANG_NAMES = ['财帛', '官禄', '迁移'];
+  // 三方四正 = 本宫 + 对宫(+6) + 两个三合宫(+4 / +8)，按十二宫环形偏移计算
+  var SANFANG_OFFSETS = [0, 4, 6, 8];
   var GOOD_BRIGHTNESS = ['庙', '旺', '得', '利'];
   var BAD_BRIGHTNESS = ['不', '陷'];
   var MUTAGEN_CLASS = { '禄': 'lu', '权': 'quan', '科': 'ke', '忌': 'ji' };
@@ -43,6 +47,13 @@
   var hasResult = false;
   var activePalace = null;
   var currentPalaces = [];
+  var mingIndex = -1;
+
+  // 给定宫位序号的十二宫环形位置，返回本宫 + 对宫 + 两个三合宫的序号
+  function sanfangIndexes(index) {
+    var total = currentPalaces.length || 12;
+    return SANFANG_OFFSETS.map(function (d) { return (index + d) % total; });
+  }
 
   function timeIndexOf(hour) {
     // 0 → 早子时(0)，1~2 → 丑时(1) … 21~22 → 亥时(11)，23 → 晚子时(12)
@@ -257,36 +268,29 @@
   function renderPalace(palace, index) {
     var pos = BRANCH_POS[palace.earthlyBranch] || [1, 1];
     var isMing = palace.name === '命宫';
-    var node = el('button', 'zw-palace' + (isMing ? ' ming' : ''));
+    // 命宫的三方四正：命宫自身用实色条，财帛 / 官禄 / 迁移用淡色条 + 极淡底色
+    var isSanfang = mingIndex >= 0 && index !== mingIndex && sanfangIndexes(mingIndex).indexOf(index) >= 0;
+    var node = el('button', 'zw-palace' + (isMing ? ' ming' : '') + (isSanfang ? ' sanfang' : ''));
     node.type = 'button';
     node.style.setProperty('--zw-r', String(pos[0]));
     node.style.setProperty('--zw-c', String(pos[1]));
     node.dataset.index = String(index);
-    node.setAttribute('aria-label',
-      palace.name + '，' + palace.heavenlyStem + palace.earthlyBranch + '，主星' + (majorNames(palace) || '无') + '，点开看详情');
+    node.setAttribute('aria-pressed', 'false');
+    node.setAttribute('aria-label', palace.name + (isMing ? '（解读起点）' : '') + (isSanfang ? '（命宫三方四正）' : '') + '，' + palace.heavenlyStem + palace.earthlyBranch + '，主星' + (majorNames(palace) || '无') + '，点开看详情');
 
+    // 主次层级：宫名在顶、主星居中放大、干支与大限缩成底部小徽章
     var head = el('div', 'zw-head');
     head.appendChild(el('span', 'zw-name', palace.name));
     if (palace.isBodyPalace) head.appendChild(el('span', 'zw-flag', '身宫'));
     node.appendChild(head);
 
-    var meta = el('div', 'zw-meta');
-    meta.appendChild(el('span', 'zw-ganzhi', palace.heavenlyStem + palace.earthlyBranch));
-    if (palace.decadal && palace.decadal.range) {
-      meta.appendChild(el('span', 'zw-decadal', '大限 ' + palace.decadal.range[0] + '–' + palace.decadal.range[1]));
-    }
-    node.appendChild(meta);
-
-    var major = el('div', 'zw-stars');
+    var main = el('div', 'zw-main');
     if (palace.majorStars && palace.majorStars.length) {
-      palace.majorStars.forEach(function (s) { major.appendChild(starSpan(s, 'zw-major')); });
+      palace.majorStars.forEach(function (s) { main.appendChild(starSpan(s, 'zw-major')); });
     } else {
-      major.appendChild(el('span', 'zw-major none', '无主星'));
+      main.appendChild(el('span', 'zw-major none', '无主星'));
     }
-    node.appendChild(major);
-
-    var mutLine = el('div', 'zw-mut-line', auxMutagenText(palace));
-    node.appendChild(mutLine);
+    node.appendChild(main);
 
     if (palace.minorStars && palace.minorStars.length) {
       var minor = el('div', 'zw-stars zw-minor-wrap');
@@ -300,16 +304,61 @@
       node.appendChild(adj);
     }
 
+    var meta = el('div', 'zw-meta');
+    meta.appendChild(el('span', 'zw-ganzhi zw-badge', palace.heavenlyStem + palace.earthlyBranch));
+    if (palace.decadal && palace.decadal.range) {
+      meta.appendChild(el('span', 'zw-decadal zw-badge', palace.decadal.range[0] + '–' + palace.decadal.range[1] + ' 岁'));
+    }
+    node.appendChild(meta);
+
+    // 辅星四化提示放最后一行，精简模式下替代被隐藏的辅星
+    var mutText = auxMutagenText(palace);
+    if (mutText) node.appendChild(el('div', 'zw-mut-line', mutText));
+
     return node;
   }
 
-  function renderCenter(astro) {
+  // 中宫：把出生档案搬进盘心，四周十二宫众星捧月，不用上下滚动对照
+  function renderCenter(astro, form, calc) {
     var center = el('div', 'zw-center');
     center.style.gridArea = '2 / 2 / 4 / 4';
-    center.appendChild(el('div', 'zw-center-title', astro.fiveElementsClass));
     var ming = findMingPalace(astro);
-    if (ming) center.appendChild(el('div', 'zw-center-sub', '命宫 · ' + ming.earthlyBranch));
-    center.appendChild(el('div', 'zw-center-tip', '点任意宫位看细节'));
+
+    center.appendChild(el('div', 'zw-center-kicker', '本命盘 · 十二宫'));
+    center.appendChild(el('div', 'zw-center-title', astro.fiveElementsClass));
+    if (ming) {
+      var sub = el('div', 'zw-center-sub');
+      sub.appendChild(el('b', null, '命宫 · ' + ming.earthlyBranch));
+      sub.appendChild(el('span', null, majorNames(ming) || '无主星'));
+      center.appendChild(sub);
+    }
+
+    // 2x2 四格：只放最核心的四项，避免中宫被长文本撑爆
+    var grid = el('div', 'zw-center-grid');
+    function cell(k, v) {
+      if (!v) return;
+      var wrap = el('div', 'zw-center-cell');
+      wrap.appendChild(el('span', 'zw-center-k', k));
+      wrap.appendChild(el('span', 'zw-center-v', v));
+      grid.appendChild(wrap);
+    }
+    cell('公历', astro.solarDate);
+    cell('农历', astro.lunarDate);
+    cell('干支', astro.chineseDate);
+    cell('命主 / 身主', astro.soul + ' / ' + astro.body);
+    center.appendChild(grid);
+
+    // 时辰与真太阳时校正压成一行摘要
+    if (form && calc) {
+      var chartTime = TIME_NAMES[timeIndexOf(calc.parts.hour)] || '—';
+      var timeText = form.trueSolar
+        ? chartTime + ' · 真太阳时 ' + pad2(calc.parts.hour) + ':' + pad2(calc.parts.minute) +
+          ' · 校正 ' + fmtMinutes(calc.norm.totalCorrectionMinutes)
+        : chartTime + ' · 未启用真太阳时';
+      center.appendChild(el('div', 'zw-center-time', timeText));
+    }
+
+    center.appendChild(el('div', 'zw-center-tip', '悬停看三方四正 · 点宫位看细节'));
     return center;
   }
 
@@ -330,20 +379,50 @@
 
     var body = $('pdBody');
     body.textContent = '';
-    function row(term, value) {
-      if (!value) return;
-      body.appendChild(el('dt', null, term));
-      body.appendChild(el('dd', null, value));
+
+    // 单颗星渲染成紧凑标签：星名 + 亮度小字 + 四化色标
+    function starTag(star) {
+      var tag = el('span', 'pd-tag');
+      tag.appendChild(el('span', 'pd-tag-name', star.name));
+      if (star.brightness) tag.appendChild(el('span', 'pd-tag-br', star.brightness));
+      if (star.mutagen) tag.appendChild(el('b', 'mut ' + (MUTAGEN_CLASS[star.mutagen] || ''), star.mutagen));
+      return tag;
     }
 
-    row('主星', starLine(palace.majorStars) || '无主星（正常结构，不是数据缺失）');
-    row('辅星', starLine(palace.minorStars));
-    row('杂曜', (palace.adjectiveStars || []).map(function (s) { return s.name; }).join('、'));
-    if (palace.decadal && palace.decadal.range) {
-      row('大限', palace.decadal.range[0] + '–' + palace.decadal.range[1] + ' 岁');
+    function tagList(list, emptyText) {
+      var wrap = el('div', 'pd-tags');
+      if (!list || !list.length) {
+        wrap.appendChild(el('span', 'pd-empty', emptyText));
+        return wrap;
+      }
+      list.forEach(function (s) { wrap.appendChild(starTag(s)); });
+      return wrap;
     }
-    if (typeof palace.changsheng12 === 'string') row('长生十二神', palace.changsheng12);
-    if (typeof palace.boshi12 === 'string') row('博士十二神', palace.boshi12);
+
+    function block(label, node) {
+      var row = el('div', 'pd-row');
+      row.appendChild(el('span', 'pd-k', label));
+      row.appendChild(node);
+      body.appendChild(row);
+    }
+
+    block('主星', tagList(palace.majorStars, '无主星（正常结构，不是数据缺失）'));
+    block('辅星', tagList(palace.minorStars, '无'));
+    block('杂曜', tagList(palace.adjectiveStars, '无'));
+
+    var facts = el('div', 'pd-facts');
+    function fact(k, v) {
+      if (!v) return;
+      var cell = el('div', 'pd-fact');
+      cell.appendChild(el('span', 'pd-k', k));
+      cell.appendChild(el('span', 'pd-v', v));
+      facts.appendChild(cell);
+    }
+    if (palace.decadal && palace.decadal.range) fact('大限', palace.decadal.range[0] + '–' + palace.decadal.range[1] + ' 岁');
+    if (typeof palace.changsheng12 === 'string') fact('长生十二神', palace.changsheng12);
+    if (typeof palace.boshi12 === 'string') fact('博士十二神', palace.boshi12);
+    fact('宫位干支', palace.heavenlyStem + palace.earthlyBranch + (palace.isBodyPalace ? ' · 身宫' : ''));
+    body.appendChild(facts);
 
     $('palaceDetail').classList.remove('hidden');
   }
@@ -357,14 +436,8 @@
     }
   }
 
-  function onBoardClick(event) {
-    var btn = event.target.closest ? event.target.closest('.zw-palace') : null;
-    if (!btn) return;
-    var index = Number(btn.dataset.index);
-    var palace = currentPalaces[index];
-    if (!palace) return;
-    if (activePalace === btn) { clearPalaceDetail(); return; }
-    if (activePalace) {
+  function selectPalace(btn, palace) {
+    if (activePalace && activePalace !== btn) {
       activePalace.classList.remove('is-active');
       activePalace.setAttribute('aria-pressed', 'false');
     }
@@ -372,13 +445,35 @@
     btn.classList.add('is-active');
     btn.setAttribute('aria-pressed', 'true');
     renderPalaceDetail(palace);
-    $('palaceDetail').scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'nearest'
-    });
   }
 
-  /* ---------------- 开关：密度 / 视图 ---------------- */
+  function onBoardClick(event) {
+    var btn = event.target.closest ? event.target.closest('.zw-palace') : null;
+    if (!btn) return;
+    var index = Number(btn.dataset.index);
+    var palace = currentPalaces[index];
+    if (!palace) return;
+    if (activePalace === btn) { clearPalaceDetail(); return; }
+    selectPalace(btn, palace);
+    // 宽屏是右侧联动面板，视线不用动；窄屏详情在盘面下方，才需要滚过去
+    if (window.innerWidth < 1024) {
+      $('palaceDetail').scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest'
+      });
+    }
+  }
+
+  // 悬停 / 聚焦任意宫位时，临时点亮它的三方四正，把盘面的空间关系显性化
+  function highlightSanfang(btn) {
+    var board = $('board');
+    if (!board) return;
+    var index = btn ? Number(btn.dataset.index) : -1;
+    var set = index >= 0 ? sanfangIndexes(index) : [];
+    Array.prototype.forEach.call(board.querySelectorAll('.zw-palace'), function (n) {
+      n.classList.toggle('is-sf-hl', index >= 0 && set.indexOf(Number(n.dataset.index)) >= 0);
+    });
+  }
 
   function setDensity(mode) {
     var board = $('board');
@@ -418,8 +513,10 @@
     board.textContent = '';
     clearPalaceDetail();
     currentPalaces = astro.palaces.slice();
+    var ming = findMingPalace(astro);
+    mingIndex = ming ? currentPalaces.indexOf(ming) : -1;
 
-    board.appendChild(renderCenter(astro));
+    board.appendChild(renderCenter(astro, form, calc));
     astro.palaces.forEach(function (p, i) { board.appendChild(renderPalace(p, i)); });
 
     // 小屏默认列表：4×4 方阵在手机上一格不足 90px，字号被压到 10px 反而更难读
@@ -428,6 +525,12 @@
 
     $('chartCard').classList.remove('hidden');
     $('chartNote').textContent = '排盘内核 iztro 2.6.5（MIT，已自托管于 assets/vendor/iztro/）；宫位按地支固定排布，星曜右上角为亮度，四化标记为生年四化。';
+
+    // 宽屏：右侧面板默认停在命宫，一上来就有内容可读
+    if (mingIndex >= 0 && window.innerWidth >= 1024) {
+      var mingBtn = board.querySelector('.zw-palace.ming');
+      if (mingBtn) selectPalace(mingBtn, currentPalaces[mingIndex]);
+    }
   }
 
   /* ---------------- 提交 ---------------- */
@@ -494,10 +597,49 @@
     }
 
     var board = $('board');
-    if (board) board.addEventListener('click', onBoardClick);
+    if (board) {
+      board.addEventListener('click', onBoardClick);
+      board.addEventListener('pointerover', function (e) {
+        var btn = e.target.closest ? e.target.closest('.zw-palace') : null;
+        if (btn) highlightSanfang(btn);
+      });
+      board.addEventListener('pointerleave', function () { highlightSanfang(null); });
+      board.addEventListener('focusin', function (e) {
+        var btn = e.target.closest ? e.target.closest('.zw-palace') : null;
+        if (btn) highlightSanfang(btn);
+      });
+      board.addEventListener('focusout', function () { highlightSanfang(null); });
+    }
 
     var pdClose = $('pdClose');
     if (pdClose) pdClose.addEventListener('click', clearPalaceDetail);
+
+    // 说明文字收进 ? 提示，把控制栏留成清爽的一行
+    var helpBtn = $('densityHelp');
+    var helpTip = $('densityTip');
+    if (helpBtn && helpTip) {
+      function closeTip() {
+        helpTip.hidden = true;
+        helpBtn.setAttribute('aria-expanded', 'false');
+      }
+      helpBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willOpen = helpTip.hidden;
+        helpTip.hidden = !willOpen;
+        helpBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (helpTip.hidden) return;
+        if (helpBtn.contains(e.target) || helpTip.contains(e.target)) return;
+        closeTip();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !helpTip.hidden) {
+          closeTip();
+          helpBtn.focus();
+        }
+      });
+    }
 
     var compactBtn = $('densityCompact');
     if (compactBtn) compactBtn.addEventListener('click', function () { setDensity('compact'); });

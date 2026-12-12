@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
 <link rel="stylesheet" href="../assets/css/base.css?v=20261211.1">
-<link rel="stylesheet" href="../assets/css/ziwei.css?v=20261212.3">
+<link rel="stylesheet" href="../assets/css/ziwei.css?v=20261212.6">
 </head>
 <body>
 <header class="site-header">
@@ -117,15 +117,27 @@
         <button type="button" class="zw-seg-btn" id="densityFull" role="radio" aria-checked="false" data-density="full">完整</button>
       </div>
       <button type="button" class="zw-chip-btn" id="viewToggle">看列表</button>
-      <p class="zw-toolbar-hint" id="densityHint">精简：只显示宫名、干支、主星与生年四化。点任意宫位看全部星曜。</p>
+      <span class="zw-help-wrap">
+        <button type="button" class="zw-help-btn" id="densityHelp" aria-label="盘面信息说明" aria-expanded="false" aria-controls="densityTip">?</button>
+        <span class="zw-tip" id="densityTip" role="tooltip" hidden>
+          <span id="densityHint">精简：只显示宫名、干支、主星与生年四化。点任意宫位看全部星曜。</span>
+        </span>
+      </span>
     </div>
-    <div class="zw-board" id="board" role="group" aria-label="紫微斗数本命盘十二宫"></div>
-    <div class="zw-detail hidden" id="palaceDetail">
-      <div class="zw-detail-head">
-        <h3 id="pdTitle"></h3>
-        <button type="button" class="zw-detail-close" id="pdClose">收起</button>
-      </div>
-      <dl id="pdBody"></dl>
+    <p class="zw-legend" id="chartLegend">
+      <span class="lg lg-ming" aria-hidden="true"></span>命宫（解读起点）
+      <span class="lg lg-sf" aria-hidden="true"></span>三方四正 · 财帛 / 官禄 / 迁移
+      <span class="lg-four" aria-hidden="true"><b class="mut lu">禄</b><b class="mut quan">权</b><b class="mut ke">科</b><b class="mut ji">忌</b></span>生年四化
+    </p>
+    <div class="zw-stage" id="zwStage">
+      <div class="zw-board" id="board" role="group" aria-label="紫微斗数本命盘十二宫"></div>
+      <aside class="zw-detail hidden" id="palaceDetail" aria-label="宫位详情">
+        <div class="zw-detail-head">
+          <h3 id="pdTitle"></h3>
+          <button type="button" class="zw-detail-close" id="pdClose">收起</button>
+        </div>
+        <div id="pdBody" class="pd-body"></div>
+      </aside>
     </div>
     <p class="tiny muted" id="chartNote" style="margin:10px 0 0"></p>
   </section>
@@ -175,7 +187,7 @@
 <script src="../assets/js/dst.js?v=20261212.1" defer></script>
 <script src="../assets/js/solar-time.js?v=20261212.1" defer></script>
 <script src="../assets/vendor/iztro/iztro.min.js?v=20261212.1" defer></script>
-<script src="../assets/js/ziwei-ui.js?v=20261212.3" defer></script>
+<script src="../assets/js/ziwei-ui.js?v=20261212.6" defer></script>
 <script src="../assets/js/theme.js?v=20261208.1" defer></script>
 </body>
 </html>

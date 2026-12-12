@@ -163,20 +163,65 @@
 
 .zw-seg-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-.zw-toolbar-hint {
-  margin: 0;
+/* 控制栏降噪：说明文字收进 ? 提示，工具条只留一行 */
+.zw-help-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zw-help-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--outline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-surface-variant);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zw-help-btn:hover { background: var(--surface-3); color: var(--on-surface); }
+.zw-help-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.zw-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(320px, 78vw);
+  padding: 8px 10px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
   font-size: 12px;
   line-height: 1.5;
   color: var(--on-surface-variant);
 }
 
+.zw-tip[hidden] { display: none; }
+
 /* ==================== 盘面 ==================== */
+
+/* 宽屏：盘面 + 右侧联动详情面板并排。点哪一宫，右侧就换成哪一宫，视线不用上下跳 */
+.zw-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.86fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
 
 .zw-board {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(4, auto);
-  gap: 2px;
+  gap: 3px;
   background: var(--outline);
   border: 1px solid var(--outline);
   border-radius: 12px;
@@ -184,26 +229,71 @@
 }
 
 .zw-palace {
+  position: relative;
   font: inherit;
   text-align: left;
   border: 0;
   cursor: pointer;
   background: var(--surface-2);
-  padding: 7px 6px 8px;
-  display: flex;
-  flex-direction: column;
+  padding: 8px 9px 7px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 3px;
   min-width: 0;
+  min-height: 88px;
   grid-row: var(--zw-r, auto);
   grid-column: var(--zw-c, auto);
+  transition: background .12s ease, box-shadow .12s ease;
 }
 
 .zw-palace:hover { background: var(--surface-3); }
 .zw-palace:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+/* 选中：内描边 */
 .zw-palace.is-active { box-shadow: inset 0 0 0 2px var(--primary); }
-.zw-palace.ming { background: var(--primary-soft); }
-.zw-palace.ming:hover { filter: brightness(.985); }
-.zw-palace.ming { order: -1; }
+
+/* 命宫：只留一条实色左条，不铺满整格底色，避免抢走星曜注意力 */
+.zw-palace::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+  pointer-events: none;
+}
+.zw-palace.ming {
+  background: var(--surface-2);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface-2));
+}
+.zw-palace.ming::before { background: var(--primary); }
+.zw-palace.ming .zw-name { color: var(--primary); }
+
+/* 三方四正（财帛 / 官禄 / 迁移）：极淡底色 + 虚线内框，默认就在，只是很轻 */
+.zw-palace.sanfang {
+  background: var(--surface-2);
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface-2));
+}
+.zw-palace.sanfang::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed var(--outline);
+  border: 1px dashed color-mix(in srgb, var(--primary) 32%, transparent);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+/* 悬停 / 聚焦联动：当前宫与它的三方四正一起点亮，空间关系一眼可见 */
+.zw-palace.is-sf-hl {
+  background: var(--surface-3);
+  background: color-mix(in srgb, var(--primary) 13%, var(--surface-2));
+}
+.zw-palace.is-sf-hl::after {
+  border-color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 62%, transparent);
+}
 
 .zw-head {
   display: flex;
@@ -230,16 +320,44 @@
   white-space: nowrap;
 }
 
+/* 干支与大限退成底部小徽章，把视觉中心让给主星 */
 .zw-meta {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 4px;
+}
+
+.zw-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
 }
 
 .zw-ganzhi {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: .06em;
   color: var(--on-surface-variant);
+}
+
+/* 主星区：居中放大，成为格子的视觉重心 */
+.zw-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 1px 6px;
+  min-width: 0;
+  text-align: center;
 }
 
 .zw-stars {
@@ -250,36 +368,58 @@
 }
 
 .zw-major {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.32;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .02em;
   color: var(--on-surface);
   white-space: nowrap;
 }
 
-.zw-major.none { font-weight: 400; color: var(--on-surface-variant); }
-
-.zw-br {
-  font-size: 9px;
-  vertical-align: super;
-  margin-left: 1px;
+.zw-major.none {
+  font-size: 12px;
+  font-weight: 400;
   color: var(--on-surface-variant);
 }
 
-.zw-br.good { color: #2F7D5B; }
-.zw-br.bad { color: var(--danger); }
-
-.zw-mut {
-  font-size: 10px;
-  font-weight: 700;
-  margin-left: 1px;
+/* 亮度退成低饱和小字：庙旺也只用暗金，不和四化抢颜色 */
+.zw-br {
+  font-size: 9px;
+  font-weight: 400;
   vertical-align: super;
+  margin-left: 1px;
+  color: var(--on-surface-variant);
+  opacity: .78;
 }
 
-.zw-mut.lu { color: #2F7D5B; }
-.zw-mut.quan { color: #2A6FB0; }
-.zw-mut.ke { color: #8A6D1F; }
-.zw-mut.ji { color: var(--danger); }
+.zw-br.good { color: #8A7A4A; opacity: .9; }
+.zw-br.bad { color: var(--on-surface-variant); opacity: .58; }
+
+/* 四化（禄权科忌）才是核心高亮：四种柔和色块，一眼区分 */
+.zw-mut,
+.mut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 2px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.zw-mut.lu,
+.mut.lu { background: rgba(47, 125, 91, .16); color: #2F7D5B; }
+.zw-mut.quan,
+.mut.quan { background: rgba(180, 69, 60, .16); color: #B4453C; }
+.zw-mut.ke,
+.mut.ke { background: rgba(42, 111, 176, .16); color: #2A6FB0; }
+.zw-mut.ji,
+.mut.ji { background: rgba(142, 79, 168, .18); color: #8E4FA8; }
 
 .zw-minor,
 .zw-adj {
@@ -306,25 +446,74 @@
 }
 
 .zw-center {
-  padding: 10px 8px;
-  background: var(--surface-2);
+  padding: 12px 12px 10px;
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
   text-align: center;
   min-width: 0;
 }
 
+.zw-center-kicker {
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--on-surface-variant);
+}
+
 .zw-center-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .zw-center-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-size: 12px;
   color: var(--on-surface-variant);
+}
+
+.zw-center-sub b {
+  font-size: 14px;
+  color: var(--on-surface);
+}
+
+/* 档案格：公历 / 农历 / 干支 / 时辰 / 校正 / 命主身主 */
+.zw-center-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+  width: 100%;
+  max-width: 440px;
+  margin-top: 2px;
+  text-align: left;
+}
+
+.zw-center-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.zw-center-k {
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--on-surface-variant);
+}
+
+.zw-center-v {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--on-surface);
+  word-break: break-word;
 }
 
 .zw-center-tip {
@@ -332,6 +521,65 @@
   line-height: 1.4;
   color: var(--on-surface-variant);
 }
+
+/* 深色模式：把小号辅助文字整体提亮，保证低对比环境下可读 */
+[data-theme="dark"] {
+  --on-surface-variant: color-mix(in srgb, var(--on-surface) 70%, transparent);
+}
+
+/* 中宫时间摘要行 */
+.zw-center-time {
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
+/* 深色模式：虚线框与小字整体提亮，避免三方四正标识糊在深底里 */
+[data-theme="dark"] .zw-palace.sanfang {
+  background: color-mix(in srgb, var(--primary) 9%, var(--surface-2));
+}
+
+[data-theme="dark"] .zw-palace.sanfang::after {
+  border-color: color-mix(in srgb, var(--primary) 52%, transparent);
+}
+
+[data-theme="dark"] .zw-palace.is-sf-hl {
+  background: color-mix(in srgb, var(--primary) 20%, var(--surface-2));
+}
+
+[data-theme="dark"] .zw-major.none {
+  color: color-mix(in srgb, var(--on-surface) 66%, transparent);
+}
+
+[data-theme="dark"] .zw-center-v,
+[data-theme="dark"] .pd-v {
+  color: var(--on-surface);
+}
+
+/* 盘面图例：告诉读者色条代表什么 */
+.zw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+.zw-legend .lg {
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--primary);
+  vertical-align: -2px;
+}
+.zw-legend .lg-ming { margin-left: 2px; }
+.zw-legend .lg-sf { opacity: .3; margin-left: 10px; }
 
 /* 精简模式：隐藏辅星与杂曜这两层文字噪声，保留宫名 / 干支 / 主星 / 辅星四化 / 大限 */
 .zw-board.is-compact .zw-minor-wrap,
@@ -361,9 +609,21 @@
   border-radius: 12px;
   padding: 10px 12px;
   gap: 4px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-.zw-board.is-list .zw-palace.ming { border-color: var(--primary); }
+/* 列表视图：主星回到左侧，不居中 */
+.zw-board.is-list .zw-main {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.zw-board.is-list .zw-meta { justify-content: flex-start; gap: 6px; }
+
+.zw-board.is-list .zw-palace.ming { border-color: var(--outline); background: var(--surface); }
+.zw-board.is-list .zw-palace.ming .zw-name { color: var(--primary); font-weight: 700; }
 .zw-board.is-list .zw-name { font-size: 14px; }
 .zw-board.is-list .zw-ganzhi { font-size: 12px; }
 .zw-board.is-list .zw-major { font-size: 14px; }
@@ -383,11 +643,14 @@
 /* ==================== 宫位详情 ==================== */
 
 .zw-detail {
-  margin-top: 12px;
-  padding: 12px 14px;
+  padding: 12px 14px 14px;
   border: 1px solid var(--outline);
   border-radius: 12px;
   background: var(--surface-2);
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
 }
 
 .zw-detail-head {
@@ -395,7 +658,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .zw-detail-head h3 {
@@ -418,23 +681,75 @@
 
 .zw-detail-close:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-.zw-detail dl {
-  margin: 0;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 5px 12px;
+/* 详情内部紧凑化：星曜做成标签云，宫内参数做成双列小卡片 */
+.pd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
 }
 
-.zw-detail dt {
+.pd-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pd-k {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--on-surface-variant);
+}
+
+.pd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.pd-tag-name { font-weight: 600; }
+
+.pd-tag-br {
+  font-size: 10px;
+  color: var(--on-surface-variant);
+}
+
+.pd-empty {
   font-size: 12px;
   color: var(--on-surface-variant);
-  white-space: nowrap;
 }
 
-.zw-detail dd {
-  margin: 0;
+.pd-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--outline);
+}
+
+.pd-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.pd-v {
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
   word-break: break-word;
 }
 
@@ -474,17 +789,40 @@
 
 /* ==================== 响应式 ==================== */
 
+/* 窄屏：详情回到盘面下方，不做右侧联动 */
+@media (max-width: 1023px) {
+  .zw-stage { display: block; }
+  .zw-detail {
+    position: static;
+    margin-top: 12px;
+    max-height: none;
+  }
+}
+
 @media (max-width: 560px) {
-  .zw-palace { padding: 5px 4px 6px; gap: 2px; }
+  .zw-palace { padding: 5px 4px 6px; gap: 2px; min-height: 72px; }
   .zw-name { font-size: 12px; }
-  .zw-major { font-size: 12px; }
+  .zw-major { font-size: 13px; }
+  .zw-major.none { font-size: 11px; }
   .zw-minor, .zw-adj { font-size: 11px; }
   .zw-br { font-size: 8px; }
-  .zw-center { padding: 8px 6px; }
-  .zw-center-title { font-size: 13px; }
+  .zw-badge { font-size: 9px; padding: 0 4px; }
+  .zw-center { padding: 10px 8px; gap: 5px; }
+  .zw-center-title { font-size: 15px; }
+  .zw-center-kicker { font-size: 10px; letter-spacing: .12em; }
+  .zw-center-sub { font-size: 11px; }
+  .zw-center-sub b { font-size: 12px; }
+  .zw-center-cell { padding: 4px 6px; }
+  .zw-center-v { font-size: 11px; }
   .zw-center-sub, .zw-center-tip { font-size: 10px; }
   .zw-brief-main { font-size: 16px; }
-  .zw-toolbar-hint { width: 100%; }
+}
+
+/* 宽屏：宫格统一最小高度，让十二宫四行高度接近，视觉重心更稳 */
+@media (min-width: 1024px) {
+  .zw-board:not(.is-list) .zw-palace {
+    min-height: 116px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

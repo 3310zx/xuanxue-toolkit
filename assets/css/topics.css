@@ -2,17 +2,17 @@
 
 .breadcrumb {
   font-size: 13px;
-  color: var(--ink-soft, #6B6259);
+  color: var(--on-surface-variant);
   margin: 0 0 6px;
   line-height: 1.6;
 }
 .breadcrumb a { color: inherit; }
-.breadcrumb a:hover { color: var(--accent, #8A5A2B); }
+.breadcrumb a:hover { color: var(--topics-accent); }
 
 .rule-card {
-  background: var(--card-bg, #FFFDF9);
-  border: 1px solid var(--line, #E6DDD0);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
   padding: 16px 18px 12px;
   margin: 0 0 14px;
 }
@@ -35,19 +35,19 @@
   font-size: 11.5px;
   letter-spacing: .02em;
   padding: 1px 6px;
-  border-radius: 5px;
-  border: 1px solid var(--line, #E6DDD0);
-  color: var(--ink-soft, #6B6259);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--outline);
+  color: var(--on-surface-variant);
   font-weight: 400;
   white-space: nowrap;
 }
 .rule-meta {
   font-size: 12.5px !important;
-  color: var(--ink-soft, #6B6259);
+  color: var(--on-surface-variant);
   line-height: 1.7 !important;
   margin: 0 !important;
   padding-top: 4px;
-  border-top: 1px dashed var(--line, #E6DDD0);
+  border-top: 1px dashed var(--outline);
 }
 
 .cta-card { margin-top: 22px; }
@@ -58,7 +58,7 @@
 .card h3 a:hover { text-decoration: underline; }
 
 @media (max-width: 560px) {
-  .rule-card { padding: 14px 14px 10px; border-radius: 10px; }
+  .rule-card { padding: 14px 14px 10px; border-radius: var(--radius-md); }
   .rule-card h3 { font-size: 15.5px; }
   .rule-card p { font-size: 14.5px; line-height: 1.75; }
   .rule-meta { font-size: 12px !important; }

@@ -57,7 +57,7 @@
   font-size: 14px;
   line-height: 1.65;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   cursor: pointer;
   -webkit-appearance: none;
@@ -111,7 +111,7 @@
   font-size: 14px;
   line-height: 1.65;
   padding: 7px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   white-space: nowrap;
 }
 .nav-overflow__panel a:hover { color: var(--on-surface); background: var(--surface-2); }

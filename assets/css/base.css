@@ -2,52 +2,12 @@
  * 轻量静态试玩站的唯一样式入口（无构建步骤、无框架）。
  * 规范来源：output/玄学小工具包-需求文档-v1.3.md §3.1 四柱网格 / §3.2 五行配色 / §3.3 三态主题。
  * 五行色值不在此文件硬编码，统一来自 assets/css/wuxing-tokens.css（由 core 导出）。
+ * 设计变量（颜色 / 间距 / 字号 / 圆角 / 阴影 / 密度）已全部迁至
+ * assets/css/tokens.css，本文件不再定义任何 CSS 变量。引入顺序：
+ *   tokens.css → base.css → 页面 CSS → nav-overflow.css
  */
 
-:root {
-  --surface: #FBF8F2;
-  --surface-2: #F3EEE4;
-  --surface-3: #EBE5D8;
-  --on-surface: #2A2520;
-  --on-surface-variant: #6B6259;
-  --outline: #DED5C6;
-  --primary: #6B4E9B;
-  --primary-soft: #EDE6F7;
-  --danger: #A33A2E;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgba(42, 37, 32, .06), 0 8px 24px rgba(42, 37, 32, .06);
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --surface: #14120F;
-  --surface-2: #1D1A16;
-  --surface-3: #262220;
-  --on-surface: #EDE7DC;
-  --on-surface-variant: #A79E92;
-  --outline: #33302A;
-  --primary: #B9A0E6;
-  --primary-soft: #2A2337;
-  --danger: #E08072;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --surface: #14120F;
-    --surface-2: #1D1A16;
-    --surface-3: #262220;
-    --on-surface: #EDE7DC;
-    --on-surface-variant: #A79E92;
-    --outline: #33302A;
-    --primary: #B9A0E6;
-    --primary-soft: #2A2337;
-    --danger: #E08072;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
-    color-scheme: dark;
-  }
-}
+/* 变量定义见 assets/css/tokens.css */
 
 * { box-sizing: border-box; }
 
@@ -87,13 +47,13 @@ body {
   text-decoration: none;
   font-size: 14px;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .nav a:hover { color: var(--on-surface); background: var(--surface-2); }
 .nav a[aria-current="page"] { color: var(--primary); background: var(--primary-soft); font-weight: 600; }
 
 /* 三态主题切换 */
-.theme-switch { display: flex; border: 1px solid var(--outline); border-radius: 999px; overflow: hidden; }
+.theme-switch { display: flex; border: 1px solid var(--outline); border-radius: var(--radius-pill); overflow: hidden; }
 .theme-switch button {
   border: 0;
   background: transparent;
@@ -136,7 +96,7 @@ p { margin: 0 0 12px; }
   color: var(--on-surface);
   background: var(--surface);
   border: 1px solid var(--outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 9px 10px;
   width: 100%;
   min-width: 0;
@@ -153,14 +113,13 @@ p { margin: 0 0 12px; }
   font: inherit;
   font-size: 15px;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 10px 18px;
   border: 1px solid var(--primary);
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   cursor: pointer;
 }
-:root[data-theme="dark"] .btn { color: #1A1520; }
 .btn[disabled] { opacity: .55; cursor: progress; }
 .btn.ghost { background: transparent; color: var(--primary); }
 .actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
@@ -168,76 +127,12 @@ p { margin: 0 0 12px; }
 .status { font-size: 13px; color: var(--on-surface-variant); }
 .status.error { color: var(--danger); }
 
-/* ---------- 四柱网格（§3.1）----------
- * 5 列 = 行标签 + 4 个等宽柱；行序固定：柱名 / 主星 / 天干 / 地支 / 藏干 / 副星 / 纳音。
- */
-.bazi-grid {
-  display: grid;
-  grid-template-columns: 3.4em repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--outline);
-  border: 1px solid var(--outline);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.bazi-grid .cell {
-  background: var(--surface-2);
-  padding: 8px 6px;
-  text-align: center;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.bazi-grid .row-label {
-  background: var(--surface-3);
-  color: var(--on-surface-variant);
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 2px;
-}
-.bazi-grid .col-head {
-  background: var(--surface-3);
-  font-size: 13px;
-  color: var(--on-surface-variant);
-  font-weight: 600;
-  padding: 9px 6px;
-}
-.bazi-grid .col-head.is-day { color: var(--primary); }
-.bazi-grid .shi-shen { font-size: 13px; color: var(--on-surface); } /* 十神/主星：中性色，不着五行色 */
-.bazi-grid .ganzhi {
-  font-size: clamp(24px, 7vw, 32px);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: .02em;
-}
-/* 藏干/副星可换行（需求文档 §3.1 允许两行），避免窄屏单行溢出被裁切 */
-.bazi-grid .hide-gan, .bazi-grid .hide-shi {
-  font-size: 13px;
-  color: var(--on-surface-variant);
-  white-space: normal;
-  line-height: 1.4;
-  display: inline-block;
-  max-width: 100%;
-}
-.bazi-grid .na-yin { font-size: 12px; color: var(--on-surface-variant); }
-.bazi-grid .cell.empty { color: var(--on-surface-variant); }
-
 /* 五行语义色：仅作用于干支本体 */
 .wx-木 { color: var(--wx-wood); }
 .wx-火 { color: var(--wx-fire); }
 .wx-土 { color: var(--wx-earth); }
 .wx-金 { color: var(--wx-metal); }
 .wx-水 { color: var(--wx-water); }
-
-/* ---------- 五行分布 ---------- */
-.wx-bars { display: grid; gap: 8px; margin-top: 8px; }
-.wx-bar { display: grid; grid-template-columns: 2.2em 1fr 2.4em; align-items: center; gap: 10px; font-size: 13px; }
-.wx-bar .track { display: block; background: var(--surface-3); border-radius: 999px; height: 10px; overflow: hidden; }
-.wx-bar .fill { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .25s ease; }
-.wx-bar .num { text-align: right; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
 
 /* ---------- 键值明细 ---------- */
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; }
@@ -256,7 +151,7 @@ p { margin: 0 0 12px; }
 /* ---------- 解读占位 ---------- */
 .pending {
   border: 1px dashed var(--outline);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 16px;
   background: var(--surface);
   color: var(--on-surface-variant);
@@ -266,30 +161,12 @@ p { margin: 0 0 12px; }
   display: inline-block;
   font-size: 12px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--primary-soft);
   color: var(--primary);
   font-weight: 600;
   margin-right: 8px;
 }
-
-/* ---------- 掌型图鉴 ---------- */
-.palm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.palm-card {
-  background: var(--surface-2);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  padding: 14px;
-  cursor: pointer;
-  text-align: left;
-  font: inherit;
-  color: inherit;
-}
-.palm-card:hover { border-color: var(--primary); }
-.palm-card[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft) inset; }
-.palm-card h3 { margin: 0 0 4px; color: var(--on-surface); font-size: 15px; }
-.palm-card .wx-tag { font-size: 12px; color: var(--on-surface-variant); }
-.palm-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); }
 
 /* ---------- 广告位 / 页脚 ---------- */
 .ad-slot {
@@ -343,9 +220,6 @@ p { margin: 0 0 12px; }
 
 @media (max-width: 560px) {
   h1 { font-size: 22px; }
-  .bazi-grid { grid-template-columns: 2.8em repeat(4, minmax(0, 1fr)); }
-  .bazi-grid .cell { padding: 7px 3px; }
-  .bazi-grid .ganzhi { font-size: clamp(22px, 8vw, 28px); }
   /* 窄屏导航：品牌与主题切换一行，导航整体换到第二行；
      第二行改为可换行的多行排列，保证 390px 下所有入口（含新增「择日助手」）
      与主题切换都完整可见，不再被横向滚动容器裁剪。 */
@@ -369,38 +243,7 @@ p { margin: 0 0 12px; }
   .site-header, .ad-slot, .actions, .theme-switch { display: none; }
 }
 
-/* ---------- 口径校验页表格 ---------- */
-.parity {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 8px;
-  font-size: 13px;
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.parity th, .parity td {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--outline);
-  text-align: left;
-  vertical-align: top;
-}
-.parity thead th {
-  background: var(--surface-2);
-  color: var(--on-surface-variant);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.parity tbody th { font-weight: 500; }
-.parity tr.anchor { background: var(--primary-soft); }
-.parity tr:last-child td, .parity tr:last-child th { border-bottom: 0; }
-.pass { color: var(--wx-wood); font-weight: 600; }
-.fail { color: var(--danger); font-weight: 600; }
-
 @media (max-width: 640px) {
-  .parity { font-size: 12px; }
-  .parity th, .parity td { padding: 6px 6px; }
   .kv { grid-template-columns: 1fr; gap: 2px 0; }
   .kv dd { margin-bottom: 8px; }
 }
@@ -409,7 +252,7 @@ p { margin: 0 0 12px; }
 .rule-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
 .rule-item {
   border: 1px solid var(--outline);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 12px 14px;
   background: var(--surface);
 }
@@ -423,7 +266,7 @@ p { margin: 0 0 12px; }
   margin: 10px 0 0;
   padding: 10px 12px;
   border-left: 3px solid var(--outline);
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--surface-2);
 }
 .citation p { margin: 0; }
@@ -434,98 +277,15 @@ p { margin: 0 0 12px; }
 .citation-edition { font-size: 11px; }
 .citation-pending { margin-top: 8px; }
 
-/* 姓名三才页 /name/：表单、五格网格、三才轴 */
-.name-form-row { display: flex; gap: 12px; flex-wrap: wrap; }
-.name-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin: 10px 0 6px; }
-.name-grid { background: var(--surface-2); border: 1px solid var(--outline); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
-.name-grid .ng-label { font-size: 12px; color: var(--on-surface-variant); }
-.name-grid .ng-value { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--on-surface); }
-.name-grid .ng-wx { font-size: 13px; font-weight: 600; margin-left: 6px; color: var(--primary); }
-.name-grid .ng-raw { font-size: 11px; color: var(--on-surface-variant); }
-.name-grid .ng-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; color: var(--on-surface-variant); }
 .sec-h { font-size: 15px; margin: 18px 0 8px; color: var(--on-surface); }
-.sancai-axis { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
-.sc-node { background: var(--surface-2); border: 1px solid var(--outline); border-radius: var(--radius); padding: 8px 12px; text-align: center; min-width: 72px; }
-.sc-node .sc-label { display: block; font-size: 11px; color: var(--on-surface-variant); }
-.sc-node strong { font-size: 18px; }
-.sc-arrow { font-size: 12px; color: var(--on-surface-variant); }
-.sancai-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
-.sancai-lines { margin: 6px 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); }
-.name-conflict { margin-top: 10px; }
-.name-notes { margin: 6px 0; padding-left: 18px; }
-.name-missing-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
-.name-missing-field { max-width: 120px; }
-.name-method { margin: 6px 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
-
-/* 姓名页：被忽略的非汉字字符提示 */
-.name-dropped {
-  border-left: 3px solid var(--warn, #b26a00);
-  background: var(--surface-2);
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  margin: 0 0 14px;
-}
-
-/* ---------- 姓名页：一生四幕（运程层） ---------- */
-.life-curve {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 10px 0 4px;
-  background: var(--surface-2);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-}
-.life-seg { fill: transparent; stroke: var(--outline); stroke-width: 1; }
-.life-seg.is-now { fill: var(--primary-soft); }
-.life-seg-name { font-size: 13px; font-weight: 600; fill: var(--on-surface); }
-.life-seg-age { font-size: 11px; fill: var(--on-surface-variant); }
-.life-zero { stroke: var(--outline); stroke-width: 1; stroke-dasharray: 4 4; }
-.life-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
-.life-dot { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; }
-.life-dot.is-now { fill: var(--primary); }
-.life-now-line { stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .8; }
-.life-now-text { font-size: 11px; font-weight: 600; fill: var(--primary); }
-.life-legend { margin: 0 0 12px; }
-
-.life-act {
-  background: var(--surface-2);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
-  padding: 12px 14px;
-  margin: 0 0 10px;
-}
-.life-act[data-act="bear"] { border-color: var(--primary); }
-.la-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.la-idx {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--primary-soft); color: var(--primary);
-  font-size: 12px; font-weight: 700;
-}
-.la-name { font-size: 15px; }
-.la-age { font-size: 12px; color: var(--on-surface-variant); }
-.la-now { background: var(--primary); color: var(--surface); }
-.la-grid { font-size: 13px; margin: 4px 0; color: var(--on-surface-variant); }
-.la-grid .badge { margin-left: 4px; }
-.la-bg { opacity: .85; }
-.la-link { margin-top: 6px; }
-.life-h4 { font-size: 14px; margin: 18px 0 8px; color: var(--on-surface); }
-.life-now-note { margin-top: 10px; }
-
-@media (max-width: 520px) {
-  .life-act { padding: 10px 12px; }
-  .la-name { font-size: 14px; }
-  .life-curve { margin-top: 6px; }
-}
 
 /* ---------- 分享图动作条（share-card.js） ---------- */
 .share-host { margin-top: 14px; }
 .share-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   padding: 14px 16px;
-  border: 1px solid var(--outline, #e4dac7);
-  border-radius: 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
   background: var(--surface-2, rgba(31,27,22,.03));
 }
 .share-row .btn { flex: 0 0 auto; }
@@ -535,7 +295,7 @@ p { margin: 0 0 12px; }
 .share-toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px);
   max-width: min(560px, calc(100vw - 32px));
-  padding: 10px 16px; border-radius: 10px;
+  padding: 10px 16px; border-radius: var(--radius-md);
   background: rgba(31,27,22,.92); color: #fbf7ef;
   font-size: 14px; line-height: 1.5; text-align: center;
   opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;

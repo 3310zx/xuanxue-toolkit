@@ -1,0 +1,23 @@
+/* assets/css/pages/palm.css
+ * 归属页：/palm/（掌型图鉴页）
+ * 内容：掌型卡片网格与选中态。
+ * 仅由 palm/index.html 引入。
+ */
+
+/* ---------- 掌型图鉴 ---------- */
+.palm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.palm-card {
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.palm-card:hover { border-color: var(--primary); }
+.palm-card[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft) inset; }
+.palm-card h3 { margin: 0 0 4px; color: var(--on-surface); font-size: 15px; }
+.palm-card .wx-tag { font-size: 12px; color: var(--on-surface-variant); }
+.palm-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); }

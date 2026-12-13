@@ -1,0 +1,75 @@
+/* assets/css/pages/try.css
+ * 归属页：/try/（口径校验试玩页）
+ * 内容：四柱网格、藏干/副星换行、五行分布条、窄屏网格降级。
+ * 仅由 try/index.html 引入；不得在其它页面复用。
+ */
+
+/* ---------- 四柱网格（§3.1）----------
+ * 5 列 = 行标签 + 4 个等宽柱；行序固定：柱名 / 主星 / 天干 / 地支 / 藏干 / 副星 / 纳音。
+ */
+.bazi-grid {
+  display: grid;
+  grid-template-columns: 3.4em repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--outline);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.bazi-grid .cell {
+  background: var(--surface-2);
+  padding: 8px 6px;
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bazi-grid .row-label {
+  background: var(--surface-3);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+}
+.bazi-grid .col-head {
+  background: var(--surface-3);
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  padding: 9px 6px;
+}
+.bazi-grid .col-head.is-day { color: var(--primary); }
+.bazi-grid .shi-shen { font-size: 13px; color: var(--on-surface); } /* 十神/主星：中性色，不着五行色 */
+.bazi-grid .ganzhi {
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .02em;
+}
+/* 藏干/副星可换行（需求文档 §3.1 允许两行），避免窄屏单行溢出被裁切 */
+.bazi-grid .hide-gan, .bazi-grid .hide-shi {
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  white-space: normal;
+  line-height: 1.4;
+  display: inline-block;
+  max-width: 100%;
+}
+.bazi-grid .na-yin { font-size: 12px; color: var(--on-surface-variant); }
+.bazi-grid .cell.empty { color: var(--on-surface-variant); }
+/* ---------- 五行分布 ---------- */
+.wx-bars { display: grid; gap: 8px; margin-top: 8px; }
+.wx-bar { display: grid; grid-template-columns: 2.2em 1fr 2.4em; align-items: center; gap: 10px; font-size: 13px; }
+.wx-bar .track { display: block; background: var(--surface-3); border-radius: var(--radius-pill); height: 10px; overflow: hidden; }
+.wx-bar .fill { display: block; height: 100%; width: 0; border-radius: var(--radius-pill); transition: width .25s ease; }
+.wx-bar .num { text-align: right; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 560px) {
+  .bazi-grid { grid-template-columns: 2.8em repeat(4, minmax(0, 1fr)); }
+  .bazi-grid .cell { padding: 7px 3px; }
+  .bazi-grid .ganzhi { font-size: clamp(22px, 8vw, 28px); }
+}
+

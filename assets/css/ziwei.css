@@ -1,3 +1,12 @@
+/* 紫微四化语义色：仅本页使用，集中定义便于暗色单点调整 */
+:root {
+  --zw-lu-ink: #2F7D5B;
+  --zw-quan-ink: #B4453C;
+  --zw-ke-ink: #2A6FB0;
+  --zw-ji-ink: #8E4FA8;
+  --zw-neutral-ink: #8A7A4A;
+}
+
 /* assets/css/ziwei.css
  * 紫微斗数本命盘：4×4 方阵 + ADHD 友好呈现。
  * 设计原则：
@@ -32,7 +41,7 @@
   min-height: 36px;
   padding: 8px 13px;
   border: 1px solid var(--outline);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-2);
   color: var(--on-surface);
   cursor: pointer;
@@ -69,7 +78,7 @@
   min-height: 40px;
   padding: 0 18px;
   border: 1px solid var(--outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--surface-2);
   font-size: 14px;
   color: var(--on-surface);
@@ -112,7 +121,7 @@
   align-items: baseline;
   gap: 5px;
   padding: 5px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-3);
   color: var(--on-surface);
   font-size: 12px;
@@ -139,7 +148,7 @@
   display: inline-flex;
   gap: 4px;
   padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--surface-3);
 }
 
@@ -149,7 +158,7 @@
   min-height: 32px;
   padding: 0 13px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--on-surface-variant);
   cursor: pointer;
@@ -197,7 +206,7 @@
   max-width: min(320px, 78vw);
   padding: 8px 10px;
   border: 1px solid var(--outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
   font-size: 12px;
@@ -224,7 +233,7 @@
   gap: 3px;
   background: var(--outline);
   border: 1px solid var(--outline);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -259,7 +268,7 @@
   top: 8px;
   bottom: 8px;
   width: 3px;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
   background: transparent;
   pointer-events: none;
 }
@@ -281,7 +290,7 @@
   inset: 3px;
   border: 1px dashed var(--outline);
   border: 1px dashed color-mix(in srgb, var(--primary) 32%, transparent);
-  border-radius: 7px;
+  border-radius: var(--radius-xs);
   pointer-events: none;
 }
 
@@ -314,7 +323,7 @@
   font-size: 10px;
   line-height: 1.5;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--surface-3);
   color: var(--on-surface-variant);
   white-space: nowrap;
@@ -333,7 +342,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0 5px;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   background: var(--surface-3);
   font-size: 10px;
   line-height: 1.6;
@@ -392,7 +401,7 @@
   opacity: .78;
 }
 
-.zw-br.good { color: #8A7A4A; opacity: .9; }
+.zw-br.good { color: var(--zw-neutral-ink); opacity: .9; }
 .zw-br.bad { color: var(--on-surface-variant); opacity: .58; }
 
 /* 四化（禄权科忌）才是核心高亮：四种柔和色块，一眼区分 */
@@ -404,7 +413,7 @@
   min-width: 15px;
   height: 15px;
   padding: 0 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
@@ -413,13 +422,13 @@
 }
 
 .zw-mut.lu,
-.mut.lu { background: rgba(47, 125, 91, .16); color: #2F7D5B; }
+.mut.lu { background: rgba(47, 125, 91, .16); color: var(--zw-lu-ink); }
 .zw-mut.quan,
-.mut.quan { background: rgba(180, 69, 60, .16); color: #B4453C; }
+.mut.quan { background: rgba(180, 69, 60, .16); color: var(--zw-quan-ink); }
 .zw-mut.ke,
-.mut.ke { background: rgba(42, 111, 176, .16); color: #2A6FB0; }
+.mut.ke { background: rgba(42, 111, 176, .16); color: var(--zw-ke-ink); }
 .zw-mut.ji,
-.mut.ji { background: rgba(142, 79, 168, .18); color: #8E4FA8; }
+.mut.ji { background: rgba(142, 79, 168, .18); color: var(--zw-ji-ink); }
 
 .zw-minor,
 .zw-adj {
@@ -499,7 +508,7 @@
   gap: 1px;
   min-width: 0;
   padding: 5px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 
@@ -531,7 +540,7 @@
 .zw-center-time {
   max-width: 100%;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--surface-2);
   font-size: 11px;
   line-height: 1.5;
@@ -606,7 +615,7 @@
 
 .zw-board.is-list .zw-palace {
   border: 1px solid var(--outline);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 10px 12px;
   gap: 4px;
   min-height: 0;
@@ -645,7 +654,7 @@
 .zw-detail {
   padding: 12px 14px 14px;
   border: 1px solid var(--outline);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--surface-2);
   position: sticky;
   top: 12px;
@@ -673,7 +682,7 @@
   min-height: 30px;
   padding: 0 11px;
   border: 1px solid var(--outline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-3);
   color: var(--on-surface);
   cursor: pointer;
@@ -711,7 +720,7 @@
   align-items: center;
   gap: 3px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface-3);
   font-size: 13px;
   line-height: 1.35;
@@ -743,7 +752,7 @@
   gap: 1px;
   min-width: 0;
   padding: 5px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 

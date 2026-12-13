@@ -1,0 +1,88 @@
+/* assets/css/pages/name.css
+ * 归属页：/name/（姓名三才页）
+ * 内容：姓名表单行、五格网格、三才轴、被忽略字符提示、一生四幕运程层。
+ * 仅由 name/index.html 引入。
+ */
+
+/* 姓名三才页 /name/：表单、五格网格、三才轴 */
+.name-form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.name-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin: 10px 0 6px; }
+.name-grid { background: var(--surface-2); border: 1px solid var(--outline); border-radius: var(--radius); padding: 10px 12px; min-width: 0; }
+.name-grid .ng-label { font-size: 12px; color: var(--on-surface-variant); }
+.name-grid .ng-value { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--on-surface); }
+.name-grid .ng-wx { font-size: 13px; font-weight: 600; margin-left: 6px; color: var(--primary); }
+.name-grid .ng-raw { font-size: 11px; color: var(--on-surface-variant); }
+.name-grid .ng-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; color: var(--on-surface-variant); }
+.sancai-axis { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+.sc-node { background: var(--surface-2); border: 1px solid var(--outline); border-radius: var(--radius); padding: 8px 12px; text-align: center; min-width: 72px; }
+.sc-node .sc-label { display: block; font-size: 11px; color: var(--on-surface-variant); }
+.sc-node strong { font-size: 18px; }
+.sc-arrow { font-size: 12px; color: var(--on-surface-variant); }
+.sancai-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.sancai-lines { margin: 6px 0; padding-left: 18px; font-size: 13px; color: var(--on-surface-variant); }
+.name-conflict { margin-top: 10px; }
+.name-notes { margin: 6px 0; padding-left: 18px; }
+.name-missing-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.name-missing-field { max-width: 120px; }
+.name-method { margin: 6px 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+/* 姓名页：被忽略的非汉字字符提示 */
+.name-dropped {
+  border-left: 3px solid var(--warn);
+  background: var(--surface-2);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  margin: 0 0 14px;
+}
+
+/* ---------- 姓名页：一生四幕（运程层） ---------- */
+.life-curve {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+}
+.life-seg { fill: transparent; stroke: var(--outline); stroke-width: 1; }
+.life-seg.is-now { fill: var(--primary-soft); }
+.life-seg-name { font-size: 13px; font-weight: 600; fill: var(--on-surface); }
+.life-seg-age { font-size: 11px; fill: var(--on-surface-variant); }
+.life-zero { stroke: var(--outline); stroke-width: 1; stroke-dasharray: 4 4; }
+.life-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.life-dot { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; }
+.life-dot.is-now { fill: var(--primary); }
+.life-now-line { stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .8; }
+.life-now-text { font-size: 11px; font-weight: 600; fill: var(--primary); }
+.life-legend { margin: 0 0 12px; }
+
+.life-act {
+  background: var(--surface-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 0 0 10px;
+}
+.life-act[data-act="bear"] { border-color: var(--primary); }
+.la-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.la-idx {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 12px; font-weight: 700;
+}
+.la-name { font-size: 15px; }
+.la-age { font-size: 12px; color: var(--on-surface-variant); }
+.la-now { background: var(--primary); color: var(--surface); }
+.la-grid { font-size: 13px; margin: 4px 0; color: var(--on-surface-variant); }
+.la-grid .badge { margin-left: 4px; }
+.la-bg { opacity: .85; }
+.la-link { margin-top: 6px; }
+.life-h4 { font-size: 14px; margin: 18px 0 8px; color: var(--on-surface); }
+.life-now-note { margin-top: 10px; }
+
+@media (max-width: 520px) {
+  .life-act { padding: 10px 12px; }
+  .la-name { font-size: 14px; }
+  .life-curve { margin-top: 6px; }
+}

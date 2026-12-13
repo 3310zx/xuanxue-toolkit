@@ -23,7 +23,7 @@
   line-height: 1.5;
   color: var(--primary);
   background: var(--primary-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 2px 8px;
   white-space: nowrap;
 }
@@ -121,7 +121,7 @@
   font-size: 11px;
   color: var(--on-surface-variant);
   background: var(--surface-3);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   padding: 2px 8px;
   white-space: nowrap;
 }
@@ -195,7 +195,7 @@
   padding: 11px 13px;
   background: var(--surface-3);
   border: 1px solid var(--outline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 .hm-trust-item strong {
   display: block;

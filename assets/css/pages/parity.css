@@ -1,0 +1,40 @@
+/* assets/css/pages/parity.css
+ * 归属页：/auspicious-date/year-end-2026/（口径校验结果页）
+ * 内容：校验对照表、锚点行、通过/未通过标记。
+ * 仅由该页引入。
+ */
+
+/* ---------- 口径校验页表格 ---------- */
+.parity {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 8px;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.parity th, .parity td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--outline);
+  text-align: left;
+  vertical-align: top;
+}
+.parity thead th {
+  background: var(--surface-2);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.parity tbody th { font-weight: 500; }
+.parity tr.anchor { background: var(--primary-soft); }
+.parity tr:last-child td, .parity tr:last-child th { border-bottom: 0; }
+.pass { color: var(--wx-wood); font-weight: 600; }
+.fail { color: var(--danger); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .parity { font-size: 12px; }
+  .parity th, .parity td { padding: 6px 6px; }
+}
+

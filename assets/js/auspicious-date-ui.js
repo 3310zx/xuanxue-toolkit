@@ -752,6 +752,9 @@
 
   // 结论先行：只有引擎给出有效数值分值时，才取「本次排列第 1 位」做首屏概览；
   // 分值缺失（规则不足、字段未返回）一律不挑首位，避免把「无分值」读成「最优」。
+  // 长区间结果默认展开条数；超出部分收进 <details>，用户主动展开
+  var VISIBLE_DAY_LIMIT = 10;
+
   function pickTopInfo(days) {
     if (!Array.isArray(days) || !days.length) {
       return null;
@@ -1097,10 +1100,31 @@
       parts.push('<div class="ad-block is-insufficient" data-testid="empty-result"><p class="ad-block-title">区间内没有可参与排列的日期</p>' +
         '<p>所有日期都被当前规则排除，或区间内没有可用结果；这不代表这些日期「凶」，只是本次自建口径下没有可展示的候选。</p></div>');
     } else {
-      var highlightTop = days.length > 1 && pickTopDay(days) !== null;
-      parts.push('<ul class="ad-days" data-testid="day-list">' + days.map(function (d, index) {
+      var topInfo = pickTopInfo(days);
+      var highlightTop = days.length > 1 && topInfo !== null;
+      // 长区间默认只铺前 VISIBLE_DAY_LIMIT 张卡，其余收进原生 <details>，避免一次排出上百张卡
+      var headDays = days.slice(0, VISIBLE_DAY_LIMIT);
+      var restDays = days.slice(VISIBLE_DAY_LIMIT);
+      parts.push('<ul class="ad-days" data-testid="day-list">' + headDays.map(function (d, index) {
         return renderDayCard(d, { top: highlightTop && index === 0, total: days.length });
       }).join('') + '</ul>');
+      if (restDays.length) {
+        var hiddenTies = topInfo ? topInfo.ties.filter(function (t) {
+          return restDays.indexOf(t) !== -1;
+        }).length : 0;
+        var moreLabel = '其余 ' + restDays.length + ' 条结果' +
+          (hiddenTies ? '（含并列第 1 位的另外 ' + hiddenTies + ' 天）' : '');
+        // 展开后同一位置显示「收起」，纯 CSS 按 [open] 切换，不引入状态脚本
+        parts.push('<details class="ad-detail ad-more" data-testid="day-list-more">' +
+          '<summary>' +
+          '<span class="ad-more-text-closed">展开' + moreLabel + '</span>' +
+          '<span class="ad-more-text-open">收起' + moreLabel + '</span>' +
+          '</summary>' +
+          '<div class="ad-detail-body"><ul class="ad-days" data-testid="day-list-rest">' +
+          restDays.map(function (d) {
+            return renderDayCard(d, { total: days.length });
+          }).join('') + '</ul></div></details>');
+      }
     }
 
     if (rejected.length) {

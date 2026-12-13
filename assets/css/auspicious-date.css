@@ -664,6 +664,52 @@
 .ad-legend .is-caution .ad-legend-key { color: var(--ad-caution); }
 .ad-legend .is-warning .ad-legend-key { color: var(--danger); }
 
+/* ---------- 长区间：其余结果折叠为通栏展开条 ---------- */
+/* 放在 .ad-detail 之前，需用同/更高特异性覆盖其后出现的 .ad-detail > summary 规则 */
+.ad-detail.ad-more {
+  margin-top: 14px;
+  border-top: 0;
+  padding-top: 0;
+}
+.ad-detail.ad-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--ad-accent-text) 38%, var(--outline));
+  border-radius: 12px;
+  background: var(--ad-hero-bg);
+  color: var(--ad-accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+  list-style: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ad-detail.ad-more > summary::-webkit-details-marker { display: none; }
+.ad-detail.ad-more > summary::marker { content: ''; }
+.ad-detail.ad-more > summary::before {
+  content: '\25BE';
+  font-size: 11px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.ad-detail.ad-more[open] > summary::before { transform: rotate(180deg); }
+.ad-detail.ad-more > summary:hover {
+  border-color: var(--ad-accent-text);
+  background: color-mix(in srgb, var(--ad-accent-text) 8%, var(--ad-hero-bg));
+}
+.ad-detail.ad-more > summary:focus-visible {
+  outline: 2px solid var(--ad-accent-text);
+  outline-offset: 2px;
+}
+.ad-detail.ad-more > .ad-detail-body { margin-top: 14px; }
+.ad-detail.ad-more .ad-more-text-open { display: none; }
+.ad-detail.ad-more[open] .ad-more-text-closed { display: none; }
+.ad-detail.ad-more[open] .ad-more-text-open { display: inline; }
+
 /* ---------- 逐日详情折叠（不含 advisory） ---------- */
 .ad-detail { margin-top: 10px; border-top: 1px dashed var(--outline); padding-top: 8px; }
 .ad-detail > summary {
@@ -722,6 +768,7 @@
 }
 
 @media (max-width: 560px) {
+  .ad-detail.ad-more > summary { padding: 11px 12px; font-size: 13px; }
   .ad-step { padding: 10px 12px; }
   .ad-form .actions { display: grid; grid-template-columns: 1fr; }
   .ad-form .actions .btn { width: 100%; }

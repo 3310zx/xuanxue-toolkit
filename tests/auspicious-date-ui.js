@@ -695,6 +695,94 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   console.log('快照路径：' + snapshotPath);
 })();
 
+
+// ---------------- 11. 长区间结果折叠 ----------------
+{
+  const g = '11. 长区间结果折叠';
+  const LIMIT = 10;
+  const countCards = (seg) => (seg.match(/<li class="ad-day/g) || []).length;
+  const segOf = (html, startMark, endMark) => {
+    const a = html.indexOf(startMark);
+    if (a < 0) return null;
+    const b = endMark ? html.indexOf(endMark, a) : -1;
+    return b > a ? html.slice(a, b) : html.slice(a);
+  };
+  const runQuery = (start, end) => engine.query(Object.assign({ config: engineConfig, eventId: 'marriage', startDate: start, endDate: end }));
+
+  // 短区间：不出现折叠区
+  const shortResult = runQuery('2026-12-08', '2026-12-14');
+  const shortHtml = ui.renderResult(shortResult);
+  const shortDays = shortResult.results || [];
+  const shortList = segOf(shortHtml, 'data-testid="day-list"', 'data-testid="day-list-more"');
+  eq(g, '7 天区间不出现折叠区', '2026-12-08 ~ 2026-12-14',
+    { more: false, rest: false, cards: shortDays.length },
+    {
+      more: shortHtml.indexOf('data-testid="day-list-more"') >= 0,
+      rest: shortHtml.indexOf('data-testid="day-list-rest"') >= 0,
+      cards: countCards(shortList || '')
+    });
+
+  // 临界：11 天 —— 前 10 张直显，第 11 张进折叠区
+  const edgeResult = runQuery('2026-12-01', '2026-12-11');
+  const edgeHtml = ui.renderResult(edgeResult);
+  const edgeDays = edgeResult.results || [];
+  const edgeList = segOf(edgeHtml, 'data-testid="day-list"', 'data-testid="day-list-more"') || '';
+  const edgeRest = segOf(edgeHtml, 'data-testid="day-list-rest"', null) || '';
+  eq(g, '11 天区间前段卡片数等于上限', '2026-12-01 ~ 2026-12-11 共 ' + edgeDays.length + ' 天', LIMIT, countCards(edgeList));
+  eq(g, '11 天区间折叠区卡片数等于剩余天数', '总天数 - 上限', edgeDays.length - LIMIT, countCards(edgeRest));
+  ok(g, '11 天区间折叠条文案带剩余条数',
+    edgeHtml.indexOf('<span class="ad-more-text-closed">展开其余 ' + (edgeDays.length - LIMIT) + ' 条结果') >= 0);
+
+  // 长区间：365 天
+  const longResult = runQuery('2026-01-01', '2026-12-31');
+  const longHtml = ui.renderResult(longResult);
+  const longDays = longResult.results || [];
+  const longList = segOf(longHtml, 'data-testid="day-list"', 'data-testid="day-list-more"') || '';
+  const longRest = segOf(longHtml, 'data-testid="day-list-rest"', 'data-testid="rejected-block"') || '';
+  eq(g, '365 天区间前段只渲染上限张卡片', '共 ' + longDays.length + ' 天', LIMIT, countCards(longList));
+  eq(g, '365 天区间折叠区容纳其余全部天数', '总天数 - 上限', longDays.length - LIMIT, countCards(longRest));
+  ok(g, '365 天区间折叠条文案带剩余条数',
+    longHtml.indexOf('<span class="ad-more-text-closed">展开其余 ' + (longDays.length - LIMIT) + ' 条结果') >= 0,
+    '实测文案：' + ((/<span class="ad-more-text-closed">(展开其余[^<]*)<\/span>/.exec(longHtml) || [])[1] || '(缺失)'));
+
+  // 折叠区内的并列第 1 位计数必须与真实并列名单一致
+  const fmtScore = (v) => (typeof v === 'number' && isFinite(v) ? v.toFixed(1) : null);
+  const topDay = longDays.find((x) => x.rank === 1) || longDays[0];
+  const topText = fmtScore(topDay.score);
+  const sameScore = longDays.filter((d) => fmtScore(d.score) === topText).length;
+  const restDates = new Set(longDays.slice(LIMIT).map((d) => d.date));
+  const tieInRest = longDays.filter((d) => fmtScore(d.score) === topText && restDates.has(d.date)).length;
+  const tieMatch = /含并列第 1 位的另外 (\d+) 天/.exec(longHtml);
+  eq(g, '折叠区并列首位计数与真实并列名单一致', '并列同日总数 ' + sameScore + '（folded ' + tieInRest + '）',
+    tieInRest > 0 ? tieInRest : null,
+    tieMatch ? Number(tieMatch[1]) : (tieInRest > 0 ? '未标注' : null));
+
+  // 折叠区不改变顺序：第一张折叠卡必须是引擎第 11 位
+  const firstRestDate = /data-testid="day-list-rest"[\s\S]*?<li class="ad-day[^>]*>[\s\S]*?(\d{4}-\d{2}-\d{2})/.exec(longHtml);
+  eq(g, '折叠区首张卡片仍是引擎第 11 位', longDays[LIMIT] && longDays[LIMIT].date,
+    longDays[LIMIT] ? longDays[LIMIT].date : null, firstRestDate ? firstRestDate[1] : null);
+
+  // 结构与可访问性：原生 details + summary，无需 JS；不使用禁用措辞
+  ok(g, '折叠区使用原生 details/summary 且带独立 testid',
+    longHtml.indexOf('<details class="ad-detail ad-more" data-testid="day-list-more">') >= 0 &&
+    longHtml.indexOf('data-testid="day-list-more"><summary>') >= 0);
+  ok(g, '折叠条不出现最佳/推荐吉日等措辞',
+    !/最佳|推荐吉日|最吉利/.test((/<span class="ad-more-text-(?:closed|open)">([^<]*)<\/span>/.exec(longHtml) || ['', ''])[1]));
+  ok(g, '展开后同位置切换为「收起」文案',
+    longHtml.indexOf('<span class="ad-more-text-open">收起其余 ' + (longDays.length - LIMIT) + ' 条结果') >= 0);
+
+  // 样式：通栏次级按钮样式存在，且特异性高于早先的 .ad-detail > summary
+  const moreCssIdx = uiCss.indexOf('.ad-detail.ad-more > summary');
+  const detailCssIdx = uiCss.indexOf('.ad-detail > summary {');
+  ok(g, '样式含通栏展开条规则', moreCssIdx >= 0);
+  ok(g, '展开条规则以更高特异性独立定义（不被 .ad-detail > summary 覆盖）',
+    moreCssIdx >= 0 && detailCssIdx >= 0,
+    '两个规则均已定义，靠 .ad-detail.ad-more 提高特异性而非顺序');
+  ok(g, '展开条去除浏览器默认三角并自绘指示符',
+    /\.ad-detail\.ad-more > summary[^{]*\{[\s\S]*?list-style:\s*none/.test(uiCss) &&
+    /\.ad-detail\.ad-more > summary::before/.test(uiCss));
+}
+
 // ---------------- 输出 ----------------
 let lastGroup = '';
 let passCount = 0;

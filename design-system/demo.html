@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>玄学工具包 · 统一设计语言 · 设计系统参考</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="topbar-brand">玄学小工具包 · 统一设计语言</span>
+  <div class="row row--tight">
+    <div class="segmented" role="group" aria-label="主题切换">
+      <button type="button" data-theme-set="light" aria-pressed="false">浅色</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">暗色</button>
+      <button type="button" data-theme-set="system" aria-pressed="true">跟随系统</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="eyebrow">Design Tokens · Components · Density</p>
+  <h1 class="h1">一套设计语言，覆盖全站 19 个页面</h1>
+  <p class="lead">基准取自 <code>base.css</code> 的 Warm Editorial：暖白纸感底色、低饱和紫作主色、克制阴影。所有取值收敛到 token 层，页面 CSS 只引用变量。1–8 章是视觉契约，9–15 章是密度档（紧凑页面优化），16 章是落地顺序。</p>
+
+  <div class="row row--tight">
+    <span class="chip chip--primary">零硬编码色</span>
+    <span class="chip chip--outline">4 档圆角</span>
+    <span class="chip chip--outline">7 档字号</span>
+    <span class="chip chip--outline">暗色单点切换</span>
+    <span class="chip chip--outline">局部密度档</span>
+  </div>
+
+  <div class="row row--tight" style="margin-top: var(--space-4)">
+    <a class="chip chip--outline" href="#s1">1 配色</a>
+    <a class="chip chip--outline" href="#s2">2 刻度</a>
+    <a class="chip chip--outline" href="#s3">3 按钮</a>
+    <a class="chip chip--outline" href="#s4">4 卡片</a>
+    <a class="chip chip--outline" href="#s5">5 表单</a>
+    <a class="chip chip--outline" href="#s6">6 标签表格</a>
+    <a class="chip chip--outline" href="#s7">7 折叠提示</a>
+    <a class="chip chip--outline" href="#s8">8 结果区</a>
+    <a class="chip chip--primary" href="#s9">9 密度档</a>
+    <a class="chip chip--outline" href="#s13">13 实时切换</a>
+    <a class="chip chip--outline" href="#s16">16 落地</a>
+  </div>
+
+  <!-- ================= 1. 配色 ================= -->
+  <section class="section" id="s1">
+    <div class="section-head">
+      <h2 class="h2">1. 配色方案</h2>
+      <p class="note">色块为当前主题实时取值，右侧标注「浅色值 → 暗色值」。切换顶栏主题可即时验证两态可用性。</p>
+    </div>
+
+    <h3 class="h3">1.1 底色与文字（三层结构）</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-chip" style="background: var(--surface)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--surface</span><span class="swatch-val">#FBF8F2 → #14120F</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--surface-2)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--surface-2</span><span class="swatch-val">#F3EEE4 → #1D1A16</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--surface-3)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--surface-3</span><span class="swatch-val">#EBE5D8 → #262220</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--on-surface)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--on-surface</span><span class="swatch-val">#2A2520 → #EDE7DC</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--on-surface-variant)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--on-surface-variant</span><span class="swatch-val">#6B6259 → #A79E92</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--outline)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--outline</span><span class="swatch-val">#DED5C6 → #33302A</span></div></div>
+    </div>
+
+    <h3 class="h3" style="margin-top: var(--space-5)">1.2 主色与语义状态</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-chip" style="background: var(--primary)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--primary</span><span class="swatch-val">#6B4E9B → #B9A0E6</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--primary-soft)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--primary-soft</span><span class="swatch-val">#EDE6F7 → #2A2337</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--ok)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--ok</span><span class="swatch-val">#2E7D46 → #7BD98B</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--warn)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--warn</span><span class="swatch-val">#7A5600 → #E3B84A</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--danger)"></div>
+        <div class="swatch-meta"><span class="swatch-name">--danger</span><span class="swatch-val">#A33A2E → #E08072</span></div></div>
+    </div>
+
+    <h3 class="h3" style="margin-top: var(--space-5)">1.3 五行语义色（只作用于文字，不做色块底）</h3>
+    <div class="row">
+      <span class="wx-tag wx-tag--wood">木 · --wx-wood</span>
+      <span class="wx-tag wx-tag--fire">火 · --wx-fire</span>
+      <span class="wx-tag wx-tag--earth">土 · --wx-earth</span>
+      <span class="wx-tag wx-tag--metal">金 · --wx-metal</span>
+      <span class="wx-tag wx-tag--water">水 · --wx-water</span>
+    </div>
+    <div class="swatch-grid" style="margin-top: var(--space-3)">
+      <div class="swatch"><div class="swatch-chip" style="background: var(--wx-wood)"></div>
+        <div class="swatch-meta"><span class="swatch-name">木</span><span class="swatch-val">#2E7D46 → #7BD98B</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--wx-fire)"></div>
+        <div class="swatch-meta"><span class="swatch-name">火</span><span class="swatch-val">#C0392B → #FF7A6B</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--wx-earth)"></div>
+        <div class="swatch-meta"><span class="swatch-name">土</span><span class="swatch-val">#A67C00 → #E3B84A</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--wx-metal)"></div>
+        <div class="swatch-meta"><span class="swatch-name">金</span><span class="swatch-val">#5F6B7A → #C3CBD6</span></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background: var(--wx-water)"></div>
+        <div class="swatch-meta"><span class="swatch-name">水</span><span class="swatch-val">#1F4E79 → #6BB6EE</span></div></div>
+    </div>
+
+    <div class="alert alert--info" style="margin-top: var(--space-5)">
+      <div>
+        <span class="alert-title">配色使用规则</span>
+        主色只承担操作、焦点与强调，不做大面积底色；三层 surface 分工固定 —— 页面用 1、卡片内嵌用 2、凹陷或选中用 3；五行色仅染色干支与属性文字，避免整块色面干扰判读；语义色只表达状态，不做装饰；暗色全部由 token 单点切换，页面 CSS 不写 <code>data-theme</code> 覆盖块。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 刻度 ================= -->
+  <section class="section" id="s2">
+    <div class="section-head">
+      <h2 class="h2">2. 刻度</h2>
+      <p class="note">现状是全站 12 种圆角取值、每文件 8–15 种字号。收敛后固定为下列档位，页面 CSS 不得出现档外数值。</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3 class="h3">间距 --space-1 … --space-7</h3>
+        <div class="scale-item"><span class="scale-key">--space-1</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:4px"></i></span><span class="scale-val">4px</span></div>
+        <div class="scale-item"><span class="scale-key">--space-2</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:8px"></i></span><span class="scale-val">8px</span></div>
+        <div class="scale-item"><span class="scale-key">--space-3</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:12px"></i></span><span class="scale-val">12px</span></div>
+        <div class="scale-item"><span class="scale-key">--space-4</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:16px"></i></span><span class="scale-val">16px</span></div>
+        <div class="scale-item"><span class="scale-key">--space-5</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:24px"></i></span><span class="scale-val">24px</span></div>
+        <div class="scale-item"><span class="scale-key">--space-6</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:32px"></i></span><span class="scale-val">32px</span></div>
+        <div class="scale-item"><span class="scale-key">--space-7</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:48px"></i></span><span class="scale-val">48px</span></div>
+      </div>
+
+      <div>
+        <h3 class="h3">圆角 --radius-sm / md / lg / pill</h3>
+        <div class="scale-item"><span class="scale-key">--radius-sm</span><span class="scale-demo"><i style="display:block;height:28px;background:var(--surface-3);border:1px solid var(--outline);border-radius:8px"></i></span><span class="scale-val">8px</span></div>
+        <div class="scale-item"><span class="scale-key">--radius-md</span><span class="scale-demo"><i style="display:block;height:28px;background:var(--surface-3);border:1px solid var(--outline);border-radius:12px"></i></span><span class="scale-val">12px</span></div>
+        <div class="scale-item"><span class="scale-key">--radius-lg</span><span class="scale-demo"><i style="display:block;height:28px;background:var(--surface-3);border:1px solid var(--outline);border-radius:16px"></i></span><span class="scale-val">16px</span></div>
+        <div class="scale-item"><span class="scale-key">--radius-pill</span><span class="scale-demo"><i style="display:block;height:28px;background:var(--surface-3);border:1px solid var(--outline);border-radius:999px"></i></span><span class="scale-val">999px</span></div>
+
+        <h3 class="h3" style="margin-top: var(--space-5)">阴影 --shadow-1 / --shadow-2</h3>
+        <div class="row">
+          <div style="padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-1);font-size:var(--text-xs)">shadow-1</div>
+          <div style="padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-2);font-size:var(--text-xs)">shadow-2</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="h3" style="margin-top: var(--space-5)">字号 --text-xs … --text-3xl</h3>
+    <div class="prose">
+      <div class="scale-item"><span class="scale-key">--text-3xl</span><span class="scale-demo" style="font-size:var(--text-3xl);line-height:1.2">三十二号 · 超大标题</span><span class="scale-val">32px</span></div>
+      <div class="scale-item"><span class="scale-key">--text-2xl</span><span class="scale-demo" style="font-size:var(--text-2xl);line-height:1.2">二十六号 · 页面主标题</span><span class="scale-val">26px</span></div>
+      <div class="scale-item"><span class="scale-key">--text-xl</span><span class="scale-demo" style="font-size:var(--text-xl)">二十号 · 区块标题</span><span class="scale-val">20px</span></div>
+      <div class="scale-item"><span class="scale-key">--text-lg</span><span class="scale-demo" style="font-size:var(--text-lg)">十七号 · 卡片标题 / 导语</span><span class="scale-val">17px</span></div>
+      <div class="scale-item"><span class="scale-key">--text-base</span><span class="scale-demo" style="font-size:var(--text-base)">十五号 · 正文（全站默认）</span><span class="scale-val">15px</span></div>
+      <div class="scale-item"><span class="scale-key">--text-sm</span><span class="scale-demo" style="font-size:var(--text-sm)">十三号 · 次级说明 / 表格</span><span class="scale-val">13px</span></div>
+      <div class="scale-item"><span class="scale-key">--text-xs</span><span class="scale-demo" style="font-size:var(--text-xs)">十二号 · 标签 / 脚注</span><span class="scale-val">12px</span></div>
+    </div>
+
+    <h3 class="h3" style="margin-top: var(--space-5)">密度基线 --card-pad / --row-h / --control-h</h3>
+    <p class="note" style="margin-bottom: var(--space-2)">v2 新增。组件规则里不再写死内边距与控件高度，改为引用这三个变量，紧凑档才能只靠改变量生效。详见第 9 章。</p>
+    <div class="scale-item"><span class="scale-key">--card-pad</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:24px"></i></span><span class="scale-val">24px</span></div>
+    <div class="scale-item"><span class="scale-key">--row-h</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:44px"></i></span><span class="scale-val">44px</span></div>
+    <div class="scale-item"><span class="scale-key">--control-h</span><span class="scale-demo"><i style="display:block;height:8px;background:var(--primary);width:40px"></i></span><span class="scale-val">40px</span></div>
+  </section>
+
+  <!-- ================= 3. 按钮 ================= -->
+  <section class="section" id="s3">
+    <div class="section-head">
+      <h2 class="h2">3. 按钮</h2>
+      <p class="note">一个 <code>.btn</code> 基类 + 四个语义变体 + 三个尺寸，替换现有各页自己写的按钮样式。尺寸引用 <code>--control-h</code>，因此紧凑档内自动降高。</p>
+    </div>
+
+    <div class="row">
+      <button class="btn btn--primary" type="button">主要操作</button>
+      <button class="btn btn--secondary" type="button">次要操作</button>
+      <button class="btn btn--ghost" type="button">轻量操作</button>
+      <button class="btn btn--danger" type="button">危险操作</button>
+      <button class="btn btn--primary btn--pill" type="button">胶囊按钮</button>
+      <button class="btn btn--secondary" type="button" disabled>禁用态</button>
+    </div>
+    <div class="row" style="margin-top: var(--space-3)">
+      <button class="btn btn--primary btn--sm" type="button">小号</button>
+      <button class="btn btn--primary" type="button">默认</button>
+      <button class="btn btn--primary btn--lg" type="button">大号</button>
+    </div>
+  </section>
+
+  <!-- ================= 4. 卡片 ================= -->
+  <section class="section" id="s4">
+    <div class="section-head">
+      <h2 class="h2">4. 卡片</h2>
+      <p class="note">现状有 <code>.card</code> <code>.cta-card</code> <code>.palm-card</code> <code>.rule-card</code> <code>.ad-panel-block</code> <code>.hm-rules-box</code> 六个互不复用的类。统一为 <code>.card</code> + 修饰符。</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card card--raised">
+        <div class="card-head">
+          <h3 class="card-title">默认卡片（raised）</h3>
+          <span class="chip chip--primary">主视觉</span>
+        </div>
+        <p class="card-body">页面首个内容块使用。带 shadow-2，靠阴影而不是边框区分层级，适配暗色。</p>
+        <div class="card-foot">
+          <button class="btn btn--ghost btn--sm" type="button">细节</button>
+          <button class="btn btn--primary btn--sm" type="button">开始</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 class="card-title">普通卡片</h3>
+        <p class="card-body">列表中的同级内容，1px outline、无阴影。悬停只改边框色，不做位移。</p>
+      </article>
+
+      <article class="card card--flat">
+        <h3 class="card-title">扁平卡片（flat）</h3>
+        <p class="card-body">内嵌在页面段落中的说明块，surface-2 底色，无边框无阴影，降低视觉层级。</p>
+      </article>
+
+      <article class="card card--accent">
+        <h3 class="card-title">强调卡片（accent）</h3>
+        <p class="card-body">结果区首位、关键结论。primary-soft 底色，用于择日首位结果这类需要一眼看到的场景。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 5. 表单 ================= -->
+  <section class="section" id="s5">
+    <div class="section-head">
+      <h2 class="h2">5. 表单</h2>
+      <p class="note">统一 <code>--control-h</code> 控件高度（默认 40px）、12px 圆角、聚焦时 primary 描边 + 3px 柔光环。所有页面共用同一套。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label class="field-label" for="d-name">出生日期</label>
+        <input class="input" id="d-name" type="date" value="1990-05-12">
+        <span class="field-hint">仅在本机浏览器内计算，不上传、不保存。</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="d-city">出生地</label>
+        <select class="select" id="d-city">
+          <option>北京（116.41°E）</option>
+          <option>上海（121.47°E）</option>
+          <option>广州（113.27°E）</option>
+        </select>
+        <span class="field-hint">用于真太阳时经度修正。</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="d-bad">错误态</label>
+        <input class="input input--error" id="d-bad" type="text" value="abc">
+        <span class="field-error">只能输入汉字</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="d-area">补充说明</label>
+        <textarea class="textarea" id="d-area" placeholder="可选，最多 200 字"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="field-label">权重档位（分段控件）</span>
+        <div class="segmented" role="group" aria-label="权重档位">
+          <button type="button" aria-pressed="true">默认（均衡）</button>
+          <button type="button" aria-pressed="false">保守（重禁忌）</button>
+        </div>
+        <span class="field-hint">替换择日页与其他页各自实现的 pill 组。</span>
+      </div>
+
+      <div class="field">
+        <span class="field-label">选项</span>
+        <label class="check"><input type="checkbox" checked> 开启真太阳时矫正</label>
+        <label class="check"><input type="checkbox"> 折叠长篇说明</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. 标签 / 表格 ================= -->
+  <section class="section" id="s6">
+    <div class="section-head">
+      <h2 class="h2">6. 标签与表格</h2>
+    </div>
+
+    <div class="row" style="margin-bottom: var(--space-4)">
+      <span class="chip">默认</span>
+      <span class="chip chip--outline">描边</span>
+      <span class="chip chip--primary">primary</span>
+      <span class="chip chip--ok">已核验</span>
+      <span class="chip chip--warn">待核验</span>
+      <span class="chip chip--danger">不可追溯</span>
+    </div>
+
+    <div class="card" style="padding: var(--space-2) var(--space-3)">
+      <table class="table">
+        <thead>
+          <tr><th>规则</th><th>覆盖度</th><th>来源状态</th><th class="mono">权重</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>嫁娶 · 周堂值日</td><td><span class="chip chip--warn">partial</span></td><td><span class="chip chip--outline">待核验</span></td><td class="mono">1.0</td></tr>
+          <tr><td>入宅 · 月破日</td><td><span class="chip chip--warn">partial</span></td><td><span class="chip chip--outline">待核验</span></td><td class="mono">1.2</td></tr>
+          <tr><td>装修 · 动土</td><td><span class="chip chip--danger">none</span></td><td><span class="chip chip--outline">待核验</span></td><td class="mono">0.8</td></tr>
+          <tr><td>周末现代筛选</td><td><span class="chip chip--warn">partial</span></td><td><span class="chip chip--danger">不可追溯</span></td><td class="mono">0.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: var(--space-2)">表格行悬停只做 surface-2 底，不改变文字色；数字列使用 tabular-nums 对齐。行数多时改用第 10 章的紧凑表格。</p>
+  </section>
+
+  <!-- ================= 7. 折叠 / 提示 ================= -->
+  <section class="section" id="s7">
+    <div class="section-head">
+      <h2 class="h2">7. 折叠与提示</h2>
+      <p class="note">L1 / L2 / L3 折叠、结果区「展开其余 N 条」、口径说明统一用同一套 <code>.disclosure</code>，展开态纯 CSS 切换文案。</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <details class="disclosure" open>
+          <summary>L1 · 必填条件</summary>
+          <div class="disclosure-body">事项类型、开始日期、结束日期。</div>
+        </details>
+        <details class="disclosure">
+          <summary>L2 · 可选条件（权重档 / 个人条件）</summary>
+          <div class="disclosure-body">权重档位与出生信息，不填也能查。</div>
+        </details>
+        <details class="disclosure">
+          <summary>L3 · 预留条件（2 项暂不可用）</summary>
+          <div class="disclosure-body">出生时辰、出生地·真太阳时。缺可核验规则来源前不开放，避免自造权威。</div>
+        </details>
+      </div>
+
+      <div class="stack">
+        <div class="alert alert--info">
+          <div><span class="alert-title">说明</span>结果按当前规则命中情况排列，不代表客观吉日排名。</div>
+        </div>
+        <div class="alert alert--warn">
+          <div><span class="alert-title">注意</span>该事项规则覆盖度为 partial，仅部分规则可判定。</div>
+        </div>
+        <div class="alert alert--danger">
+          <div><span class="alert-title">缺失</span>未提供出生时辰，时支维度未参与计算。</div>
+        </div>
+        <div class="alert">
+          <div><span class="alert-title">中性提示</span>古籍原文尚未核对，暂不出示摘句。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. 结果区 ================= -->
+  <section class="section" id="s8">
+    <div class="section-head">
+      <h2 class="h2">8. 结果区构件</h2>
+      <p class="note">分值条、首位主视觉、日卡网格 —— 择日页、八字页、姓名页共用同一实现。</p>
+    </div>
+
+    <div class="card card--raised">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:4px">2026-12-20 · 嫁娶</p>
+          <h3 class="card-title" style="font-size: var(--text-xl)">首位结果 87.5 分</h3>
+        </div>
+        <span class="chip chip--primary">已应用：默认（均衡）</span>
+      </div>
+
+      <div class="stack" style="gap: var(--space-2); margin: var(--space-4) 0">
+        <div class="meter"><i style="width: 87.5%"></i></div>
+        <div class="row" style="justify-content: space-between">
+          <span class="note">基线 50 为中性起点，不代表吉凶刻度</span>
+          <span class="note" style="font-variant-numeric: tabular-nums">87.5 / 100</span>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card day-card--hero"><span>12-20</span><strong>87.5</strong><span>嫁娶 · 纳采</span></div>
+        <div class="day-card"><span>12-22</span><strong>84.0</strong><span>嫁娶</span></div>
+        <div class="day-card"><span>12-26</span><strong>82.5</strong><span>嫁娶</span></div>
+        <div class="day-card"><span>12-27</span><strong>81.0</strong><span>嫁娶 · 移徙</span></div>
+        <div class="day-card"><span>12-29</span><strong>79.5</strong><span>嫁娶</span></div>
+        <div class="day-card"><span>12-31</span><strong>77.0</strong><span>嫁娶</span></div>
+      </div>
+
+      <details class="disclosure" style="margin-top: var(--space-4)">
+        <summary>展开其余 355 条结果（含并列第 1 位的另外 15 天）</summary>
+        <div class="disclosure-body">长区间结果默认只展示前 10 条，其余进入原生 details，排序与口径不变。行数多时结果区可整体挂紧凑档，见第 13 章。</div>
+      </details>
+    </div>
+
+    <div class="grid-2" style="margin-top: var(--space-4)">
+      <div class="card card--flat">
+        <p class="eyebrow">古籍引用块</p>
+        <blockquote class="quote">
+          春分后，日躔赤道，昼夜均停，故谓之春分。
+          <cite>《月令七十二候集解》· 卷中 · 待核验</cite>
+        </blockquote>
+        <p class="note" style="margin-top: var(--space-2)">citation 未核验时，标题与卷篇位置统一显示「待核验」。</p>
+      </div>
+
+      <div class="card card--flat">
+        <p class="eyebrow">干支本体</p>
+        <div class="row">
+          <span style="font-size: var(--text-2xl); font-weight: 700"><span class="wx-tag wx-tag--wood">甲</span></span>
+          <span style="font-size: var(--text-2xl); font-weight: 700"><span class="wx-tag wx-tag--fire">丙</span></span>
+          <span style="font-size: var(--text-2xl); font-weight: 700"><span class="wx-tag wx-tag--earth">戊</span></span>
+          <span style="font-size: var(--text-2xl); font-weight: 700"><span class="wx-tag wx-tag--metal">庚</span></span>
+          <span style="font-size: var(--text-2xl); font-weight: 700"><span class="wx-tag wx-tag--water">壬</span></span>
+        </div>
+        <p class="note" style="margin-top: var(--space-2)">五行色只染干支本体与属性文字，不做色块底，保证暗色下对比度稳定。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9. 密度档 ================= -->
+  <section class="section" id="s9">
+    <div class="section-head">
+      <h2 class="h2">9. 密度档取值对照</h2>
+      <p class="note">第 1–8 章解决「长得不一样」，第 9 章起解决「挤得不够用」。紧凑档不是把全站缩小，而是把密度做成一个可局部挂载的 token 作用域：给容器加 <code>.density-compact</code>，该容器内的间距、字号、控件高度、行高按另一套取值解析，容器外一切照旧。</p>
+    </div>
+    <div class="card card--flat">
+      <table class="table">
+        <thead>
+          <tr><th>Token</th><th>标准档</th><th>紧凑档</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--card-pad</code></td><td>24px</td><td>14px</td><td>卡片内边距</td></tr>
+          <tr><td><code>--row-h</code></td><td>44px</td><td>32px</td><td>表格行 / 列表行高度</td></tr>
+          <tr><td><code>--control-h</code></td><td>40px</td><td>34px</td><td>按钮、输入框</td></tr>
+          <tr><td><code>--control-h-sm</code></td><td>32px</td><td>28px</td><td>小号按钮（触屏下限）</td></tr>
+          <tr><td><code>--text-base</code></td><td>15px</td><td>14px</td><td>正文</td></tr>
+          <tr><td><code>--leading-normal</code></td><td>1.65</td><td>1.55</td><td>正文行高</td></tr>
+          <tr><td><code>--space-5</code></td><td>24px</td><td>16px</td><td>区块内间距</td></tr>
+          <tr><td><code>--space-7</code></td><td>48px</td><td>32px</td><td>区块间间距</td></tr>
+          <tr><td><code>--radius-lg</code></td><td>16px</td><td>12px</td><td>大卡片圆角</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top: var(--space-2)">只有这些变量被改，组件规则本身一行没动。下面每一组都是同一份内容、同一套 DOM 的并排对比。</p>
+  </section>
+
+  <!-- ================= 10. 紧凑表格 ================= -->
+  <section class="section" id="s10">
+    <div class="section-head">
+      <h2 class="h2">10. 口径校验页 · 长表格并排</h2>
+      <p class="note">这是全站最吃密度的页面：一张 15 行起的口径差异表。标准档一屏看不完，紧凑档能一屏扫完且不换行错位。紧凑表格去掉 hover 依赖改斑马纹，表头 sticky。</p>
+    </div>
+
+    <div class="compare-2">
+      <div>
+        <span class="compare-label">标准档</span>
+        <div class="card">
+          <div class="card-head"><h3 class="card-title">八字口径差异</h3><span class="chip">15 项</span></div>
+          <table class="table">
+            <thead><tr><th>项目</th><th>本站</th><th>常见</th></tr></thead>
+            <tbody>
+              <tr><td>年柱起算</td><td>立春</td><td>正月初一</td></tr>
+              <tr><td>月柱换月</td><td>节气</td><td>农历月</td></tr>
+              <tr><td>日柱换日</td><td>子初</td><td>子正</td></tr>
+              <tr><td>时柱时制</td><td>真太阳时</td><td>平太阳时</td></tr>
+              <tr><td>闰月处理</td><td>不置闰</td><td>按农历</td></tr>
+              <tr><td>真太阳时</td><td>经度+均时差</td><td>仅经度</td></tr>
+              <tr><td>节气精度</td><td>到分钟</td><td>到日</td></tr>
+              <tr><td>藏干取法</td><td>本气为主</td><td>三合权重</td></tr>
+              <tr><td>大运起运</td><td>精确到日</td><td>3 天 1 年</td></tr>
+              <tr><td>流年换年</td><td>立春</td><td>元旦</td></tr>
+            </tbody>
+          </table>
+          <div class="card-foot"><span class="note">一屏只看到 10 行</span></div>
+        </div>
+      </div>
+
+      <div>
+        <span class="compare-label compare-label--compact">紧凑档</span>
+        <div class="card density-compact">
+          <div class="card-head"><h3 class="card-title">八字口径差异</h3><span class="chip">15 项</span></div>
+          <div class="table-scroll">
+            <table class="table table--compact">
+              <caption>表头随滚动吸顶，斑马纹定位行</caption>
+              <thead><tr><th>项目</th><th>本站</th><th class="num">差异</th></tr></thead>
+              <tbody>
+                <tr><td>年柱起算</td><td>立春</td><td class="num">是</td></tr>
+                <tr><td>月柱换月</td><td>节气</td><td class="num">是</td></tr>
+                <tr><td>日柱换日</td><td>子初</td><td class="num">是</td></tr>
+                <tr><td>时柱时制</td><td>真太阳时</td><td class="num">是</td></tr>
+                <tr><td>闰月处理</td><td>不置闰</td><td class="num">是</td></tr>
+                <tr><td>真太阳时</td><td>经度+均时差</td><td class="num">是</td></tr>
+                <tr><td>节气精度</td><td>到分钟</td><td class="num">是</td></tr>
+                <tr><td>藏干取法</td><td>本气为主</td><td class="num">否</td></tr>
+                <tr><td>大运起运</td><td>精确到日</td><td class="num">是</td></tr>
+                <tr><td>流年换年</td><td>立春</td><td class="num">是</td></tr>
+                <tr><td>五行权重</td><td>月令加权</td><td class="num">否</td></tr>
+                <tr><td>合化条件</td><td>需月令</td><td class="num">是</td></tr>
+                <tr><td>冲合优先级</td><td>合先冲后</td><td class="num">是</td></tr>
+                <tr><td>神煞取法</td><td>日支起</td><td class="num">否</td></tr>
+                <tr><td>空亡</td><td>日柱旬空</td><td class="num">是</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-foot"><span class="note">同高度内可见 15 行</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11. 日卡网格 ================= -->
+  <section class="section" id="s11">
+    <div class="section-head">
+      <h2 class="h2">11. 择日结果 · 日卡网格并排</h2>
+      <p class="note">择日动辄列出 30 天以上，标准档一屏 6 张，紧凑档一屏 8–10 张。吉/忌不改颜色语义，只缩字号与内边距。</p>
+    </div>
+
+    <div class="compare-2">
+      <div>
+        <span class="compare-label">标准档</span>
+        <div class="day-grid">
+          <div class="day-card day-card--hero"><span class="day-date">12/18</span><span class="day-tag">上吉</span></div>
+          <div class="day-card"><span class="day-date">12/19</span><span class="day-tag">吉</span></div>
+          <div class="day-card"><span class="day-date">12/20</span><span class="day-tag">平</span></div>
+          <div class="day-card"><span class="day-date">12/21</span><span class="day-tag">忌</span></div>
+          <div class="day-card"><span class="day-date">12/22</span><span class="day-tag">吉</span></div>
+          <div class="day-card"><span class="day-date">12/23</span><span class="day-tag">平</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="compare-label compare-label--compact">紧凑档</span>
+        <div class="day-grid day-grid--dense density-compact">
+          <div class="day-card day-card--hero"><span class="day-date">12/18</span><span class="day-tag">上吉</span></div>
+          <div class="day-card"><span class="day-date">12/19</span><span class="day-tag">吉</span></div>
+          <div class="day-card"><span class="day-date">12/20</span><span class="day-tag">平</span></div>
+          <div class="day-card"><span class="day-date">12/21</span><span class="day-tag">忌</span></div>
+          <div class="day-card"><span class="day-date">12/22</span><span class="day-tag">吉</span></div>
+          <div class="day-card"><span class="day-date">12/23</span><span class="day-tag">平</span></div>
+          <div class="day-card"><span class="day-date">12/24</span><span class="day-tag">吉</span></div>
+          <div class="day-card"><span class="day-date">12/25</span><span class="day-tag">平</span></div>
+          <div class="day-card"><span class="day-date">12/26</span><span class="day-tag">忌</span></div>
+          <div class="day-card"><span class="day-date">12/27</span><span class="day-tag">吉</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 12. 列表行 ================= -->
+  <section class="section" id="s12">
+    <div class="section-head">
+      <h2 class="h2">12. 参数清单 · 列表行并排</h2>
+      <p class="note">结果页的「输入参数回显」适合列表行而不是卡片。紧凑档行高 32px，一屏能看全 8 项且不丢键值对齐。</p>
+    </div>
+
+    <div class="compare-2">
+      <div>
+        <span class="compare-label">标准档</span>
+        <div class="card">
+          <ul class="list">
+            <li class="list-row"><span class="k">公历</span><span class="v">1994-08-17 05:40</span></li>
+            <li class="list-row"><span class="k">农历</span><span class="v">甲戌年 七月十一</span></li>
+            <li class="list-row"><span class="k">四柱</span><span class="v">甲戌 壬申 乙亥 己卯</span></li>
+            <li class="list-row"><span class="k">经度</span><span class="v num">116.41</span></li>
+            <li class="list-row"><span class="k">真太阳时</span><span class="v">05:18</span></li>
+            <li class="list-row"><span class="k">起运</span><span class="v">3 岁 2 个月</span></li>
+            <li class="list-row"><span class="k">日主</span><span class="v">乙木</span></li>
+            <li class="list-row"><span class="k">空亡</span><span class="v">申酉</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <span class="compare-label compare-label--compact">紧凑档</span>
+        <div class="card density-compact">
+          <ul class="list">
+            <li class="list-row"><span class="k">公历</span><span class="v">1994-08-17 05:40</span></li>
+            <li class="list-row"><span class="k">农历</span><span class="v">甲戌年 七月十一</span></li>
+            <li class="list-row"><span class="k">四柱</span><span class="v">甲戌 壬申 乙亥 己卯</span></li>
+            <li class="list-row"><span class="k">经度</span><span class="v num">116.41</span></li>
+            <li class="list-row"><span class="k">真太阳时</span><span class="v">05:18</span></li>
+            <li class="list-row"><span class="k">起运</span><span class="v">3 岁 2 个月</span></li>
+            <li class="list-row"><span class="k">日主</span><span class="v">乙木</span></li>
+            <li class="list-row"><span class="k">空亡</span><span class="v">申酉</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 13. 整页示例 + 实时切换 ================= -->
+  <section class="section" id="s13">
+    <div class="section-head">
+      <h2 class="h2">13. 整页示例 · 实时切换密度</h2>
+      <p class="note">下面是真实的页面级组合：粘性工具条 + 统计条 + 紧凑表格 + 折叠。点右侧按钮可原地切换这块容器的密度档，看同一份 DOM 的两种表现。</p>
+    </div>
+
+    <div class="row row--tight" style="margin-bottom: var(--space-3)">
+      <div class="segmented" role="group" aria-label="密度切换">
+        <button type="button" id="btn-std" aria-pressed="true">标准</button>
+        <button type="button" id="btn-cmp" aria-pressed="false">紧凑</button>
+      </div>
+      <span class="note" id="density-hint">当前：标准档</span>
+    </div>
+
+    <div class="card" id="caliber" style="padding: 0; overflow: hidden">
+      <div class="toolbar">
+        <span class="toolbar-title">口径校验 · 八字</span>
+        <span class="chip chip--outline">v2.4</span>
+        <button class="btn btn--secondary btn--sm" type="button">导出</button>
+      </div>
+      <div style="padding: var(--space-3) var(--space-4)">
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">15</span><span class="stat-label">校验项</span></div>
+          <div class="stat"><span class="stat-num">11</span><span class="stat-label">存在差异</span></div>
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">一致</span></div>
+          <div class="stat"><span class="stat-num">2026-12-13</span><span class="stat-label">上次核对</span></div>
+        </div>
+
+        <div class="table-scroll" style="max-height: 240px; margin-bottom: var(--space-3)">
+          <table class="table table--compact">
+            <thead><tr><th>项目</th><th>本站口径</th><th>常见口径</th><th class="num">状态</th></tr></thead>
+            <tbody>
+              <tr><td>年柱起算</td><td>立春</td><td>正月初一</td><td class="num">差异</td></tr>
+              <tr><td>月柱换月</td><td>节气</td><td>农历月</td><td class="num">差异</td></tr>
+              <tr><td>日柱换日</td><td>子初</td><td>子正</td><td class="num">差异</td></tr>
+              <tr><td>时柱时制</td><td>真太阳时</td><td>平太阳时</td><td class="num">差异</td></tr>
+              <tr><td>闰月处理</td><td>不置闰</td><td>按农历置闰</td><td class="num">差异</td></tr>
+              <tr><td>藏干取法</td><td>本气为主</td><td>三合权重</td><td class="num">一致</td></tr>
+              <tr><td>五行权重</td><td>月令加权</td><td>等权</td><td class="num">一致</td></tr>
+              <tr><td>神煞取法</td><td>日支起</td><td>年支起</td><td class="num">一致</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="disclosure" open>
+          <summary>为什么本站取立春换年</summary>
+          <div class="disclosure-body prose--compact">
+            <p>干支纪年属于太阳历系统，节气是太阳视黄经的刻度，与月相无关。农历正月初一是朔望月系统的节点，两者在多数年份相差 0–30 天。若以正月初一换年，立春到春节之间出生的人年柱会与节气体系自相矛盾，月柱推算随之错位。</p>
+            <ul>
+              <li>年柱：以立春交节时刻为界，精确到分钟。</li>
+              <li>月柱：以十二节（非中气）交节时刻换月。</li>
+              <li>边界样本：出生时刻落在交节前后 1 小时内，结果页标注「临界」提示。</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="alert alert--info" style="margin-top: var(--space-3)">
+          <strong>紧凑档不改语义色。</strong>差异项仍用 warn/danger 标记，只是行高与内边距变小，扫读时不会误判严重程度。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 14. 长文紧凑 ================= -->
+  <section class="section" id="s14">
+    <div class="section-head">
+      <h2 class="h2">14. 长文正文 · 只压段间距</h2>
+      <p class="note">topics 系列是纯长文页，紧凑档不缩行高到 1.5 以下，只压段间距和标题上边距，行宽仍守 <code>--measure</code>（68ch）。</p>
+    </div>
+    <div class="card">
+      <div class="prose--compact">
+        <h3>五行不是五种物质</h3>
+        <p>五行在先秦语境里指五种运动趋势，不是五种材料。木是生发与舒展，火是升腾与亢奋，土是承载与转化，金是收敛与肃杀，水是下行与闭藏。把它当材料清单读，会推出「金克木所以刀砍树」这类无效结论。</p>
+        <p>判断五行强弱时，月令权重最高，其次是通根与透干，再次是数量的简单相加。一个得令的单一五行，通常强过三个失令的同名五行。</p>
+        <ul>
+          <li>得令：生于当令之月。</li>
+          <li>得地：地支有本气根。</li>
+          <li>得势：天干有同类帮扶。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 15. 紧凑规则 ================= -->
+  <section class="section" id="s15">
+    <div class="section-head">
+      <h2 class="h2">15. 紧凑档使用规则</h2>
+      <p class="note">紧凑是分层压缩，不是全站缩小。下表是允许与禁止的边界，写进 lint 或 review 清单。</p>
+    </div>
+    <div class="grid-2">
+      <div class="card card--accent">
+        <div class="card-head"><h3 class="card-title">可以压</h3><span class="chip chip--ok">允许</span></div>
+        <ul class="list">
+          <li class="list-row"><span class="v">卡片内边距 24 → 14px</span></li>
+          <li class="list-row"><span class="v">表格 / 列表行高 44 → 32px</span></li>
+          <li class="list-row"><span class="v">控件高度 40 → 34px</span></li>
+          <li class="list-row"><span class="v">段落间距 16 → 12px</span></li>
+          <li class="list-row"><span class="v">卡片圆角 16 → 12px</span></li>
+          <li class="list-row"><span class="v">区块标题 26 → 20px</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">不许压</h3><span class="chip chip--danger">禁止</span></div>
+        <ul class="list">
+          <li class="list-row"><span class="v">正文行高不得低于 1.5</span></li>
+          <li class="list-row"><span class="v">触屏可点高度不得低于 28px</span></li>
+          <li class="list-row"><span class="v">长文行宽不得低于 60ch</span></li>
+          <li class="list-row"><span class="v">语义色与状态图标不得省</span></li>
+          <li class="list-row"><span class="v">暗色描边不得为填充空间而删</span></li>
+          <li class="list-row"><span class="v">首屏主视觉留白不得压缩</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 16. 落地路径 ================= -->
+  <section class="section" id="s16">
+    <div class="section-head">
+      <h2 class="h2">16. 落地路径</h2>
+      <p class="note">前三步不动视觉只改归属与命名，第四步建防回归基线；紧凑档单独作为一批，按第 17 章顺序挂载。</p>
+    </div>
+    <div class="card card--flat">
+      <table class="table">
+        <thead><tr><th>步骤</th><th>内容</th><th>视觉影响</th><th>验收</th></tr></thead>
+        <tbody>
+          <tr><td>Step 1</td><td>抽出 tokens.css，base.css 顶部变量迁入并保留旧名为别名</td><td>零</td><td>改造前后截图逐页比对一致</td></tr>
+          <tr><td>Step 2</td><td>base.css 拆分，name / palm / try 各自的页面样式迁到 pages/*.css</td><td>零</td><td>同上，仅归属变化</td></tr>
+          <tr><td>Step 3</td><td>六个卡片类名收敛为 .card + 修饰符，12 种圆角收成 4 档</td><td>有，逐页确认</td><td>一页一提交，附前后截图</td></tr>
+          <tr><td>Step 4</td><td>加 lint：页面 CSS 禁十六进制、禁档外 radius；建截图基线</td><td>零</td><td>CI 或本地脚本通过</td></tr>
+          <tr><td>Step 5</td><td>接入密度档：四处容器挂 .density-compact，按第 17 章分批</td><td>有，仅限挂载容器</td><td>明暗两态 + 375px 截图，行高与控件高度实测</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 17. 密度接入顺序 ================= -->
+  <section class="section" id="s17">
+    <div class="section-head">
+      <h2 class="h2">17. 密度档接入顺序</h2>
+      <p class="note">token 契约就位后，紧凑档只需在容器上挂类，不改任何页面 CSS 规则。</p>
+    </div>
+    <div class="card card--flat">
+      <table class="table">
+        <thead><tr><th>批次</th><th>挂载位置</th><th>预期收益</th><th>风险</th></tr></thead>
+        <tbody>
+          <tr><td>第 1 批</td><td>口径校验页主容器</td><td>一屏可见行数翻倍</td><td>低</td></tr>
+          <tr><td>第 1 批</td><td>择日结果区 + .day-grid--dense</td><td>日卡一屏 6 → 10</td><td>低</td></tr>
+          <tr><td>第 2 批</td><td>结果页参数回显列表</td><td>去掉冗余卡片包裹</td><td>低</td></tr>
+          <tr><td>第 2 批</td><td>topics 长文正文</td><td>滚动长度降约 15%</td><td>中（需核对行高）</td></tr>
+          <tr><td>第 3 批</td><td>ziwei 盘面侧栏</td><td>侧栏信息密度提升</td><td>中（需重排断点）</td></tr>
+          <tr><td>不做</td><td>首页 / 年度页主视觉</td><td>—</td><td>保持大留白，不挂紧凑档</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  玄学小工具包 · 统一设计语言参考 · 基准 Warm Editorial · 设计系统文档，不参与站点索引
+</footer>
+
+<script>
+(function () {
+  var KEY = 'ds-demo-theme';
+  var root = document.documentElement;
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+
+  function apply(mode) {
+    if (mode === 'system') { root.removeAttribute('data-theme'); }
+    else { root.setAttribute('data-theme', mode); }
+    themeBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === mode));
+    });
+    try { localStorage.setItem(KEY, mode); } catch (e) {}
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.getAttribute('data-theme-set')); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved || 'system');
+
+  var panel = document.getElementById('caliber');
+  var bStd = document.getElementById('btn-std');
+  var bCmp = document.getElementById('btn-cmp');
+  var hint = document.getElementById('density-hint');
+
+  function setDensity(compact) {
+    panel.classList.toggle('density-compact', compact);
+    bStd.setAttribute('aria-pressed', String(!compact));
+    bCmp.setAttribute('aria-pressed', String(compact));
+    hint.textContent = compact ? '当前：紧凑档（.density-compact）' : '当前：标准档';
+  }
+  bStd.addEventListener('click', function () { setDensity(false); });
+  bCmp.addEventListener('click', function () { setDensity(true); });
+})();
+</script>
+
+</body>
+</html>

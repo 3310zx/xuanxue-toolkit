@@ -46,3 +46,6 @@ Allow: /
 # 2026-12-13 换名：v2 为主入口（GSC 对旧 URL 持续「无法抓取」），原路径保留兼容
 Sitemap: https://3310zx.github.io/xuanxue-toolkit/sitemap-v2.xml
 Sitemap: https://3310zx.github.io/xuanxue-toolkit/sitemap.xml
+
+# /design-system/ 是设计系统参考页，仅页面内声明 noindex,nofollow。
+# 同 /tests/，不使用 Disallow，保证爬虫读到 noindex 指令。

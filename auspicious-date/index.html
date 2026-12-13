@@ -89,7 +89,7 @@
 <script src="../assets/js/auspicious-date-calendar.js?v=20261210.1" defer></script>
 <script src="../assets/js/auspicious-date-rules.js?v=20261210.1" defer></script>
 <script src="../assets/js/auspicious-date-engine.js?v=20261210.1" defer></script>
-<script src="../assets/js/auspicious-date-ui.js?v=20261213.4" defer></script>
+<script src="../assets/js/auspicious-date-ui.js?v=20261213.5" defer></script>
 <script src="../assets/js/theme.js?v=20261210.1" defer></script>
 <script type="application/ld+json">
 {
@@ -184,10 +184,15 @@
       </fieldset>
 
       <details class="ad-fold" id="adL2">
-        <summary>L2 · 可选个人条件（不填也能查，填了只影响对应维度）</summary>
+        <summary>L2 · 可选条件（权重档 / 个人条件，不填也能查）</summary>
         <div class="ad-fold-body">
           <p class="hint tiny muted">只有当前事项的规则集真的包含对应维度时，下面的输入才可用；不可用的项会直接隐藏，不会出现「填了但引擎不用」的情况。</p>
           <div class="form-grid">
+            <p class="field" id="profileField">
+              <label for="profileId"><span>评分权重档（可选）</span></label>
+              <select id="profileId" name="profileId" aria-describedby="profileNote"></select>
+              <span class="hint tiny muted" id="profileNote">选项来自权重配置；只改变各维度权重的相对大小，不改变规则是否命中。不选则用默认档。</span>
+            </p>
             <p class="field" id="birthField" hidden>
               <label for="birthDate"><span>当事人出生日期（选填）</span></label>
               <input type="date" id="birthDate" name="birthDate" aria-describedby="birthNote">
@@ -213,7 +218,7 @@
         </div>
       </details>
 
-      <p class="ad-footnote">L3 预留条件（出生时辰 / 出生地·真太阳时 / 流派·权重档）本版不开放，明细见页尾「第三步 · 数据透明度」。</p>
+      <p class="ad-footnote">L3 预留条件（出生时辰 / 出生地·真太阳时）本版不开放；权重档（均衡 / 保守）已开放，见上方「L2 · 可选条件」。明细见页尾「第三步 · 数据透明度」。</p>
 
       <p class="actions">
         <button class="btn" type="submit" id="adSubmit">查询</button>
@@ -270,15 +275,14 @@
     </div>
 
     <details class="ad-acc ad-acc-reserved" id="adL3" aria-labelledby="adL3Title">
-      <summary id="adL3Title">查看 L3 预留条件（3 项，本版不开放）</summary>
+      <summary id="adL3Title">查看 L3 预留条件（2 项，本版不开放）</summary>
       <div class="ad-acc-body">
         <div class="ad-reserved">
           <ul class="ad-reserved-list">
             <li><span class="ad-tag-off">暂不可用</span>出生时辰：四柱排盘口径尚未建立可核验规则，本版不提供该输入。</li>
             <li><span class="ad-tag-off">暂不可用</span>出生地 / 真太阳时：缺少经度修正与核验来源，本版不提供该输入。</li>
-            <li><span class="ad-tag-off">暂不可用</span>流派 / 权重档偏好：本版固定使用事项配置中的默认权重档，不开放自选流派。</li>
           </ul>
-          <p class="hint tiny muted">以上三项在本版不渲染任何输入控件，避免出现填了也不会被使用的无效字段。</p>
+          <p class="hint tiny muted">以上两项在本版不渲染任何输入控件，避免出现填了也不会被使用的无效字段；权重档已在 L2 开放，选项全部来自权重配置。</p>
         </div>
       </div>
     </details>

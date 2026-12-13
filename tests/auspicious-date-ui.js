@@ -445,11 +445,12 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   const l3 = l3Start >= 0 ? pageHtml.slice(l3Start, l3End) : '';
   ok(g, 'L3 预留区存在（收进第三步折叠项）', l3Start >= 0 && /<details[^>]*id="adL3"/.test(pageHtml));
   ok(g, 'L3 预留区不含输入控件', l3.length > 0 && !/<(input|select|textarea)/.test(l3));
-  eq(g, 'L3 三项均带「暂不可用」标记', 3, (l3.match(/ad-tag-off/g) || []).length);
+  eq(g, 'L3 两项均带「暂不可用」标记', 2, (l3.match(/ad-tag-off/g) || []).length);
   ok(g, 'L3 明确本版不渲染无效输入控件', l3.indexOf('不渲染任何输入控件') >= 0);
-  ok(g, 'L3 列出出生时辰/出生地/流派', l3.indexOf('出生时辰') >= 0 && l3.indexOf('出生地') >= 0 && l3.indexOf('流派') >= 0);
-  ok(g, 'L3 折叠项 summary 明示 3 项且本版不开放',
-    /<summary[^>]*>[^<]*L3 预留条件[^<]*3 项[^<]*不开放/.test(l3) || l3.indexOf('3 项') >= 0,
+  ok(g, 'L3 只列出生时辰/出生地（权重档已移入 L2）',
+    l3.indexOf('出生时辰') >= 0 && l3.indexOf('出生地') >= 0 && l3.indexOf('流派') < 0);
+  ok(g, 'L3 折叠项 summary 明示 2 项且本版不开放',
+    /<summary[^>]*>[^<]*L3 预留条件[^<]*2 项[^<]*不开放/.test(l3) || l3.indexOf('2 项') >= 0,
     '折叠标题须让用户知道里面是什么、是否可用');
 
   // 脚本来源：全部同源、无第三方分析
@@ -785,6 +786,67 @@ const day1210 = findDay(resMarriage, '2026-12-10');
 
 // ---------------- 输出 ----------------
 let lastGroup = '';
+// ---------------- 13. 权重档接线（L2 开放自选权重档） ----------------
+{
+  const g = '13. 权重档接线';
+  const weights = config.weights;
+  const defId = weights.defaultProfile || 'default';
+  const uiSrc = fs.readFileSync(path.join(repoRoot, 'assets/js/auspicious-date-ui.js'), 'utf8');
+  const l2Start = pageHtml.indexOf('id="adL2"');
+  const l2Html = l2Start >= 0 ? pageHtml.slice(l2Start, pageHtml.indexOf('</details>', l2Start)) : '';
+
+  ok(g, 'L2 内出现权重档下拉 #profileId', l2Html.indexOf('id="profileId"') >= 0,
+    '档位选择收进可选条件折叠区，不挤压主表单');
+  ok(g, '权重档下拉不带硬编码选项（由权重配置渲染）',
+    /<select[^>]*id="profileId"[^>]*>\s*<\/select>/.test(l2Html),
+    'UI 不写第二套档位，避免与 auspicious-weights.json 漂移');
+  ok(g, '权重档带说明文字 profileNote', l2Html.indexOf('id="profileNote"') >= 0);
+
+  const opts = ui.renderProfileOptions(weights);
+  eq(g, '下拉选项数等于配置档位数', weights.profiles.length, (opts.match(/<option /g) || []).length);
+  ok(g, '默认档在渲染结果中被选中', opts.indexOf('value="' + defId + '" selected') >= 0);
+  ok(g, '档位 label 全部来自配置',
+    weights.profiles.every((p) => opts.indexOf(ui.esc(p.label || p.id)) >= 0));
+
+  eq(g, 'resolveProfileId 未传值回退默认档', defId, ui.resolveProfileId(weights, ''));
+  eq(g, 'resolveProfileId 未知档位回退默认档', defId, ui.resolveProfileId(weights, 'nope'));
+  eq(g, 'resolveProfileId 合法档位原样返回', 'caution', ui.resolveProfileId(weights, 'caution'));
+
+  ok(g, '提交时把 profileId 传给引擎', uiSrc.indexOf('profileId: els.profile ? resolveProfileId(state.weights') >= 0);
+  ok(g, '分享 URL 白名单含 profile', /SHARE_PARAMS = \[[^\]]*'profile'/.test(uiSrc));
+  ok(g, '默认档不写入 URL（仅非默认档入参）',
+    uiSrc.indexOf("profileId: profileId && profileId !== defProfile ? profileId : ''") >= 0,
+    '保持分享链接短，默认档用缺省表达');
+
+  eq(g, 'buildShareSearch 非默认档输出 profile', '?event=marriage&start=2026-12-20&end=2026-12-26&profile=caution',
+    ui.buildShareSearch({ eventId: 'marriage', startDate: '2026-12-20', endDate: '2026-12-26', profileId: 'caution' }));
+  eq(g, 'buildShareSearch 无档位时输出与旧版一致', '?event=marriage&start=2026-12-20&end=2026-12-26',
+    ui.buildShareSearch({ eventId: 'marriage', startDate: '2026-12-20', endDate: '2026-12-26' }));
+  eq(g, 'parseShareQuery 解析 profile', 'caution',
+    ui.parseShareQuery('?event=marriage&start=2026-12-20&end=2026-12-26&profile=caution').profileId);
+  eq(g, 'parseShareQuery 拒绝非法 profile', '',
+    ui.parseShareQuery('?event=marriage&start=2026-12-20&end=2026-12-26&profile=%3Cscript%3E').profileId);
+  ok(g, '分享 URL 仍不含出生信息',
+    ui.buildShareSearch({ eventId: 'marriage', startDate: '2026-12-20', endDate: '2026-12-26', profileId: 'caution', birthDate: '1990-01-01' }).indexOf('1990') < 0,
+    '隐私口径不变：出生信息不进 URL');
+
+  // 引擎侧行为：两档位必须真的能算出不同排序/分数，否则 UI 接线没有意义
+  const rDef = engine.query({ config: engineConfig, ...MARRIAGE_RANGE, profileId: 'default' });
+  const rCau = engine.query({ config: engineConfig, ...MARRIAGE_RANGE, profileId: 'caution' });
+  eq(g, '默认档 profileId 回传正确', 'default', rDef.query.profileId);
+  eq(g, '保守档 profileId 回传正确', 'caution', rCau.query.profileId);
+  ok(g, '两档位 label 不同',
+    rDef.query.profileLabel !== rCau.query.profileLabel,
+    '默认档=' + rDef.query.profileLabel + '，保守档=' + rCau.query.profileLabel);
+  ok(g, '切换档位改变逐日分数或排序',
+    JSON.stringify(rDef.results.map((x) => [x.date, x.score])) !==
+      JSON.stringify(rCau.results.map((x) => [x.date, x.score])),
+    '只改权重不该得出完全相同结果');
+  ok(g, '两档位都不改「不做推荐」口径',
+    rDef.summary && rCau.summary && typeof rCau.summary.bestDate === 'undefined',
+    '权重档只影响分数，不产生最佳吉日结论');
+}
+
 let passCount = 0;
 cases.forEach((c, i) => {
   if (c.group !== lastGroup) {

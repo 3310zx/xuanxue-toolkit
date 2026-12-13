@@ -64,8 +64,10 @@
   var HISTORY_LIMIT = 8;
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   var EVENT_ID_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
+  // 权重档 id 只允许小写字母开头，避免把任意字符串塞进 select
+  var PROFILE_ID_RE = /^[a-z][a-z0-9-]{0,31}$/;
   // 分享地址只认这三个键；出生日期等任何其他参数一律不解析、不回写。
-  var SHARE_PARAMS = ['event', 'start', 'end'];
+  var SHARE_PARAMS = ['event', 'start', 'end', 'profile'];
 
   function isValidIsoDate(value) {
     if (typeof value !== 'string' || !DATE_RE.test(value)) {
@@ -94,7 +96,7 @@
   }
 
   function parseShareQuery(search) {
-    var out = { eventId: '', startDate: '', endDate: '' };
+    var out = { eventId: '', startDate: '', endDate: '', profileId: '' };
     var q = typeof search === 'string' ? search : '';
     if (q.charAt(0) === '?') {
       q = q.slice(1);
@@ -126,6 +128,10 @@
     if (isValidIsoDate(en)) {
       out.endDate = en;
     }
+    var pf = decodeParam(map.profile);
+    if (PROFILE_ID_RE.test(pf)) {
+      out.profileId = pf;
+    }
     return out;
   }
 
@@ -140,6 +146,9 @@
     }
     if (isValidIsoDate(params.endDate || '')) {
       parts.push('end=' + encodeURIComponent(params.endDate));
+    }
+    if (params.profileId && PROFILE_ID_RE.test(params.profileId)) {
+      parts.push('profile=' + encodeURIComponent(params.profileId));
     }
     return parts.length ? '?' + parts.join('&') : '';
   }
@@ -561,6 +570,30 @@
         esc(ev.name) + ' · ' + esc(tag) + '</option>';
     }).join('');
     return head + body;
+  }
+
+  /* ---------------- 权重档下拉 ---------------- */
+
+  /** 权重档下拉：选项全部来自 auspicious-weights.json，UI 不写第二套档位。 */
+  function renderProfileOptions(weightsConfig) {
+    var profiles = (weightsConfig && Array.isArray(weightsConfig.profiles)) ? weightsConfig.profiles : [];
+    var defId = (weightsConfig && weightsConfig.defaultProfile) || 'default';
+    return profiles.map(function (p) {
+      var selected = p.id === defId ? ' selected' : '';
+      var label = p.label || p.id;
+      return '<option value="' + esc(p.id) + '"' + selected + '>' + esc(label) + '</option>';
+    }).join('');
+  }
+
+  /** 档位归一：配置里不存在的档位一律回退默认档，避免引擎 getProfile 抛错。 */
+  function resolveProfileId(weightsConfig, wanted) {
+    var profiles = (weightsConfig && Array.isArray(weightsConfig.profiles)) ? weightsConfig.profiles : [];
+    var defId = (weightsConfig && weightsConfig.defaultProfile) || 'default';
+    if (!wanted) {
+      return defId;
+    }
+    var hit = profiles.filter(function (p) { return p.id === wanted; })[0];
+    return hit ? hit.id : defId;
   }
 
   // 事项状态提示条：只在选中「部分规则 / 暂未开放」事项时出现，替代原来常驻的三行长解释。
@@ -1228,8 +1261,18 @@
     var eventsVersion = (result && result.eventsVersion) || eventsConfig.eventsVersion || '未知';
     var event = ctx.event || (result && result.event) || null;
 
+    var profileName = '';
+    if (result && result.query && result.query.profileLabel) {
+      profileName = result.query.profileLabel;
+    } else if (weightsConfig) {
+      var defId = weightsConfig.defaultProfile || 'default';
+      var defProfile = (weightsConfig.profiles || []).filter(function (x) { return x.id === defId; })[0];
+      profileName = defProfile ? (defProfile.label || defProfile.id) : defId;
+    }
+
     var versionBlock = kvList([
       ['规则集版本', esc(rulesVersion)],
+      ['当前权重档', esc(profileName || '—')],
       ['权重配置版本', esc(weightsVersion)],
       ['事项配置版本', esc(eventsVersion)],
       ['历法库版本', esc(calcVersion)],
@@ -1340,6 +1383,8 @@
     var els = {
       form: form,
       event: doc.getElementById('eventId'),
+      profile: doc.getElementById('profileId'),
+      profileField: doc.getElementById('profileField'),
       eventTip: doc.getElementById('eventTip'),
       start: doc.getElementById('startDate'),
       end: doc.getElementById('endDate'),
@@ -1463,6 +1508,9 @@
         (state.events.events || []).forEach(function (ev) { state.eventIndex[ev.id] = ev; });
         if (els.event) {
           els.event.innerHTML = renderEventOptions(state.events.events || []);
+        }
+        if (els.profile) {
+          els.profile.innerHTML = renderProfileOptions(state.weights);
         }
         renderPanel();
         syncEventDependents();
@@ -1612,6 +1660,7 @@
               eventId: check.eventId,
               startDate: check.startDate,
               endDate: check.endDate,
+              profileId: els.profile ? resolveProfileId(state.weights, els.profile.value) : null,
               birth: birth || null,
               travelDirection: dir || null
             });
@@ -1685,10 +1734,13 @@
       if (!global || !global.history || !global.location) {
         return;
       }
+      var defProfile = (state.weights && state.weights.defaultProfile) || 'default';
+      var profileId = els.profile ? els.profile.value : '';
       var search = buildShareSearch({
         eventId: els.event ? els.event.value : '',
         startDate: els.start ? els.start.value : '',
-        endDate: els.end ? els.end.value : ''
+        endDate: els.end ? els.end.value : '',
+        profileId: profileId && profileId !== defProfile ? profileId : ''
       });
       try {
         global.history.replaceState(null, '', global.location.pathname + search + (global.location.hash || ''));
@@ -1813,6 +1865,9 @@
         els.event.value = params.eventId;
       }
       syncEventDependents();
+      if (els.profile && params.profileId) {
+        els.profile.value = resolveProfileId(state.weights, params.profileId);
+      }
       if (els.start) {
         els.start.value = params.startDate;
       }
@@ -1941,6 +1996,8 @@
     supportsBirthZodiac: supportsBirthZodiac,
     supportsTravelDirection: supportsTravelDirection,
     renderEventOptions: renderEventOptions,
+    renderProfileOptions: renderProfileOptions,
+    resolveProfileId: resolveProfileId,
     renderEventTip: renderEventTip,
     renderCoverageChip: renderCoverageChip,
     renderAdvisoryBlock: renderAdvisoryBlock,

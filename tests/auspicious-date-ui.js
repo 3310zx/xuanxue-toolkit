@@ -564,8 +564,11 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   ok(g, '暗色背景为暖深褐灰 #191816', /--surface:\s*#191816/i.test(darkBlock) && /--surface:\s*#191816/i.test(prefBlock),
     '暗色底不再偏纯黑炭色');
   ok(g, '暗色卡片为 #22201E', /--surface-2:\s*#22201E/i.test(darkBlock) && /--surface-2:\s*#22201E/i.test(prefBlock));
+  // 主色已由 token 层下发：--primary 引用 --ad-accent，赤陶红落在 --ad-accent 上
   ok(g, '暗色主按钮为赤陶红 #D94E34',
-    /--primary:\s*#D94E34/i.test(darkBlock) && /--primary:\s*#D94E34/i.test(prefBlock));
+    /--primary:\s*var\(--ad-accent\)/i.test(darkBlock) && /--primary:\s*var\(--ad-accent\)/i.test(prefBlock)
+    && /--ad-accent:\s*#D94E34/i.test(darkBlock) && /--ad-accent:\s*#D94E34/i.test(prefBlock),
+    '--primary → --ad-accent = #D94E34');
   ok(g, '暗色左红线使用琥珀金 #C8964E', /--ad-rule-line:\s*#C8964E/i.test(darkBlock) && /--ad-rule-line:\s*#C8964E/i.test(prefBlock));
   ok(g, '暗色淘汰高饱和浅紫主色', uiCss.toLowerCase().indexOf('#b9a0e6') < 0,
     '不得残留默认组件库的浅紫主色');

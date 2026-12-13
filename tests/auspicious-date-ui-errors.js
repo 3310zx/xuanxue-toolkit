@@ -200,7 +200,7 @@ async function submitWith(input) {
     ui.describeConfigError(ui.configError('读取配置失败（HTTP 500）：assets/data/auspicious-rules.json')));
   ok(gE, '样式表为 config-error 提供独立选择器',
     fs.readFileSync(path.join(repoRoot, 'assets/css/auspicious-date.css'), 'utf8')
-      .indexOf('.ad-status[data-state="config-error"]') >= 0);
+      .indexOf('#adStatus[data-state="config-error"]') >= 0);
 
   // ---------------- 输出 ----------------
   let lastGroup = '';

@@ -652,19 +652,22 @@
     return (desc || clash.zhi || '引擎未返回') + shengXiao;
   }
 
+  // 8 个短字段按「2 列 × 4 行」紧凑网格排布，核心字段（农历 / 干支 / 建除 / 日冲）优先，
+  // 公历因与卡片标题重复，放到最后一项。
   function renderDayFacts(day) {
+    // 第三项为窄屏是否跨两列（长值字段避免在窄屏被挤压换行）；短值字段两两相邻，保证网格不被切碎
     var rows = [
-      ['公历', esc(day.solarDate || '引擎未返回') + (day.solarTime ? ' ' + esc(day.solarTime) : '')],
-      ['农历', esc(day.lunarDate || '引擎未返回') + (day.isLeapMonth ? '（闰月）' : '')],
-      ['干支', '年 ' + esc(day.ganzhiYear || '—') + ' · 月 ' + esc(day.ganzhiMonth || '—') + ' · 日 ' + esc(day.ganzhiDay || '—')],
-      ['节气', esc(jieQiText(day.jieQi))],
-      ['生肖', esc(zodiacText(day.zodiac))],
-      ['日冲', esc(clashText(day.clash))],
-      ['冲煞方向', esc(day.shaDirection || '引擎未返回')],
-      ['建除十二值', esc(day.jianChu || '引擎未返回')]
+      ['农历', esc(day.lunarDate || '引擎未返回') + (day.isLeapMonth ? '（闰月）' : ''), true],
+      ['干支', '年 ' + esc(day.ganzhiYear || '—') + ' · 月 ' + esc(day.ganzhiMonth || '—') + ' · 日 ' + esc(day.ganzhiDay || '—'), true],
+      ['日冲', esc(clashText(day.clash)), true],
+      ['节气', esc(jieQiText(day.jieQi)), true],
+      ['建除十二值', esc(day.jianChu || '引擎未返回'), false],
+      ['冲煞方向', esc(day.shaDirection || '引擎未返回'), false],
+      ['生肖', esc(zodiacText(day.zodiac)), false],
+      ['公历', esc(day.solarDate || '引擎未返回') + (day.solarTime ? ' ' + esc(day.solarTime) : ''), true]
     ];
-    return '<dl class="kv ad-kv">' + rows.map(function (row) {
-      return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
+    return '<dl class="kv ad-kv ad-facts">' + rows.map(function (row) {
+      return '<div class="ad-fact' + (row[2] ? ' is-wide' : '') + '"><dt>' + row[0] + '</dt><dd>' + row[1] + '</dd></div>';
     }).join('') + '</dl>';
   }
 
@@ -734,18 +737,148 @@
     }).join('') + '</ul>';
   }
 
+  var WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  // 公历日期 → 星期：只按 UTC 推算，不读系统时间，保证同输入同输出。
+  function weekdayOf(isoDate) {
+    if (!isValidIsoDate(isoDate)) {
+      return '';
+    }
+    var y = parseInt(isoDate.slice(0, 4), 10);
+    var m = parseInt(isoDate.slice(5, 7), 10);
+    var d = parseInt(isoDate.slice(8, 10), 10);
+    return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] || '';
+  }
+
+  // 结论先行：只有引擎给出有效数值分值时，才取「本次排列第 1 位」做首屏概览；
+  // 分值缺失（规则不足、字段未返回）一律不挑首位，避免把「无分值」读成「最优」。
+  function pickTopInfo(days) {
+    if (!Array.isArray(days) || !days.length) {
+      return null;
+    }
+    var top = null;
+    for (var i = 0; i < days.length; i += 1) {
+      if (days[i] && typeof days[i].rank === 'number' && days[i].rank === 1) {
+        top = days[i];
+        break;
+      }
+    }
+    if (!top) {
+      top = days[0];
+    }
+    if (!top) {
+      return null;
+    }
+    var scoreText = fmtScore(top.score);
+    if (scoreText === null) {
+      return null;
+    }
+    // 并列第 1 位：只按引擎返回的分值文本比较，不改写引擎给出的 rank。
+    var ties = [];
+    for (var j = 0; j < days.length; j += 1) {
+      var d = days[j];
+      if (d && d !== top && fmtScore(d.score) === scoreText) {
+        ties.push(d);
+      }
+    }
+    return { top: top, scoreText: scoreText, ties: ties };
+  }
+
+  function pickTopDay(days) {
+    var info = pickTopInfo(days);
+    return info ? info.top : null;
+  }
+
+  // 分值进度条：只做同一张卡片内的相对长度示意，基于 50（基线）~100 的区间。
+  // 分值缺失时不渲染，避免把「无分值」画成 0 分。
+  function scorePercent(score) {
+    if (typeof score !== 'number' || !isFinite(score)) {
+      return null;
+    }
+    var pct = ((score - 50) / 50) * 100;
+    if (pct < 0) {
+      pct = 0;
+    }
+    if (pct > 100) {
+      pct = 100;
+    }
+    return Math.round(pct * 10) / 10;
+  }
+
+  function renderScoreMeter(day) {
+    var pct = scorePercent(day && day.score);
+    if (pct === null) {
+      return '';
+    }
+    var tier = day.score >= 75 ? ' is-tier-high' : (day.score > 50 ? ' is-tier-mid' : '');
+    return '<span class="ad-meter" aria-hidden="true"><i class="ad-meter-fill' + tier + '" style="width:' +
+      esc(String(pct)) + '%"></i></span>';
+  }
+
+  // 首位「人话版」命中亮点：只取引擎已返回的 matchedRules 与建除/星期字段拼接，
+  // 不新增任何判断结论，也不把 advisory 说成加分项。
+  function topHighlights(day, limit) {
+    var max = typeof limit === 'number' ? limit : 2;
+    var out = [];
+    var rules = ((day && day.matchedRules) || []).filter(function (r) {
+      return r && r.effect !== 'advisory' && r.effect !== 'info';
+    }).slice().sort(function (a, b) {
+      var wa = typeof a.weight === 'number' ? Math.abs(a.weight) : 0;
+      var wb = typeof b.weight === 'number' ? Math.abs(b.weight) : 0;
+      return wb - wa;
+    });
+    rules.forEach(function (r) {
+      if (out.length >= max) {
+        return;
+      }
+      var label;
+      if (r.category === '建除十二值' && day.jianChu) {
+        label = '建除「' + day.jianChu + '」日';
+      } else if (r.id === 'weekend-bonus' || String(r.name || '').indexOf('周末') >= 0) {
+        label = '周末加成';
+      } else {
+        label = r.name || r.id || '';
+      }
+      label = String(label).replace(/^\S+·/, '');
+      if (label && out.indexOf(label) < 0) {
+        out.push(label);
+      }
+    });
+    var week = weekdayOf(day.solarDate || day.date);
+    if (week && out.indexOf(week) < 0 && out.length < max + 1) {
+      out.push(week);
+    }
+    return out;
+  }
+
   function renderDayCard(day, opts) {
     opts = opts || {};
     var rank = typeof day.rank === 'number' ? day.rank : null;
     var scoreText = fmtScore(day.score);
+    var dateText = day.solarDate || day.date || '日期未返回';
+    var week = weekdayOf(day.solarDate || day.date);
+    // 提示类规则不必展开卡片才看得到：取最高层级做成 head 里的小徽标。
+    var advisoryLevels = ((day && day.advisories) || []).map(function (a) { return a.advisoryLevel || 'info'; });
+    var topLevel = ['warning', 'caution', 'info'].filter(function (lv) { return advisoryLevels.indexOf(lv) >= 0; })[0];
+    var advisoryBadge = topLevel
+      ? '<span class="ad-day-flag ' + LEVEL_META[topLevel].cls + '">' + esc(LEVEL_META[topLevel].prefix) + '</span>'
+      : '';
+    var isBase = !opts.top && !opts.rejected && typeof day.score === 'number' && day.score <= 50;
     var head = '<div class="ad-day-head">' +
-      '<span class="ad-day-date">' + esc(day.solarDate || day.date || '日期未返回') + '</span>' +
+      '<span class="ad-day-date">' + esc(dateText) + '</span>' +
+      (week ? '<span class="ad-day-week">' + esc(week) + '</span>' : '') +
+      advisoryBadge +
+      (opts.top ? '<span class="ad-day-badge">本次排列第 1 位 · 非吉凶结论</span>' : '') +
       (rank !== null
-        ? '<span class="ad-day-rank">' + esc(TEXT.SORT_NOTE) + ' · 第 ' + rank + ' 位</span>'
+        ? '<span class="ad-day-rank" title="' + esc(TEXT.SORT_NOTE) + '">第 ' + rank + ' 位' +
+          (opts.total ? ' / 共 ' + esc(String(opts.total)) + ' 天' : '') + '</span>'
         : '<span class="ad-day-rank">已排除，不参与排列</span>') +
+      '<span class="ad-day-score-wrap">' +
       (scoreText !== null
         ? '<span class="ad-day-score">分值 <b>' + esc(scoreText) + '</b>（仅本次查询内比较）</span>'
         : '<span class="ad-day-score">未生成分值</span>') +
+      renderScoreMeter(day) +
+      '</span>' +
       '</div>';
 
     var advisory = renderAdvisoryBlock(day);
@@ -775,7 +908,8 @@
         : '') +
       '</div></details>';
 
-    return '<li class="ad-day' + (opts.rejected ? ' is-rejected' : '') + '">' + head +
+    return '<li class="ad-day' + (opts.rejected ? ' is-rejected' : '') + (opts.top ? ' is-top' : '') +
+      (isBase ? ' is-base' : '') + '">' + head +
       renderDayFacts(day) + advisory + unknownLine + detail + '</li>';
   }
 
@@ -820,8 +954,100 @@
       '<p class="ad-note">当前事项没有任何已启用且可适用、来源状态可说明的规则，因此既不生成分值也不排序；没有结果不等于该日期吉或凶。</p>';
   }
 
+  // 首位结论条：主视觉卡片，左侧日期+命中亮点、右侧大分值形成强对比。
+  // 长口径文案（排序说明/分值口径）不再堆在这里，统一收进下方折叠抽屉。
+  function renderHero(info, total) {
+    var top = info.top;
+    var dateText = top.solarDate || top.date || '日期未返回';
+    var week = weekdayOf(dateText);
+    var highlights = topHighlights(top, 2);
+    var tieNote = info.ties.length
+      ? '<p class="ad-hero-tie" data-testid="hero-tie">并列第 1 位（共 ' + esc(String(info.ties.length + 1)) + ' 天）：' +
+        info.ties.map(function (d) { return esc(d.solarDate || d.date || ''); }).join('、') +
+        ' 与本日分值相同，按同一口径同列首位。</p>'
+      : '';
+    return '<div class="ad-hero" data-testid="result-hero">' +
+      '<p class="ad-hero-label">本次排列第 1 位 · 共 ' + esc(String(total)) + ' 天参与' +
+      (info.ties.length ? ' · 存在并列' : '') + '</p>' +
+      '<div class="ad-hero-main">' +
+      '<div class="ad-hero-left">' +
+      '<p class="ad-hero-date">' + esc(dateText) +
+      (week ? '<span class="ad-hero-week">（' + esc(week) + '）</span>' : '') + '</p>' +
+      (highlights.length
+        ? '<p class="ad-hero-highlights" data-testid="hero-highlights">命中：' + esc(highlights.join(' · ')) + '</p>'
+        : '<p class="ad-hero-highlights is-empty">本日无评分类规则命中，分值为基线值。</p>') +
+      '</div>' +
+      '<div class="ad-hero-right">' +
+      '<p class="ad-hero-score"><b>' + esc(info.scoreText) + '</b><span>分值</span></p>' +
+      '</div>' +
+      '</div>' +
+      tieNote +
+      '<p class="ad-hero-caliber">仅本次查询内比较 · 不代表吉凶结论</p>' +
+      '</div>';
+  }
+
+  // 顶部提示合并为一行紧凑提示栏，替代原来各自一个色块的覆盖提示与未判断提示。
+  function renderNoticeBar(result) {
+    var event = (result && result.event) || {};
+    var days = (result && result.results) || [];
+    var items = [];
+    if (event.ruleCoverage === 'partial') {
+      items.push('<span class="ad-notice-item is-partial" data-coverage="partial" data-testid="coverage-partial">规则覆盖：部分（结论不完整）</span>');
+    }
+    var unknownDays = typeof result.summary === 'object' && result.summary && typeof result.summary.daysWithUnknownRules === 'number'
+      ? result.summary.daysWithUnknownRules
+      : days.filter(function (d) { return (d.unknownRules || []).length > 0; }).length;
+    if (unknownDays) {
+      items.push('<span class="ad-notice-item is-warn" data-testid="insufficient-unknown">' +
+        esc(String(unknownDays)) + ' 天有未能判断的规则</span>');
+    }
+    var advDays = days.filter(function (d) { return (d.advisories || []).length > 0; }).length;
+    if (advDays) {
+      items.push('<span class="ad-notice-item is-info" data-testid="advisory-summary">' +
+        esc(String(advDays)) + ' 天命中提示类规则</span>');
+    }
+    if (!items.length) {
+      return '';
+    }
+    return '<p class="ad-notice" data-testid="result-notice">' + items.join('<span class="ad-notice-sep">·</span>') + '</p>';
+  }
+
+  // 口径与规则说明：默认折叠，避免长文案压过结论；内容与被折叠前逐字一致，
+  // 覆盖说明、未判断说明、提示类规则图例都在案，且都可用键盘展开。
+  function renderCaliberDetails(result) {
+    var event = (result && result.event) || {};
+    var days = (result && result.results) || [];
+    var parts = [];
+    parts.push('<p class="ad-note">排序说明：<strong>' + esc(TEXT.SORT_NOTE) + '</strong>。列表只是本次查询内按规则命中情况的排列，不代表普遍意义上的先后优劣。</p>');
+    parts.push('<p class="ad-note is-quiet">' + esc(TEXT.SCORE_NOTE) + '</p>');
+    if (event.ruleCoverage === 'partial') {
+      parts.push('<p class="ad-note"><strong>规则覆盖：部分（结论不完整）</strong>：本事项只有部分维度有可计算规则，未覆盖的维度不会用推测补齐。' +
+        (event.coverageNote ? '覆盖说明：' + esc(event.coverageNote) + ' ' : '') +
+        (event.sourceDisclosure ? esc(event.sourceDisclosure) : '') + '</p>');
+    }
+    var unknownDays = typeof result.summary === 'object' && result.summary && typeof result.summary.daysWithUnknownRules === 'number'
+      ? result.summary.daysWithUnknownRules
+      : days.filter(function (d) { return (d.unknownRules || []).length > 0; }).length;
+    if (unknownDays) {
+      parts.push('<p class="ad-note"><strong>存在未能判断的规则（影响判断完整性）</strong>：本次有 ' + esc(String(unknownDays)) +
+        ' 天存在因缺少数据而未能判断的规则（例如未提供出生信息时的「日冲本人生肖」）。' + esc(TEXT.INSUFFICIENT) + '</p>');
+    }
+    var advDays = days.filter(function (d) { return (d.advisories || []).length > 0; }).length;
+    if (advDays) {
+      parts.push('<p class="ad-note"><strong>提示类规则（advisory）说明</strong>：本次有 ' + esc(String(advDays)) +
+        ' 天命中提示类规则。这类规则' + esc(TEXT.ADVISORY_SCOPE) + '它们与分值构成分区展示，不构成扣分项。</p>' +
+        renderAdvisoryLegend());
+    }
+    return '<details class="ad-glance" data-testid="caliber-details">' +
+      '<summary>口径与规则说明（点击展开）</summary>' +
+      '<div class="ad-glance-body">' + parts.join('') + '</div>' +
+      '</details>';
+  }
+
   function renderResultHead(result) {
     var q = result.query || {};
+    var days = (result && result.results) || [];
+    var info = pickTopInfo(days);
     var chips = [];
     chips.push('<span class="ad-chip">事项：' + esc(q.eventName || result.event && result.event.name || '—') + '</span>');
     chips.push(renderCoverageChip(result.event && result.event.ruleCoverage));
@@ -838,55 +1064,17 @@
     if (q.travelDirection) {
       chips.push('<span class="ad-chip">出行方位 ' + esc(q.travelDirection) + '</span>');
     }
-    return '<div class="ad-result-head"><div class="ad-summary-row">' + chips.join('') + '</div>' +
-      '<p class="ad-note">排序说明：<strong>' + esc(TEXT.SORT_NOTE) + '</strong>。列表只是本次查询内按规则命中情况的排列，不代表普遍意义上的先后优劣。</p>' +
-      '<p class="ad-note">' + esc(TEXT.SCORE_NOTE) + '</p>' +
+    return (info ? renderHero(info, days.length) : '') +
+      renderNoticeBar(result) +
+      '<div class="ad-result-head"><div class="ad-summary-row">' + chips.join('') + '</div>' +
+      renderCaliberDetails(result) +
       '</div>';
   }
 
-  // 注意：coverage='none' 不会走到这里。引擎在该状态下返回 status='insufficient_rules'，
-  // 由 renderInsufficient 承担提示，本函数只需处理 partial（结论不完整）情形。
-  function renderCoverageNote(result) {
-    var event = (result && result.event) || {};
-    var coverage = event.ruleCoverage;
-    if (coverage !== 'partial') {
-      return '';
-    }
-    return '<div class="ad-block is-coverage" data-testid="coverage-partial"><p class="ad-block-title">规则覆盖：部分（结论不完整）</p>' +
-      '<p>本事项只有部分维度有可计算规则，未覆盖的维度不会用推测补齐。</p>' +
-      (event.coverageNote ? '<p>覆盖说明：' + esc(event.coverageNote) + '</p>' : '') +
-      (event.sourceDisclosure ? '<p>' + esc(event.sourceDisclosure) + '</p>' : '') +
-      '</div>';
-  }
-
-  function renderUnknownSummary(result) {
-    var days = (result && result.results) || [];
-    var unknownDays = typeof result.summary === 'object' && result.summary && typeof result.summary.daysWithUnknownRules === 'number'
-      ? result.summary.daysWithUnknownRules
-      : days.filter(function (d) { return (d.unknownRules || []).length > 0; }).length;
-    if (!unknownDays) {
-      return '';
-    }
-    return '<div class="ad-block is-insufficient" data-testid="insufficient-unknown">' +
-      '<p class="ad-block-title">存在未能判断的规则（影响判断完整性）</p>' +
-      '<p>本次有 ' + esc(String(unknownDays)) + ' 天存在因缺少数据而未能判断的规则（例如未提供出生信息时的「日冲本人生肖」）。</p>' +
-      '<p>' + esc(TEXT.INSUFFICIENT) + '</p>' +
-      '</div>';
-  }
-
-  function renderAdvisorySummary(result) {
-    var days = (result && result.results) || [];
-    var advDays = days.filter(function (d) { return (d.advisories || []).length > 0; }).length;
-    if (!advDays) {
-      return '';
-    }
-    return '<div class="ad-block is-info" data-testid="advisory-summary">' +
-      '<p class="ad-block-title">提示类规则（advisory）说明</p>' +
-      '<p>本次有 ' + esc(String(advDays)) + ' 天命中提示类规则。这类规则' + esc(TEXT.ADVISORY_SCOPE) +
-      '它们与分值构成分区展示，不构成扣分项。</p>' +
-      renderAdvisoryLegend() +
-      '</div>';
-  }
+  // 说明：原来各自成块的「规则覆盖」「存在未能判断的规则」「提示类规则说明」三块
+  // 已合并进 renderNoticeBar（一行紧凑提示）与 renderCaliberDetails（默认折叠抽屉）。
+  // coverage='none' 不会走结果区：引擎在该状态下返回 status='insufficient_rules'，
+  // 由 renderInsufficient 承担提示。
 
   function renderWarnings(result) {
     var warnings = (result && result.warnings) || [];
@@ -904,16 +1092,14 @@
     var rejected = result.rejected || [];
     var parts = [];
     parts.push(renderResultHead(result));
-    parts.push(renderCoverageNote(result));
-    parts.push(renderUnknownSummary(result));
-    parts.push(renderAdvisorySummary(result));
 
     if (!days.length) {
       parts.push('<div class="ad-block is-insufficient" data-testid="empty-result"><p class="ad-block-title">区间内没有可参与排列的日期</p>' +
         '<p>所有日期都被当前规则排除，或区间内没有可用结果；这不代表这些日期「凶」，只是本次自建口径下没有可展示的候选。</p></div>');
     } else {
-      parts.push('<ul class="ad-days" data-testid="day-list">' + days.map(function (d) {
-        return renderDayCard(d, {});
+      var highlightTop = days.length > 1 && pickTopDay(days) !== null;
+      parts.push('<ul class="ad-days" data-testid="day-list">' + days.map(function (d, index) {
+        return renderDayCard(d, { top: highlightTop && index === 0, total: days.length });
       }).join('') + '</ul>');
     }
 
@@ -1144,6 +1330,7 @@
       status: doc.getElementById('adStatus'),
       errors: doc.getElementById('adErrors'),
       result: doc.getElementById('adResult'),
+      resultTitle: doc.getElementById('result-title'),
       panel: doc.getElementById('adPanel'),
       history: doc.getElementById('adHistory'),
       historyList: doc.getElementById('adHistoryList'),
@@ -1326,7 +1513,47 @@
           : '仅「出行」事项的规则集包含「冲煞方位冲突」，当前事项不启用本项。');
     }
 
-    function onSubmit(event) {
+    // 查询完成后把视口与焦点带到结果区，避免用户还要自己往下翻找结论。
+  // 尊重 prefers-reduced-motion：用户要求减少动效时不做平滑滚动。
+  function focusResult() {
+    var win = doc.defaultView || global;
+    var target = els.resultTitle || els.result;
+    if (!target) {
+      return;
+    }
+    var reduce = false;
+    try {
+      reduce = !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (err) {
+      reduce = false;
+    }
+    if (typeof target.scrollIntoView === 'function') {
+      try {
+        target.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      } catch (err) {
+        target.scrollIntoView();
+      }
+    }
+    if (typeof target.focus === 'function') {
+      // 标题默认不可聚焦：仅在运行时补 tabindex="-1"（不进 Tab 序列，只供程序聚焦），
+      // 静态 HTML 保持无 tabindex，不改变既有键盘顺序。
+      try {
+        if (typeof target.hasAttribute === 'function' && typeof target.setAttribute === 'function' &&
+            !target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+        }
+      } catch (err) {
+        /* 环境不支持属性操作时忽略，仅做滚动定位 */
+      }
+      try {
+        target.focus({ preventScroll: true });
+      } catch (err) {
+        target.focus();
+      }
+    }
+  }
+
+  function onSubmit(event) {
       event.preventDefault();
       setBusy(true);
       setStatus('正在读取配置…', 'loading');
@@ -1369,6 +1596,7 @@
               els.result.innerHTML = renderResult(result);
             }
             renderPanel();
+            focusResult();
             if (state.lastResult) {
               syncShareUrl();
               refreshTools();

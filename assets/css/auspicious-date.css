@@ -23,6 +23,9 @@
   --ad-tip-neutral-soft: var(--surface-2);
   --ad-tip-neutral-line: var(--outline);
   --ad-on-accent: #FFFDF7;
+  /* 结果首位强调文字色：浅色沿用主色，暗色下单独提亮以保可读性 */
+  --ad-accent-text: var(--primary);
+  --ad-hero-bg: #FBF6EF;
 }
 
 /* 暗色：暖深褐灰底 + 赤陶主色，全部通过主题变量体系下发，组件内不写死色值 */
@@ -48,6 +51,8 @@
 
   --ad-accent: #D94E34;
   --ad-accent-ink: #1B1310;
+  --ad-accent-text: #F2A48D;
+  --ad-hero-bg: #241E1A;
   --ad-accent-soft: #3A231D;
   --ad-rule-line: #C8964E;
   --ad-tip-soft: #2E2418;
@@ -81,6 +86,8 @@
 
     --ad-accent: #D94E34;
     --ad-accent-ink: #1B1310;
+    --ad-accent-text: #F2A48D;
+    --ad-hero-bg: #241E1A;
     --ad-accent-soft: #3A231D;
     --ad-rule-line: #C8964E;
     --ad-tip-soft: #2E2418;
@@ -271,8 +278,152 @@
   color: var(--danger);
 }
 
+/* ---------- 结果首位概览（结论先行） ---------- */
+/* 查询完成后滚动定位到结果区，预留粘性底栏与吸顶偏移 */
+#result-title { scroll-margin-top: 84px; }
+#result-title:focus { outline: none; }
+#result-title:focus-visible { outline: 2px solid var(--ad-accent-text); outline-offset: 4px; }
+.ad-hero {
+  border: 1px solid var(--outline);
+  border-left: 4px solid var(--ad-accent-text);
+  border-radius: var(--radius);
+  background: var(--ad-hero-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.06);
+  padding: 16px 18px;
+}
+.ad-hero-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ad-accent-text);
+}
+.ad-hero-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 6px 0 0;
+}
+.ad-hero-left { min-width: 0; }
+.ad-hero-right { margin-left: auto; text-align: right; }
+.ad-hero-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+.ad-hero-week {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+/* 首位分值：右侧大号数字，与左侧日期形成强对比锚点 */
+.ad-hero-score {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.ad-hero-score b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ad-accent-text);
+}
+.ad-hero-score span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+}
+/* 一语道破为什么排第一：只来自引擎已返回的命中项 */
+.ad-hero-highlights {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--on-surface);
+}
+.ad-hero-highlights.is-empty { font-weight: 500; color: var(--on-surface-variant); }
+.ad-hero-tie {
+  margin: 10px 0 0;
+  padding-left: 9px;
+  border-left: 3px solid var(--ad-caution);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ad-caution);
+}
+.ad-hero-caliber {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
+/* ---------- 顶部合并提示栏（一行，替代原先多个独立色块） ---------- */
+.ad-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ad-notice-item {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ad-notice-item.is-partial { color: var(--ad-caution); background: var(--ad-caution-soft); }
+.ad-notice-item.is-warn { color: var(--danger); }
+.ad-notice-item.is-info { color: var(--primary); }
+.ad-notice-sep { color: var(--outline); }
+
+/* ---------- 口径与规则说明：默认折叠抽屉 ---------- */
+.ad-glance {
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.ad-glance > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  list-style: none;
+}
+.ad-glance > summary::-webkit-details-marker { display: none; }
+.ad-glance > summary::before {
+  content: "▸";
+  font-size: 11px;
+  color: var(--ad-accent-text);
+  transition: transform 0.15s ease;
+}
+.ad-glance[open] > summary { color: var(--on-surface); border-bottom: 1px solid var(--outline); }
+.ad-glance[open] > summary::before { transform: rotate(90deg); }
+.ad-glance > summary:focus-visible { outline: 2px solid var(--ad-accent-text); outline-offset: 2px; border-radius: 8px; }
+.ad-glance-body { padding: 2px 13px 10px; }
+.ad-glance-body .ad-note:first-child { margin-top: 4px; }
+
 /* ---------- 结果概览 ---------- */
-.ad-result-head { display: grid; gap: 10px; }
+.ad-result-head { display: grid; gap: 10px; margin: 12px 0 0; }
 .ad-summary-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ad-chip {
   font-size: 12px;
@@ -317,14 +468,50 @@
 .ad-block p + p { margin-top: 6px; }
 
 /* ---------- 逐日结果 ---------- */
-.ad-days { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.ad-days { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .ad-day {
   border: 1px solid var(--outline);
   border-radius: var(--radius);
   background: var(--surface-2);
-  padding: 14px 16px;
+  padding: 12px 14px;
 }
 .ad-day.is-rejected { background: var(--surface); border-style: dashed; }
+/* 本次排列首位：加粗左侧强调条与底色，与其余卡片形成层级差 */
+.ad-day.is-top {
+  border-left: 4px solid var(--ad-accent-text);
+  background: var(--ad-hero-bg);
+  padding-left: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.ad-day.is-top .ad-day-date { font-size: 20px; }
+.ad-day.is-top .ad-day-score b { font-size: 18px; color: var(--ad-accent-text); }
+/* 仅基准分的日期：降低存在感，让有规则命中的前几天自然突出 */
+/* 基准分（无规则命中）日卡：去底色、去阴影、虚线弱边框，让注意力落到有命中的日期 */
+.ad-day.is-base {
+  background: transparent;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--outline) 60%, transparent);
+  box-shadow: none;
+  color: var(--on-surface-variant);
+  padding: 9px 12px;   /* 体量同时收缩，注意力自然让给有命中的日期 */
+  border-radius: 10px;
+}
+.ad-day.is-base .ad-day-date { color: var(--on-surface-variant); font-size: 16px; }
+.ad-day.is-base .ad-day-score b { color: var(--on-surface-variant); }
+.ad-day.is-base .ad-meter-fill { background: color-mix(in srgb, var(--outline) 70%, transparent); }
+/* 分值色阶：≥75 满色，50–75 为 72% 强度，便于扫读时区分第一梯队 */
+.ad-meter-fill.is-tier-high { background: var(--ad-accent-text); }
+.ad-meter-fill.is-tier-mid { background: color-mix(in srgb, var(--ad-accent-text) 68%, var(--outline)); }
+.ad-day-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ad-accent-text);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.ad-day-week { font-size: 12px; color: var(--on-surface-variant); }
+.ad-note.is-quiet { font-size: 12px; color: var(--on-surface-variant); opacity: 0.9; }
 .ad-day-head {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px;
   margin: 0 0 8px;
@@ -337,15 +524,71 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px; color: var(--on-surface-variant);
 }
-.ad-day-score {
+.ad-day-score-wrap {
   margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 96px;
+}
+.ad-day-score {
+  margin-left: 0;
   font-size: 13px;
   color: var(--on-surface-variant);
 }
 .ad-day-score b { font-size: 16px; color: var(--on-surface); }
+/* 有规则命中的日期：分值用主题色加粗，与基准分拉开层次 */
+.ad-day:not(.is-base):not(.is-top) .ad-day-score b { color: var(--ad-accent-text); font-weight: 700; }
+/* 分值进度条：只示意同一次查询内的相对高低（50 基线 → 100） */
+.ad-meter {
+  display: block;
+  width: 96px;
+  max-width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.ad-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ad-accent-text);
+}
+/* 提示类规则徽标：无需展开卡片即可看到风险 */
+.ad-day-flag {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.7;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 7px;
+  white-space: nowrap;
+  background: var(--surface);
+}
+.ad-day-flag.is-warning { color: var(--danger); border-width: 2px; }
+.ad-day-flag.is-caution { color: var(--ad-caution); border-width: 2px; background: var(--ad-caution-soft); }
+.ad-day-flag.is-info { color: var(--ad-never-strong); }
 .ad-kv { margin: 0; }
 .ad-kv dt { font-size: 12px; }
 .ad-kv dd { font-size: 14px; }
+/* 8 个基础字段：2 列 × 4 行紧凑网格，单卡高度压到约一半 */
+.ad-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  margin: 0;
+}
+.ad-fact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
+.ad-fact dt { font-size: 10.5px; line-height: 1.45; color: var(--on-surface-variant); }
+.ad-fact dd {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
+}
 
 /* ---------- advisory 可见层（永不可被折叠隐藏） ---------- */
 .ad-advisories {
@@ -465,7 +708,17 @@
   .ad-kv dd { margin-bottom: 8px; }
   .ad-panel-grid { grid-template-columns: 1fr; }
   .ad-day { padding: 12px; }
-  .ad-day-score { margin-left: 0; width: 100%; }
+  .ad-day-score { margin-left: 0; width: auto; }
+  /* 窄屏也保持双列紧凑网格，否则 8 个字段又会撑成 8 行 */
+  .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+  /* 长值字段在窄屏跨两列，避免被挤成两行 */
+  .ad-facts .ad-fact.is-wide { grid-column: 1 / -1; }
+  .ad-fact dd { margin-bottom: 0; }
+  .ad-hero { padding: 13px 14px; }
+  .ad-hero-main { gap: 8px 12px; }
+  .ad-hero-score b { font-size: 32px; }
+  .ad-glance > summary { padding: 9px 11px; }
+  .ad-glance-body { padding: 2px 11px 10px; }
 }
 
 @media (max-width: 560px) {
@@ -506,8 +759,12 @@
 @media (max-width: 560px) {
   .ad-reserved { padding: 10px; }
   .ad-reserved-list li { grid-template-columns: 1fr; }
-  .ad-day-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  /* 窄屏仍保持横向流式：日期与周一行、名次与徽标一行、分值与进度条一行 */
+  .ad-day-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .ad-day-score-wrap { margin-left: 0; align-items: center; width: 100%; flex-direction: row; gap: 8px; }
   .ad-day-score { font-size: 12px; }
+  .ad-meter { width: 96px; flex: 1 1 auto; max-width: 180px; }
+  .ad-day-badge { font-size: 10.5px; }
   .ad-panel-grid { grid-template-columns: 1fr; }
   .ad-legend li { grid-template-columns: 1fr; }
   .ad-skip { font-size: 13px; }
@@ -608,6 +865,9 @@
 }
 
 @media (max-width: 720px) {
+  .ad-hero-date { font-size: 22px; }
+  .ad-day.is-top .ad-day-date { font-size: 18px; }
+
   .ad-sticky:not([hidden]) {
     display: flex;
     gap: 10px;

@@ -43,4 +43,6 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
+# 2026-12-13 换名：v2 为主入口（GSC 对旧 URL 持续「无法抓取」），原路径保留兼容
+Sitemap: https://3310zx.github.io/xuanxue-toolkit/sitemap-v2.xml
 Sitemap: https://3310zx.github.io/xuanxue-toolkit/sitemap.xml

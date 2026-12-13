@@ -1,0 +1,123 @@
+/* assets/css/nav-overflow.css
+ * Priority+ 自适应溢出导航（新增文件，零依赖、无构建步骤）。
+ *
+ * 只做两件事：
+ *   1) 视口 ≥720px：顶栏还原为单行 nowrap，为「更多」按钮与下拉面板提供样式；
+ *   2) 视口 <720px：完全不介入，沿用 base.css / home.css 既有换行行为。
+ *
+ * 约定：全部颜色取自 base.css 既有 CSS 变量（--surface / --surface-2 / --on-surface /
+ * --on-surface-variant / --outline / --primary / --primary-soft / --radius / --shadow），
+ * 不硬编码任何色值，三态主题（跟随 / 浅色 / 深色）自动跟随。
+ * 不改动 base.css、home.css 的任何既有规则；本文件仅做声明式补充与更高优先级覆盖。
+ */
+
+/* ---------- 「更多」容器：<720px 一律不参与布局 ---------- */
+.nav-overflow { display: none; }
+.nav-overflow[hidden] { display: none !important; }
+
+@media (min-width: 720px) {
+  .nav-overflow {
+    display: flex;
+    position: relative;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+
+  /* 顶栏在 ≥720px 统一为单行：品牌 → 导航 → 更多 → 主题切换
+     （与既有桌面视觉顺序一致；仅覆盖“导航独占一行并换行”的窄屏规则）。
+     flex-wrap: nowrap 是 priority+ 的前提：否则导航会整块折到下一行而不是进入溢出计算。 */
+  .site-header .wrap { flex-wrap: nowrap; }
+  .site-header .wrap > .hm-brand,
+  .site-header .wrap > .brand { order: 1; flex: 0 0 auto; }
+  .site-header .wrap > .nav.nav-overflow__list {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    margin-left: auto;
+    flex-wrap: nowrap;
+    row-gap: 0;
+    justify-content: flex-end;
+  }
+  .site-header .wrap > .nav.nav-overflow__list > a { flex: 0 0 auto; white-space: nowrap; }
+  .site-header .wrap > .nav-overflow { order: 3; }
+  .site-header .wrap > .theme-switch { order: 4; margin-left: 0; flex: 0 0 auto; }
+}
+
+/* ---------- 「更多」按钮：与 .nav a 同一套视觉语言 ---------- */
+.nav-overflow__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.nav-overflow__btn:hover { color: var(--on-surface); background: var(--surface-2); }
+.nav-overflow__btn[aria-expanded="true"] { color: var(--on-surface); background: var(--surface-2); }
+/* 当前页被收进「更多」时，按钮本身显示当前页高亮（与 .nav a[aria-current="page"] 一致） */
+.nav-overflow__btn.is-current { color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+/* 首页 home.css 把导航项内边距收窄为 6px 8px，这里跟随以保持同一视觉节奏
+   （:has 不支持的浏览器回退为 6px 10px，仍是 base.css 的标准内边距） */
+.site-header:has(.hm-brand) .nav-overflow__btn { padding: 6px 8px; }
+.nav-overflow__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.nav-overflow__chev {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  margin-top: 1px;
+  transition: transform .12s ease-out;
+}
+.nav-overflow__btn[aria-expanded="true"] .nav-overflow__chev { transform: rotate(180deg); }
+
+/* ---------- 下拉面板 ---------- */
+.nav-overflow__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 148px;
+  max-width: min(78vw, 260px);
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--surface);
+  color: var(--on-surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.nav-overflow__panel[hidden] { display: none !important; }
+
+.nav-overflow__panel a {
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 7px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.nav-overflow__panel a:hover { color: var(--on-surface); background: var(--surface-2); }
+.nav-overflow__panel a[aria-current="page"] { color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+.nav-overflow__panel a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-overflow__chev { transition: none; }
+}

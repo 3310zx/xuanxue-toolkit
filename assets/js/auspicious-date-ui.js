@@ -330,6 +330,16 @@
 
   var COVERAGE_LABEL = { full: '完整', partial: '部分', none: '无' };
 
+  // 下拉选项的后缀状态词：短语化，避免把后台配置字段直出给用户。
+  var COVERAGE_TAG = { full: '完整规则', partial: '部分规则', none: '暂未开放' };
+
+  // 选中「部分 / 无覆盖」事项时才出现的轻量提示条文案（覆盖说明本身仍来自事项配置）。
+  var COVERAGE_TIP = {
+    partial: '该事项规则覆盖不完整：结论只反映已覆盖的维度，未覆盖维度既不计入分子也不计入分母。',
+    none: '该事项暂无可用规则：查询会直接返回「规则数据不足」，既不生成分值也不排序。'
+  };
+
+
   var CONFIG_ERROR_PREFIX = '配置加载失败：';
 
   // 配置读取失败与用户输入校验失败必须使用不同状态，避免把配置故障误导为填写错误。
@@ -545,11 +555,26 @@
     var head = '<option value="">请选择事项（来自事项配置）</option>';
     var body = list.map(function (ev) {
       var coverage = ev.ruleCoverage || 'partial';
-      var suffix = coverage === 'none' ? '（规则覆盖：无，暂不可评分）' : '（规则覆盖：' + coverageLabel(coverage) + '）';
-      return '<option value="' + esc(ev.id) + '" data-coverage="' + esc(coverage) + '">' +
-        esc(ev.name) + suffix + '</option>';
+      var tag = COVERAGE_TAG[coverage] || COVERAGE_TAG.partial;
+      var disabled = coverage === 'none' ? ' disabled aria-disabled="true"' : '';
+      return '<option value="' + esc(ev.id) + '" data-coverage="' + esc(coverage) + '"' + disabled + '>' +
+        esc(ev.name) + ' · ' + esc(tag) + '</option>';
     }).join('');
     return head + body;
+  }
+
+  // 事项状态提示条：只在选中「部分规则 / 暂未开放」事项时出现，替代原来常驻的三行长解释。
+  function renderEventTip(event) {
+    if (!event) {
+      return '';
+    }
+    var coverage = event.ruleCoverage || 'partial';
+    var body = COVERAGE_TIP[coverage];
+    if (!body) {
+      return '';
+    }
+    return '<span class="ad-tip-tag" data-coverage="' + esc(coverage) + '">' + esc(COVERAGE_TAG[coverage] || '') +
+      '</span><span class="ad-tip-text">' + esc(body) + '</span>';
   }
 
   function renderCoverageChip(coverage) {
@@ -1041,15 +1066,42 @@
       esc(String(result.ruleStats.enabled)) + ' 条 · 本事项适用 ' + esc(String(result.ruleStats.applicable)) + ' 条。</p>'
       : '');
 
-    return '<div class="ad-panel-grid">' +
-      '<div class="ad-panel-block"><h3>版本信息</h3>' + versionBlock + '</div>' +
-      '<div class="ad-panel-block"><h3>规则来源核验状态</h3>' + sourceBlock + '</div>' +
-      '<div class="ad-panel-block"><h3>当前事项规则覆盖</h3>' + coverageBlock + '</div>' +
-      '<div class="ad-panel-block"><h3>已知限制</h3>' + limitsBlock + '</div>' +
-      '<div class="ad-panel-block"><h3>本次计算口径</h3>' + caliberBlock + '</div>' +
-      '<div class="ad-panel-block"><h3>出生信息与数据处置</h3><p class="ad-note">' + esc(TEXT.PRIVACY) +
-      '</p><p class="ad-note">' + esc(TEXT.ZODIAC_NOTE) + '</p></div>' +
-      '</div>';
+    // 默认可见层：只留一行状态摘要 + 数据处置（隐私披露必须常驻可见，不进折叠）
+    var leadChip = event
+      ? renderCoverageChip(event.ruleCoverage)
+      : '<span class="ad-chip">尚未选择事项</span>';
+    var leadText = event
+      ? '当前事项：' + esc(event.name || event.id || '—') + '（' + esc(event.id || '') + '）'
+      : '选择事项后会显示该事项的规则覆盖状态。';
+    var sourceLine = '规则库共 ' + esc(String(src.total)) + ' 条：已核验可追溯 ' + esc(String(src.traceable)) +
+      ' 条 · 待核验 ' + esc(String(src.pending)) + ' 条 · 不可追溯 ' + esc(String(src.non_traceable)) + ' 条。';
+
+    return '<div class="ad-panel-lead">' +
+        '<p class="ad-panel-lead-line">' + leadChip + '<span class="ad-panel-lead-text">' + leadText + '</span></p>' +
+        '<p class="ad-note">' + sourceLine + '版本与核验明细见下方折叠项。</p>' +
+        '<p class="ad-note"><strong>出生信息与数据处置</strong>：' + esc(TEXT.PRIVACY) + '</p>' +
+        '<p class="ad-note">' + esc(TEXT.ZODIAC_NOTE) + '</p>' +
+      '</div>' +
+      '<details class="ad-acc" data-acc="version">' +
+        '<summary>查看规则库版本与核验状态（' + esc(String(src.total)) + ' 条规则 · 待核验 ' + esc(String(src.pending)) + ' 条）</summary>' +
+        '<div class="ad-acc-body"><div class="ad-panel-grid">' +
+          '<div class="ad-panel-block"><h3>版本信息</h3>' + versionBlock + '</div>' +
+          '<div class="ad-panel-block"><h3>规则来源核验状态</h3>' + sourceBlock + '</div>' +
+        '</div></div>' +
+      '</details>' +
+      '<details class="ad-acc" data-acc="caliber">' +
+        '<summary>查看计算公式与已知限制</summary>' +
+        '<div class="ad-acc-body"><div class="ad-panel-grid">' +
+          '<div class="ad-panel-block"><h3>本次计算口径</h3>' + caliberBlock + '</div>' +
+          '<div class="ad-panel-block"><h3>已知限制</h3>' + limitsBlock + '</div>' +
+        '</div></div>' +
+      '</details>' +
+      '<details class="ad-acc" data-acc="coverage">' +
+        '<summary>查看当前事项规则覆盖说明</summary>' +
+        '<div class="ad-acc-body"><div class="ad-panel-grid">' +
+          '<div class="ad-panel-block"><h3>当前事项规则覆盖</h3>' + coverageBlock + '</div>' +
+        '</div></div>' +
+      '</details>';
   }
 
   /* ---------------- 浏览器交互 ---------------- */
@@ -1078,6 +1130,7 @@
     var els = {
       form: form,
       event: doc.getElementById('eventId'),
+      eventTip: doc.getElementById('eventTip'),
       start: doc.getElementById('startDate'),
       end: doc.getElementById('endDate'),
       birth: doc.getElementById('birthDate'),
@@ -1244,12 +1297,27 @@
       }
     }
 
+    function syncEventTip() {
+      if (!els.eventTip) {
+        return;
+      }
+      var html = renderEventTip(currentEvent());
+      els.eventTip.innerHTML = html;
+      if (html) {
+        els.eventTip.removeAttribute('hidden');
+      } else {
+        els.eventTip.setAttribute('hidden', 'hidden');
+        els.eventTip.innerHTML = '';
+      }
+    }
+
     function syncEventDependents() {
       var ev = currentEvent();
       var id = ev ? ev.id : '';
       var birthOk = !!id && supportsBirthZodiac(state.rules, id);
       var dirOk = !!id && supportsTravelDirection(state.rules, id);
 
+      syncEventTip();
       applyFieldState(els.birthField, els.birthNote, birthOk,
         birthOk ? '已启用：该事项规则集中含「日冲本人生肖」维度，仅取立春口径年支，不做八字匹配。'
           : '当前事项的规则集中没有依赖当事人年支的规则，因此本项不启用。');
@@ -1621,6 +1689,7 @@
     supportsBirthZodiac: supportsBirthZodiac,
     supportsTravelDirection: supportsTravelDirection,
     renderEventOptions: renderEventOptions,
+    renderEventTip: renderEventTip,
     renderCoverageChip: renderCoverageChip,
     renderAdvisoryBlock: renderAdvisoryBlock,
     renderAdvisoryLegend: renderAdvisoryLegend,

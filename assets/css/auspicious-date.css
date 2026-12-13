@@ -12,8 +12,20 @@
   --ad-ok-soft: #E7F0E9;
   --ad-never-strong: #4A6B86;
   --ad-never-thin: #3E8C5A;
+  /* Warm Editorial 语义层：赤陶主色与左红线 Callout，浅色沿用主题 primary */
+  --ad-accent: var(--primary);
+  --ad-accent-ink: var(--on-surface);
+  --ad-accent-soft: var(--primary-soft);
+  --ad-rule-line: var(--danger);
+  --ad-tip-soft: var(--ad-caution-soft);
+  --ad-tip-line: var(--ad-caution-line);
+  --ad-tip-ink: var(--ad-caution);
+  --ad-tip-neutral-soft: var(--surface-2);
+  --ad-tip-neutral-line: var(--outline);
+  --ad-on-accent: #FFFDF7;
 }
 
+/* 暗色：暖深褐灰底 + 赤陶主色，全部通过主题变量体系下发，组件内不写死色值 */
 :root[data-theme="dark"] {
   --ad-caution: #E0B166;
   --ad-caution-soft: #33280F;
@@ -23,7 +35,66 @@
   --ad-ok-soft: #1E2A22;
   --ad-never-strong: #8FB4CE;
   --ad-never-thin: #7FC79A;
+
+  --surface: #191816;
+  --surface-2: #22201E;
+  --surface-3: #2C2925;
+  --on-surface: #F0E9DF;
+  --on-surface-variant: #ADA294;
+  --outline: #3A352F;
+  --primary: #D94E34;
+  --primary-soft: #3A231D;
+  --danger: #E4715B;
+
+  --ad-accent: #D94E34;
+  --ad-accent-ink: #1B1310;
+  --ad-accent-soft: #3A231D;
+  --ad-rule-line: #C8964E;
+  --ad-tip-soft: #2E2418;
+  --ad-tip-line: #5C4A22;
+  --ad-tip-ink: #E0B166;
+  --ad-tip-neutral-soft: #24211D;
+  --ad-tip-neutral-line: #3A352F;
+  --ad-on-accent: #1B1310;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ad-caution: #E0B166;
+    --ad-caution-soft: #33280F;
+    --ad-caution-line: #5C4A22;
+    --ad-warning-soft: #3A211D;
+    --ad-ok: #8FBFA0;
+    --ad-ok-soft: #1E2A22;
+    --ad-never-strong: #8FB4CE;
+    --ad-never-thin: #7FC79A;
+
+    --surface: #191816;
+    --surface-2: #22201E;
+    --surface-3: #2C2925;
+    --on-surface: #F0E9DF;
+    --on-surface-variant: #ADA294;
+    --outline: #3A352F;
+    --primary: #D94E34;
+    --primary-soft: #3A231D;
+    --danger: #E4715B;
+
+    --ad-accent: #D94E34;
+    --ad-accent-ink: #1B1310;
+    --ad-accent-soft: #3A231D;
+    --ad-rule-line: #C8964E;
+    --ad-tip-soft: #2E2418;
+    --ad-tip-line: #5C4A22;
+    --ad-tip-ink: #E0B166;
+    --ad-tip-neutral-soft: #24211D;
+    --ad-tip-neutral-line: #3A352F;
+    --ad-on-accent: #1B1310;
+  }
+}
+
+/* 主按钮文字色统一由变量下发（暗色赤陶底配深色字，保证对比度） */
+.btn,
+.ad-skip { color: var(--ad-on-accent); }
 
 /* ---------- 分步表单 ---------- */
 .ad-steps { display: grid; gap: 12px; margin: 0; }
@@ -60,26 +131,25 @@
 .ad-fold[open] > summary { margin-bottom: 10px; }
 .ad-fold-body { padding-top: 2px; }
 
-/* ---------- L3 预留区：只标注，不给输入框 ---------- */
+/* ---------- L3 预留区：只标注，不给输入框（现收进第三步折叠项内） ---------- */
 .ad-reserved {
-  margin: 14px 0 0;
-  padding: 12px;
-  border: 1px dashed var(--outline);
-  border-radius: var(--radius);
-  background: var(--surface-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .ad-reserved-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--on-surface); }
 .ad-reserved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ad-reserved-list li {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 8px 10px;
   align-items: baseline;
   font-size: 13px;
   color: var(--on-surface-variant);
   border-left: 3px solid var(--outline);
   padding: 4px 0 4px 10px;
-  background: var(--surface);
+  background: var(--surface-2);
   border-radius: 0 8px 8px 0;
 }
 .ad-reserved .ad-reserved-name { color: var(--on-surface); font-weight: 600; }
@@ -93,6 +163,98 @@
   padding: 0 5px;
   white-space: nowrap;
 }
+
+/* ---------- 首屏脚注（替代原大块 L3 预留区） ---------- */
+.ad-footnote {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
+
+/* ---------- 事项状态提示条：仅选中「部分 / 无覆盖」时出现 ---------- */
+.ad-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--ad-tip-neutral-line);
+  border-left: 3px solid var(--ad-tip-ink);
+  border-radius: 0 8px 8px 0;
+  background: var(--ad-tip-neutral-soft);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+}
+.ad-tip[hidden] { display: none; }
+.ad-tip-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--ad-tip-ink);
+  background: var(--ad-tip-soft);
+  border: 1px solid var(--ad-tip-line);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+.ad-tip-tag[data-coverage="none"] { color: var(--danger); }
+.ad-tip-text { flex: 1 1 12ch; min-width: 0; }
+
+/* ---------- 左红线 Callout：看结果前先读这 4 条 ---------- */
+.ad-callout {
+  margin: 12px 0 0;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid var(--outline);
+  border-left: 4px solid var(--ad-rule-line);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+}
+.ad-callout-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.ad-callout .ad-rules { margin: 0; }
+
+/* ---------- 无框 Accordion（数据透明度二级信息） ---------- */
+.ad-acc {
+  margin: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--outline);
+  padding: 0;
+  background: transparent;
+}
+.ad-acc-reserved { margin-top: 12px; }
+.ad-acc > summary {
+  cursor: pointer;
+  list-style-position: inside;
+  padding: 10px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-surface);
+  border-radius: 8px;
+}
+.ad-acc > summary::marker { color: var(--ad-accent); }
+.ad-acc > summary:hover { color: var(--ad-accent); }
+.ad-acc[open] > summary { color: var(--ad-accent); }
+.ad-acc > summary:focus-visible { outline: 2px solid var(--ad-accent); outline-offset: 2px; }
+.ad-acc-body { padding: 2px 0 4px; }
+.ad-acc-body .ad-panel-grid { margin-top: 0; }
+
+/* ---------- 数据透明度默认可见层 ---------- */
+.ad-panel-lead { display: grid; gap: 6px; }
+.ad-panel-lead-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+}
+.ad-panel-lead-text { font-size: 13px; color: var(--on-surface); font-weight: 600; }
+.ad-panel-lead .ad-note { margin: 0; }
 
 /* ---------- 状态反馈 ---------- */
 .ad-status { margin-top: 12px; }
@@ -323,7 +485,7 @@
 /* ---------- 表单容器：字段集与跳转链接 ---------- */
 .ad-skip {
   position: absolute; left: -9999px; top: 0; z-index: 50;
-  background: var(--primary); color: #fff; padding: 8px 14px; border-radius: 0 0 10px 0;
+  background: var(--primary); color: var(--ad-on-accent); padding: 8px 14px; border-radius: 0 0 10px 0;
   font-size: 14px; text-decoration: none;
 }
 .ad-skip:focus { left: 0; }
@@ -357,9 +519,9 @@
 .ad-history {
   margin-top: 14px;
   padding: 14px 16px;
-  border: 1px solid #E7DFD2;
+  border: 1px solid var(--outline);
   border-radius: 12px;
-  background: #FFFDF8;
+  background: var(--surface);
 }
 
 .ad-history[hidden] {
@@ -401,9 +563,9 @@
   display: inline-flex;
   max-width: 100%;
   padding: 6px 10px;
-  border: 1px solid #E0D6C6;
+  border: 1px solid var(--outline);
   border-radius: 999px;
-  background: #FFFFFF;
+  background: var(--surface-2);
   color: inherit;
   font: inherit;
   font-size: 13px;
@@ -416,7 +578,7 @@
 
 .ad-history-item:hover,
 .ad-history-item:focus-visible {
-  border-color: #C9A97A;
+  border-color: var(--ad-accent);
 }
 
 .ad-tools {
@@ -457,8 +619,8 @@
     max-width: 100%;
     box-sizing: border-box;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(251, 248, 242, 0.96);
-    border-top: 1px solid #E7DFD2;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border-top: 1px solid var(--outline);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }

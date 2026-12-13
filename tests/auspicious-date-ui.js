@@ -118,8 +118,8 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   const g = '1. 模块与事项下拉';
   const api = ['UI_VERSION', 'MAX_RANGE_DAYS', 'DIRECTIONS', 'TEXT', 'LEVEL_META', 'esc', 'fmtScore',
     'validateQuery', 'diffDays', 'supportsBirthZodiac', 'supportsTravelDirection', 'renderEventOptions',
-    'renderCoverageChip', 'renderAdvisoryBlock', 'renderAdvisoryLegend', 'renderDayCard', 'renderResult',
-    'renderTransparency', 'summarizeSources', 'boot'];
+    'renderEventTip', 'renderCoverageChip', 'renderAdvisoryBlock', 'renderAdvisoryLegend', 'renderDayCard',
+    'renderResult', 'renderTransparency', 'summarizeSources', 'boot'];
   const missing = api.filter((k) => typeof ui[k] === 'undefined');
   eq(g, 'UI 模块公开 API 齐全（无缺失项）', [], missing);
 
@@ -133,12 +133,34 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   eq(g, '下拉选项数 = 事项数 + 占位项', eventsList.length + 1, optionValues.length);
   eq(g, '下拉 value 集合 = 事项配置 id 集合（不硬编码第二套事项）',
     eventsList.map((e) => e.id).sort(), optionValues.filter(Boolean).sort());
-  ok(g, '下拉含装修（coverage=none）且标注不可评分',
-    /<option value="renovation"[^>]*data-coverage="none"[^>]*>[^<]*暂不可评分/.test(optionsHtml),
-    '选项文本须如实说明该事项暂无可用规则');
+  ok(g, '下拉文案短语化为状态词、不再直出后台字段',
+    optionsHtml.indexOf('规则覆盖：') < 0 && optionsHtml.indexOf('（规则覆盖') < 0,
+    '下拉中不得出现「（规则覆盖：…）」这类配置字段直出');
+  ok(g, '下拉含结婚（coverage=partial）并标注部分规则',
+    /<option value="marriage"[^>]*data-coverage="partial"[^>]*>[^<]*· 部分规则/.test(optionsHtml),
+    optionsHtml.slice(0, 400));
+  ok(g, '下拉含装修（coverage=none）标注暂未开放且置灰禁用',
+    /<option value="renovation"[^>]*data-coverage="none"[^>]*disabled[^>]*>[^<]*· 暂未开放/.test(optionsHtml),
+    optionsHtml.slice(0, 400));
+  ok(g, '未开放项带 aria-disabled 并保持 truthful 文案',
+    /<option value="renovation"[^>]*aria-disabled="true"/.test(optionsHtml) &&
+    optionsHtml.indexOf('暂未开放') >= 0,
+    '禁用项的文案须仍如实说明该事项不可用');
 
   const names = eventsList.map((e) => e.name);
   eq(g, '下拉文本使用配置内事项名', names.length, names.filter((n) => optionsHtml.indexOf(n) >= 0).length);
+
+  // 提示条：仅 partial / none 出现，且文案如实；full 不出现
+  const tipPartial = ui.renderEventTip(eventsList.find((e) => e.id === 'marriage'));
+  ok(g, '选中部分覆盖事项时出现提示条并带状态属性',
+    tipPartial.indexOf('data-coverage="partial"') >= 0 && tipPartial.indexOf('部分规则') >= 0, tipPartial);
+  ok(g, '部分覆盖提示条如实说明未覆盖维度不计入分子分母',
+    tipPartial.indexOf('不计入分子') >= 0 && tipPartial.indexOf('不计入分母') >= 0, tipPartial);
+  const tipNone = ui.renderEventTip(eventsList.find((e) => e.id === 'renovation'));
+  ok(g, '选中无覆盖事项时提示条如实说明不评分不排序',
+    tipNone.indexOf('data-coverage="none"') >= 0 && tipNone.indexOf('既不生成分值也不排序') >= 0, tipNone);
+  eq(g, '覆盖完整事项不渲染提示条（不常驻占位）', '', ui.renderEventTip({ id: 'x', name: 'x', ruleCoverage: 'full' }));
+  eq(g, '未选事项时不渲染提示条', '', ui.renderEventTip(null));
 })();
 
 // ============ 2. 覆盖状态：partial / none ============
@@ -403,15 +425,32 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   ok(g, '不存在 tabindex="-1" 破坏键盘顺序', pageHtml.indexOf('tabindex="-1"') < 0);
   ok(g, '折叠区使用原生 details/summary', pageHtml.indexOf('<details') >= 0 && pageHtml.indexOf('<summary') >= 0);
 
-  // L3 预留区：只标注暂不可用，无输入框
+  // L3 预留区：只标注暂不可用，无输入框；已从第一步表单收起，明细移入第三步折叠项
+  const formStart = pageHtml.indexOf('id="adForm"');
+  const formEnd = pageHtml.indexOf('</form>', formStart);
+  const formHtml = formStart >= 0 ? pageHtml.slice(formStart, formEnd) : '';
+  ok(g, '第一步表单内不再出现大块 L3 预留区', formHtml.length > 0 && formHtml.indexOf('ad-reserved') < 0,
+    'L3 大块已移出表单，避免把「查询」按钮挤出首屏');
+  ok(g, '第一步表单只以一行灰字脚注说明 L3 不开放',
+    /<p class="ad-footnote">[^<]*L3 预留条件/.test(formHtml), '表单内保留极小脚注即可');
+  ok(g, 'L3 脚注指向第三步数据透明度', formHtml.indexOf('第三步 · 数据透明度') >= 0,
+    '脚注需指明明细位置，不能只删不交代');
+  const submitIdx = formHtml.indexOf('id="adSubmit"');
+  const footnoteIdx = formHtml.indexOf('ad-footnote');
+  ok(g, '查询按钮排在 L1/L2 与脚注之后且未被大块内容挤开',
+    submitIdx > footnoteIdx && footnoteIdx > 0, '首屏即可看到查询按钮');
+
   const l3Start = pageHtml.indexOf('id="adL3"');
   const l3End = pageHtml.indexOf('</section>', l3Start);
   const l3 = l3Start >= 0 ? pageHtml.slice(l3Start, l3End) : '';
-  ok(g, 'L3 预留区存在', l3Start >= 0);
+  ok(g, 'L3 预留区存在（收进第三步折叠项）', l3Start >= 0 && /<details[^>]*id="adL3"/.test(pageHtml));
   ok(g, 'L3 预留区不含输入控件', l3.length > 0 && !/<(input|select|textarea)/.test(l3));
   eq(g, 'L3 三项均带「暂不可用」标记', 3, (l3.match(/ad-tag-off/g) || []).length);
   ok(g, 'L3 明确本版不渲染无效输入控件', l3.indexOf('不渲染任何输入控件') >= 0);
   ok(g, 'L3 列出出生时辰/出生地/流派', l3.indexOf('出生时辰') >= 0 && l3.indexOf('出生地') >= 0 && l3.indexOf('流派') >= 0);
+  ok(g, 'L3 折叠项 summary 明示 3 项且本版不开放',
+    /<summary[^>]*>[^<]*L3 预留条件[^<]*3 项[^<]*不开放/.test(l3) || l3.indexOf('3 项') >= 0,
+    '折叠标题须让用户知道里面是什么、是否可用');
 
   // 脚本来源：全部同源、无第三方分析
   const srcRe = /<script[^>]+src="([^"]+)"/g;
@@ -464,13 +503,26 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   ok(g, '复用站点样式体系', pageHtml.indexOf('base.css') >= 0 && pageHtml.indexOf('wuxing-tokens.css') >= 0);
 })();
 
-// ============ 10. 透明面板 ============
+// ============ 10. 透明面板（折叠分级） ============
 (function () {
   const g = '10. 透明面板';
   const panel = ui.renderTransparency(panelCtx(resMarriage));
   ['规则集版本', '历法库版本', '来源核验状态', '规则覆盖', '已知限制', '计算口径'].forEach((label) => {
-    ok(g, '面板含「' + label + '」', panel.indexOf(label) >= 0);
+    ok(g, '面板含「' + label + '」（折叠后仍在 DOM 内）', panel.indexOf(label) >= 0);
   });
+  // 折叠分级：默认层保留关键披露，其余收进无框 Accordion
+  const accCount = (panel.match(/<details class="ad-acc"/g) || []).length;
+  ok(g, '其余信息收进 2–3 个无框 Accordion', accCount >= 2 && accCount <= 3, 'Accordion 数=' + accCount);
+  ok(g, 'Accordion 标题含规则库版本与核验状态条目数',
+    /<summary[^>]*>[^<]*规则库版本[^<]*核验状态[^<]*15[^<]*条规则[^<]*待核验[^<]*14[^<]*条/.test(panel),
+    '标题须带规则总条数与待核验条数，如「查看规则库版本与核验状态（15 条规则 · 待核验 14 条）」');
+  ok(g, 'Accordion 标题含计算公式与已知限制',
+    /<summary[^>]*>[^<]*计算公式[^<]*已知限制/.test(panel), '标题形如「查看计算公式与已知限制」');
+  ok(g, 'Accordion 默认全部收起', (panel.match(/<details class="ad-acc"[^>]*open/g) || []).length === 0);
+  ok(g, '默认可见区保留覆盖说明与来源统计摘要',
+    /class="ad-panel-lead"/.test(panel) && panel.indexOf('data-coverage=') >= 0, panel.slice(0, 300));
+  ok(g, '默认可见区不隐藏规则覆盖状态', /class="ad-panel-lead"[\s\S]*data-coverage=/.test(panel));
+
   const stats = ui.summarizeSources(config.rules);
   eq(g, '来源状态统计与规则配置一致（traceable 0）', 0, stats.traceable);
   eq(g, '来源状态统计：待核验条数', 14, stats.pending);
@@ -479,6 +531,70 @@ const day1210 = findDay(resMarriage, '2026-12-10');
   ok(g, '面板说明出生信息仅本地处理', panel.indexOf('内存') >= 0 || panel.indexOf('不上传') >= 0);
   ok(g, '页面说明不写 localStorage', pageHtml.indexOf('localStorage') >= 0 || ui.TEXT.PRIVACY.indexOf('localStorage') >= 0);
   eq(g, '规则总条数与配置一致', config.rules.rules.length, stats.total);
+
+  // 隐私与数据处置不得因折叠而降级：必须落在默认可见层，且不可被折叠隐藏
+  const leadEnd = panel.indexOf('</details>');
+  const lead = panel.slice(0, panel.indexOf('<details'));
+  ok(g, '隐私披露位于默认可见层（未被折叠）',
+    lead.indexOf(ui.TEXT.PRIVACY) >= 0 && lead.indexOf('出生信息与数据处置') >= 0, '折叠不得吞掉隐私披露');
+  ok(g, '隐私披露在 DOM 中只出现一次（不重复弱化）',
+    (panel.split(ui.TEXT.PRIVACY).length - 1) === 1, String((panel.split(ui.TEXT.PRIVACY).length - 1)));
+  ok(g, '核心阅读 4 条仍在页面默认展开区且不在 details 内',
+    pageHtml.indexOf('看结果前先读这 4 条') >= 0
+    && pageHtml.indexOf('class="ad-callout"') >= 0
+    && pageHtml.indexOf('看结果前先读这 4 条') < pageHtml.indexOf('id="adPanel"'),
+    '4 条应在第三步开头以 Callout 常驻展示');
+  ok(g, '4 条核心说明完整保留（口径/分母/advisory/结论边界）',
+    ['分值口径', '不计入分母的情况', '提示类规则不进评分', '结论边界'].every((k) => pageHtml.indexOf(k) >= 0));
+  ok(g, 'Callout 采用左红线样式类', /\.ad-callout\s*\{[^}]*border-left/.test(uiCss), '左红线 Callout');
+})();
+
+// ============ 11. 暗色视觉：Warm Editorial 变量体系 ============
+(function () {
+  const g = '11. 暗色视觉（Warm Editorial）';
+  const darkStart = uiCss.indexOf(':root[data-theme="dark"]');
+  const darkEnd = uiCss.indexOf('\n}', darkStart);
+  const darkBlock = darkStart >= 0 ? uiCss.slice(darkStart, darkEnd) : '';
+  const prefStart = uiCss.indexOf('@media (prefers-color-scheme: dark)');
+  const prefEnd = uiCss.indexOf('\n}', uiCss.indexOf(':root:not([data-theme="light"])'));
+  const prefBlock = prefStart >= 0 ? uiCss.slice(prefStart, prefEnd) : '';
+
+  ok(g, '监听系统暗色偏好', prefStart >= 0 && uiCss.indexOf(':root:not([data-theme="light"])') >= 0);
+  ok(g, '暗色背景为暖深褐灰 #191816', /--surface:\s*#191816/i.test(darkBlock) && /--surface:\s*#191816/i.test(prefBlock),
+    '暗色底不再偏纯黑炭色');
+  ok(g, '暗色卡片为 #22201E', /--surface-2:\s*#22201E/i.test(darkBlock) && /--surface-2:\s*#22201E/i.test(prefBlock));
+  ok(g, '暗色主按钮为赤陶红 #D94E34',
+    /--primary:\s*#D94E34/i.test(darkBlock) && /--primary:\s*#D94E34/i.test(prefBlock));
+  ok(g, '暗色左红线使用琥珀金 #C8964E', /--ad-rule-line:\s*#C8964E/i.test(darkBlock) && /--ad-rule-line:\s*#C8964E/i.test(prefBlock));
+  ok(g, '暗色淘汰高饱和浅紫主色', uiCss.toLowerCase().indexOf('#b9a0e6') < 0,
+    '不得残留默认组件库的浅紫主色');
+  ok(g, '暗色正文/次要文字为暖色系',
+    /--on-surface:\s*#F0E9DF/i.test(darkBlock) && /--on-surface-variant:\s*#ADA294/i.test(darkBlock));
+  ok(g, 'data-theme 与系统偏好两套暗色变量一致',
+    ['#191816', '#22201E', '#D94E34', '#C8964E'].every((c) => darkBlock.indexOf(c) >= 0 && prefBlock.indexOf(c) >= 0),
+    '两条暗色入口必须给出同一组色值，避免主题切换抖动');
+  ok(g, '主按钮文字色由变量下发', /\.btn[^{]*\{[^}]*color:\s*var\(--ad-on-accent\)/.test(uiCss));
+
+  // 硬约束：组件规则不得绕过变量体系写死色值（色值只允许出现在变量定义块内）
+  const afterVars = uiCss.slice(prefEnd + 2);
+  const strayHex = afterVars.match(/#[0-9A-Fa-f]{3,8}\b/g) || [];
+  eq(g, '变量定义块之外不出现硬编码色值', [], strayHex);
+
+  // 新增组件样式已落地
+  ['.ad-callout', '.ad-acc', '.ad-panel-lead', '.ad-tip', '.ad-footnote'].forEach((sel) => {
+    ok(g, '样式含新增组件 ' + sel, new RegExp(sel.replace('.', '\\.') + '\\s*\\{').test(uiCss));
+  });
+  ok(g, 'L3 大块已在样式层去掉虚线大框', !/\.ad-reserved\s*\{[^}]*border:\s*1px dashed/.test(uiCss),
+    '预留区不再作为首屏占位大框');
+  ok(g, '事项提示条默认隐藏时有明确规则', /\.ad-tip\[hidden\]\s*\{[^}]*display:\s*none/.test(uiCss));
+  ok(g, 'Accordion 为无框样式（不套卡片边框）', !/\.ad-acc\s*\{[^}]*border:\s*1px/.test(uiCss));
+
+  // 375px 窄屏：不得产生横向溢出
+  const _375 = uiCss.slice(uiCss.indexOf('@media (max-width: 420px)'));
+  ok(g, '375px 段存在且限制横向溢出',
+    _375.length > 0 && (/\boverflow-wrap\s*:/.test(_375) || /\bmax-width:\s*100%/.test(_375) || /\bword-break\s*:/.test(_375)),
+    '窄屏需对长文本做断行/限宽，避免横向溢出');
+  ok(g, '没有固定宽度撑破视口的规则', !/(^|[^-a-z])width:\s*[3-9]\d{2}px/.test(uiCss), '禁止 300px 以上固定宽度（max-width/min-width 不计）');
 })();
 
 // ============ 12. 查询复现 / 本机历史 / 导出模型 ============

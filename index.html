@@ -24,6 +24,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/wuxing-tokens.css?v=20261208.1">
 <link rel="stylesheet" href="assets/css/base.css?v=20261211.1">
+<link rel="stylesheet" href="assets/css/home.css?v=20261212.2">
+  <link rel="stylesheet" href="assets/css/nav-overflow.css?v=20261212.1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,9 +52,12 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./">玄学<span>小工具包</span> · 试玩</a>
+    <div class="hm-brand">
+      <a class="brand" href="./">玄学<span>小工具包</span> · 试玩</a>
+      <span class="hm-badge">纯静态 · 本地演算</span>
+    </div>
     <nav class="nav" aria-label="主导航">
-      <a href="./">首页</a>
+      <a href="./" aria-current="page">首页</a>
       <a href="try/">八字排盘</a>
       <a href="palm/">手型图鉴</a>
       <a href="name/">姓名三才</a>
@@ -71,31 +76,85 @@
 </header>
 
 <main class="wrap">
-  <h1>不看广告也能算完的八字排盘</h1>
-  <p class="lede">纯静态页面、无框架、无构建步骤。排盘在你的浏览器里完成，出生信息不出本机；口径与 Flutter 版共用同一份配置与干支表。</p>
+  <section class="hm-hero">
+    <div>
+      <h1>静态规则试玩与口径索引</h1>
+      <p>所有推演与比对均在浏览器本地完成，不上传个人生辰与姓名数据，方便直接核对逻辑与规则出处。纯静态页面、无框架、无构建步骤，口径与 Flutter 版共用同一份配置与干支表。</p>
+    </div>
+    <div class="hm-hero-meta">无框架 · 离线可用</div>
+  </section>
 
-  <section aria-labelledby="tools">
-    <h2 id="tools">四个试玩入口</h2>
-    <div class="card">
-      <h3 style="margin-top:0">八字四柱排盘</h3>
-      <p>公历/农历输入、城市经度真太阳时、晚子时 <code>ziStart</code> / <code>midnight</code> 双流派、1986–1991 中国大陆夏令时自动扣减。输出四柱网格、十神、藏干、纳音与五行分布。</p>
-      <p><a class="btn" href="try/" style="text-decoration:none;display:inline-block">进入排盘 →</a></p>
+  <section class="hm-section" aria-label="核心试玩入口">
+    <div class="hm-section-head">
+      <h2>核心试玩</h2>
+      <span class="hm-section-note">4 项主力模块 · 完整参数与排盘细节见各页</span>
     </div>
-    <div class="card">
-      <h3 style="margin-top:0">手型图鉴（六型自选）</h3>
-      <p>方形 / 长方形 / 圆形 / 椭圆形 / 匙形 / 结节六型对照要点，手动选出最接近的一型。<strong>不做图像识别、不申请相机权限、不采集照片。</strong></p>
-      <p><a class="btn ghost" href="palm/" style="text-decoration:none;display:inline-block">查看图鉴 →</a></p>
+
+    <div class="hm-grid-2">
+      <a class="hm-tool" href="try/">
+        <div>
+          <div class="hm-tool-top">
+            <h3>八字排盘</h3>
+            <span class="hm-tag">四柱 · 节气口径</span>
+          </div>
+          <p>真太阳时经度校正、晚子时双流派与 1986–1991 历史夏令时扣减，输出四柱、十神、藏干、纳音与五行分布。</p>
+        </div>
+        <div class="hm-tool-foot">
+          <span>试玩八字 →</span>
+          <span class="hm-tool-sub">本地演算</span>
+        </div>
+      </a>
+
+      <a class="hm-tool" href="palm/">
+        <div>
+          <div class="hm-tool-top">
+            <h3>手型图鉴</h3>
+            <span class="hm-tag">六型 · 手动自选</span>
+          </div>
+          <p>方形 / 长方形 / 圆形 / 椭圆形 / 匙形 / 结节六型对照要点，手动选出最接近的一型；不做图像识别、不申请相机权限。</p>
+        </div>
+        <div class="hm-tool-foot">
+          <span>试玩手型 →</span>
+          <span class="hm-tool-sub">图文参考</span>
+        </div>
+      </a>
+
+      <a class="hm-tool" href="name/">
+        <div>
+          <div class="hm-tool-top">
+            <h3>姓名三才五格</h3>
+            <span class="hm-tag">康熙笔画 · 81 数理</span>
+          </div>
+          <p>按康熙笔画推算五格与三才格局，附对应数理条文说明，并披露三才倾向与数理档位不一致之处。</p>
+        </div>
+        <div class="hm-tool-foot">
+          <span>试玩姓名 →</span>
+          <span class="hm-tool-sub">单字 / 复姓</span>
+        </div>
+      </a>
+
+      <a class="hm-tool" href="ziwei/">
+        <div>
+          <div class="hm-tool-top">
+            <h3>紫微斗数</h3>
+            <span class="hm-tag">十二宫 · 安星四化</span>
+          </div>
+          <p>生成十二宫星曜与四化排布，附宫位干支、庙旺亮度与大限区间，方便核对安星规则与宫位关系。</p>
+        </div>
+        <div class="hm-tool-foot">
+          <span>试玩紫微 →</span>
+          <span class="hm-tool-sub">命盘检视</span>
+        </div>
+      </a>
     </div>
-    <div class="card">
-      <h3 style="margin-top:0">姓名三才五行（五格数理）</h3>
-      <p>输入姓名得到五格（天格 / 人格 / 地格 / 外格 / 总格）与三才结构判读：笔画按康熙笔画计，缺字可手动补填，数理取近代通行 81 数理表，并披露三才倾向与数理档位不一致之处。<strong>不保存、不上传姓名，不做取名推荐。</strong></p>
-      <p><a class="btn ghost" href="name/" style="text-decoration:none;display:inline-block">解读姓名 →</a></p>
-    </div>
-    <div class="card">
-      <h3 style="margin-top:0">紫微斗数本命盘（十二宫）</h3>
-      <p>输入公历生日、出生时间与出生地，先按「历史夏令时 + 经度差 + 均时差」把时刻校正到真太阳时，再排十二宫本命盘：宫位干支、主星与庙旺亮度、生年四化、大限区间。<strong>只呈现盘面结构，不判吉凶、不打分、不保存出生信息。</strong></p>
-      <p><a class="btn ghost" href="ziwei/" style="text-decoration:none;display:inline-block">排紫微盘 →</a></p>
-    </div>
+
+    <a class="hm-utility" href="auspicious-date/">
+      <div class="hm-utility-left">
+        <strong>择日助手</strong>
+        <span>公历日期查干支纪日与常规宜忌参考，轻量辅助。</span>
+      </div>
+      <span class="hm-utility-cta">打开择日 →</span>
+    </a>
   </section>
 
   <aside class="ad-slot" id="ad-slot-home" aria-label="广告">
@@ -106,50 +165,76 @@
     </div>
   </aside>
 
-  <section aria-labelledby="about">
-    <h2 id="about">为什么可信</h2>
-    <div class="card">
-      <ul class="notice-list" style="font-size:14px">
-        <li><strong>打开就能用</strong>：页面本身只有几十 KB，不用等大文件下载；约 100KB 的万年历库在你点「排盘」时才加载。</li>
-        <li><strong>结果可自行核对</strong>：排盘结果与 App 版逐项对过，14 组用例（含 3 组边界情形）全部一致，可在「口径校验」页当场复算。</li>
-        <li><strong>每条结论都有出处</strong>：解读条目都标了规则编号、典籍出处与置信度，不写含糊其辞的断语。</li>
-        <li><strong>关掉脚本也读得到正文</strong>：说明、边界与免责声明都是静态文本，搜索引擎与读屏软件都能读取。</li>
-      </ul>
+  <section class="hm-section" aria-label="为什么可信">
+    <div class="hm-trust-grid">
+      <div class="hm-trust-item">
+        <strong>全程本地</strong>
+        <span>数据留在浏览器，不上传服务器。</span>
+      </div>
+      <div class="hm-trust-item">
+        <strong>口径可验</strong>
+        <span>14 组基准用例与 App 版逐项对过，含 3 组边界情形。</span>
+      </div>
+      <div class="hm-trust-item">
+        <strong>规则有据</strong>
+        <span>116 条规则均带编号、典籍出处与置信度。</span>
+      </div>
+      <div class="hm-trust-item">
+        <strong>纯静态轻量</strong>
+        <span>无框架无构建，关掉脚本仍读得到正文。</span>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="topics">
-    <h2 id="topics">按维度读规则库</h2>
-    <div class="card">
-      <p>规则库共 116 条，全部带编号、典籍出处与置信度。可以公开阅读的 58 条按维度拆成了独立页面，知道自己日主、月令、年支、月干、时支是哪一支，直接点进去看即可：</p>
-      <ul class="notice-list" style="font-size:14px">
-        <li><a href="topics/daymaster/">日主五行与阴阳取向</a>（7 条）：木火土金水五型，加阳干外显、阴干承接。</li>
-        <li><a href="topics/month-zhi/">月令十二支</a>（12 条）：子丑寅卯到戌亥，讲环境给出的行事主线。</li>
-        <li><a href="topics/year-zhi/">年支十二支</a>（12 条）：早年环境与底色倾向，不对家庭状况下定论。</li>
-        <li><a href="topics/month-gan/">月干十干</a>（10 条）：甲乙丙丁戊己庚辛壬癸，讲对外表达与协作方式。</li>
-        <li><a href="topics/hour-zhi/">时支十二支</a>（12 条）：一件事怎么收尾、怎么交接给下一件。</li>
-        <li><a href="topics/palm-method/">手型图鉴的 5 条通则</a>：混合型是常态、观感会变、比较没有意义。</li>
-        <li><a href="topics/five-elements/">五行生克读法</a>：生克与制化是读任何一条关系的第一层，四柱与五格共用同一张表。</li>
-        <li><a href="topics/reading-order/">四柱阅读顺序</a>：年支、月令、日主、月干、时支谁先看、权重怎么排，一页讲清。</li>
-        <li><a href="topics/true-solar-time/">真太阳时口径</a>：时支靠哪个钟点算，经度差与夏令时怎么处理。</li>
-        <li><a href="topics/name-wuge/">五格剖象</a>：姓名的五格数理与三才配置怎么得出来，与八字不看同一件事。</li>
-      </ul>
-      <p><a class="btn ghost" href="topics/" style="text-decoration:none;display:inline-block">专题总目录 →</a></p>
+  <section class="hm-section" aria-label="规则库与术语词典">
+    <div class="hm-section-head">
+      <h2>按维度读规则库</h2>
+      <span class="hm-section-note">已公开 58 条 · 双栏索引，点击直达对应说明</span>
+    </div>
+
+    <div class="hm-knowledge">
+      <div class="hm-rules-box">
+        <div class="hm-rules-cols">
+          <div class="hm-rules-col">
+            <h3>干支与四柱维度</h3>
+            <ul class="hm-rule-list">
+              <li><a href="topics/daymaster/"><span class="hm-rule-title">日主五行与取向</span><span class="hm-rule-meta">7 条</span></a></li>
+              <li><a href="topics/month-zhi/"><span class="hm-rule-title">月令旺衰与提纲</span><span class="hm-rule-meta">12 条</span></a></li>
+              <li><a href="topics/year-zhi/"><span class="hm-rule-title">年支根基与岁运</span><span class="hm-rule-meta">12 条</span></a></li>
+              <li><a href="topics/month-gan/"><span class="hm-rule-title">月干透出与格局</span><span class="hm-rule-meta">10 条</span></a></li>
+              <li><a href="topics/hour-zhi/"><span class="hm-rule-title">时支归宿与晚景</span><span class="hm-rule-meta">12 条</span></a></li>
+            </ul>
+          </div>
+
+          <div class="hm-rules-col">
+            <h3>通则与起算口径</h3>
+            <ul class="hm-rule-list">
+              <li><a href="topics/palm-method/"><span class="hm-rule-title">手型观察通则</span><span class="hm-rule-meta">5 条</span></a></li>
+              <li><a href="topics/five-elements/"><span class="hm-rule-title">五行生克与制化</span><span class="hm-rule-meta">读法</span></a></li>
+              <li><a href="topics/reading-order/"><span class="hm-rule-title">看盘与解构顺序</span><span class="hm-rule-meta">顺序</span></a></li>
+              <li><a href="topics/true-solar-time/"><span class="hm-rule-title">真太阳时与节气线</span><span class="hm-rule-meta">口径</span></a></li>
+              <li><a href="topics/name-wuge/"><span class="hm-rule-title">三才五格起算口径</span><span class="hm-rule-meta">口径</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hm-glossary" aria-label="术语词典">
+        <span class="hm-tag">词典索引</span>
+        <h3>术语词典</h3>
+        <p>快速查阅十神、五行、宫位与数理基础词汇的定义与常见别名，避免不同流派混用。四组共 46 条，每条给一句可直接使用的释义。</p>
+        <a class="hm-btn-link" href="glossary/">浏览术语词典 →</a>
+      </aside>
     </div>
   </section>
-  <section aria-labelledby="glossary">
-    <h2 id="glossary">看不懂的词，先查术语</h2>
-    <div class="card">
-      <p>日主、月令、藏干、纳音、三才、五格、真太阳时……这些词在各页反复出现，第一次看容易卡在名词上。站内另开了一份术语词典，按「基础与四柱」「时间口径与时辰边界」「姓名与五格」「手型与规则库」四组收录 46 条，每条给一句可直接使用的释义。</p>
-      <p>词典只回答「这个词在本站指什么」，每条后面附站内对应的专题页或工具页链接；需要看具体条目的判定口径，仍然到对应页面读。不额外补充站外说法，也不写与站内口径冲突的解释。</p>
-      <p><a class="btn ghost" href="glossary/" style="text-decoration:none;display:inline-block">查术语词典 →</a></p>
-    </div>
-  </section>
-  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
+    <div class="hm-footer-row">
+      <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
+      <div class="hm-footer-note">纯静态站点 · 建议在宽屏下查看网格排版</div>
+    </div>
     <p>玄学小工具包 · 静态试玩站（原生 HTML/CSS/JS，无框架、无构建步骤）</p>
     <p>全部计算在本地浏览器完成，不上传出生信息；主题偏好与掌型选择仅存于本机 localStorage。</p>
     <p class="sister-sites">姊妹站：
@@ -162,5 +247,6 @@
 <div class="site-home-return" style="text-align:center;padding:10px 16px;font-size:13px;opacity:.72"><a href="https://3310zx.github.io/" style="color:inherit;text-decoration:none">← 3310zx.github.io</a></div>
 
 <script src="assets/js/theme.js?v=20261208.1" defer></script>
+<script src="assets/js/nav-overflow.js?v=20261212.1" defer></script>
 </body>
 </html>

@@ -26,7 +26,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
 <link rel="stylesheet" href="../assets/css/base.css?v=20261211.1">
-<link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261211.1">
+<link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261212.2">
+  <link rel="stylesheet" href="../assets/css/nav-overflow.css?v=20261212.1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,7 +89,7 @@
 <script src="../assets/js/auspicious-date-calendar.js?v=20261210.1" defer></script>
 <script src="../assets/js/auspicious-date-rules.js?v=20261210.1" defer></script>
 <script src="../assets/js/auspicious-date-engine.js?v=20261210.1" defer></script>
-<script src="../assets/js/auspicious-date-ui.js?v=20261211.3" defer></script>
+<script src="../assets/js/auspicious-date-ui.js?v=20261212.2" defer></script>
 <script src="../assets/js/theme.js?v=20261210.1" defer></script>
 <script type="application/ld+json">
 {
@@ -163,10 +164,11 @@
         <div class="form-grid">
           <p class="field">
             <label for="eventId"><span>事项</span></label>
-            <select id="eventId" name="eventId" aria-describedby="eventNote" required>
+            <select id="eventId" name="eventId" aria-describedby="eventNote eventTip" required>
               <option value="">请选择事项（来自事项配置）</option>
             </select>
-            <span class="hint tiny muted" id="eventNote">事项与规则覆盖状态全部来自站点的事项配置文件，页面不内置第二套事项清单。规则覆盖为「部分」时结论不完整，覆盖为「无」时不出分值与排列。</span>
+            <span class="hint tiny muted" id="eventNote">事项来自站点事项配置，页面不内置第二套清单；选项后缀即规则覆盖状态。</span>
+            <span class="ad-tip" id="eventTip" role="status" hidden></span>
           </p>
           <p class="field">
             <label for="startDate"><span>开始日期</span></label>
@@ -211,15 +213,7 @@
         </div>
       </details>
 
-      <div class="ad-reserved" id="adL3" aria-labelledby="adL3Title">
-        <p class="ad-reserved-title" id="adL3Title">L3 · 预留条件（第一版暂不可用）</p>
-        <ul class="ad-reserved-list">
-          <li><span class="ad-tag-off">暂不可用</span>出生时辰：四柱排盘口径尚未建立可核验规则，本版不提供该输入。</li>
-          <li><span class="ad-tag-off">暂不可用</span>出生地 / 真太阳时：缺少经度修正与核验来源，本版不提供该输入。</li>
-          <li><span class="ad-tag-off">暂不可用</span>流派 / 权重档偏好：本版固定使用事项配置中的默认权重档，不开放自选流派。</li>
-        </ul>
-        <p class="hint tiny muted">以上三项在本版不渲染任何输入控件，避免出现填了也不会被使用的无效字段。</p>
-      </div>
+      <p class="ad-footnote">L3 预留条件（出生时辰 / 出生地·真太阳时 / 流派·权重档）本版不开放，明细见页尾「第三步 · 数据透明度」。</p>
 
       <p class="actions">
         <button class="btn" type="submit" id="adSubmit">查询</button>
@@ -260,14 +254,9 @@
 
   <section aria-labelledby="panel-title">
     <h2 id="panel-title">第三步 · 数据透明度</h2>
-    <div class="card" id="adPanel">
-      <p class="ad-note">正在加载配置…</p>
-    </div>
-  </section>
 
-  <section aria-labelledby="rule-readme">
-    <h2 id="rule-readme">看结果前先读这 4 条</h2>
-    <div class="card">
+    <div class="ad-callout" aria-labelledby="rule-readme">
+      <h3 class="ad-callout-title" id="rule-readme">看结果前先读这 4 条</h3>
       <ul class="ad-rules intro">
         <li><strong>分值口径</strong>：分值 = 50 + 50 ×（命中权重合计 ÷ 可评估权重合计），只计本事项可评估的评分规则。基线 50 是权重统计的起点，不是吉凶刻度中点，也不代表「中等吉利」或「刚刚及格」；分值与吉凶程度不存在线性对应。</li>
         <li><strong>不计入分母的情况</strong>：维度未知（如未提供出生信息时的「日冲本人生肖」）、当前权重档缺少该权重键、权重被配置为 0，都不进分子也不进分母，并在详情里标注原因。</li>
@@ -275,6 +264,24 @@
         <li><strong>结论边界</strong>：规则来源状态目前全部为「待核验 / 不可追溯」，本工具输出的是自建口径下的规则命中情况。规则不足或存在影响判断的未知维度时，页面会显示「规则数据不足，当前结果仅供参考，尚不能形成可靠的综合择日判断。」</li>
       </ul>
     </div>
+
+    <div class="card" id="adPanel">
+      <p class="ad-note">正在加载配置…</p>
+    </div>
+
+    <details class="ad-acc ad-acc-reserved" id="adL3" aria-labelledby="adL3Title">
+      <summary id="adL3Title">查看 L3 预留条件（3 项，本版不开放）</summary>
+      <div class="ad-acc-body">
+        <div class="ad-reserved">
+          <ul class="ad-reserved-list">
+            <li><span class="ad-tag-off">暂不可用</span>出生时辰：四柱排盘口径尚未建立可核验规则，本版不提供该输入。</li>
+            <li><span class="ad-tag-off">暂不可用</span>出生地 / 真太阳时：缺少经度修正与核验来源，本版不提供该输入。</li>
+            <li><span class="ad-tag-off">暂不可用</span>流派 / 权重档偏好：本版固定使用事项配置中的默认权重档，不开放自选流派。</li>
+          </ul>
+          <p class="hint tiny muted">以上三项在本版不渲染任何输入控件，避免出现填了也不会被使用的无效字段。</p>
+        </div>
+      </div>
+    </details>
   </section>
 
   <aside class="ad-slot-static" aria-label="说明">
@@ -294,5 +301,6 @@
     <p class="tiny muted"><a href="../">返回主站</a> · <a href="../glossary/">术语表</a> · <a href="../tests/parity.html">口径校验</a></p>
   </div>
 </footer>
+<script src="../assets/js/nav-overflow.js?v=20261212.1" defer></script>
 </body>
 </html>

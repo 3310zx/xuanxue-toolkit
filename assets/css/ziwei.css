@@ -651,11 +651,9 @@
 
 /* ==================== 宫位详情 ==================== */
 
+/* 卡片形态见 .card--flat */
 .zw-detail {
   padding: 12px 14px 14px;
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
   position: sticky;
   top: 12px;
   max-height: calc(100vh - 32px);

@@ -64,7 +64,7 @@
     for (const t of Types.TYPES) {
       const on = t.wire === selected ? 'true' : 'false';
       html +=
-        '<button type="button" class="palm-card" data-wire="' + esc(t.wire) + '" aria-pressed="' + on + '">' +
+        '<button type="button" class="card card--flat palm-card" data-wire="' + esc(t.wire) + '" aria-pressed="' + on + '">' +
         '<h3>' + esc(t.label) + '</h3>' +
         '<div class="wx-tag">' + esc(t.shape) + '</div>' +
         '<ul>' + t.points.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' +

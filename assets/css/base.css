@@ -73,14 +73,48 @@ h2 { font-size: 18px; margin: 28px 0 12px; }
 h3 { font-size: 15px; margin: 18px 0 8px; color: var(--on-surface-variant); }
 p { margin: 0 0 12px; }
 .lede { color: var(--on-surface-variant); font-size: 15px; margin-bottom: 20px; }
+/* ---------- 卡片：基类 + 变体 ----------
+   基类 .card 为「抬升实心卡」：surface-2 底 + 描边 + 大圆角 + 阴影。
+   变体只声明与基类的差异，不写 padding，内边距由使用方决定。
+   --raised 换回顶层 surface；--flat 去掉阴影；--inset 换 surface + 中圆角去阴影；
+   --accent 强调底；--press 表示整卡可点击。 */
+.card,
+.card--raised {
+  border: 1px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
 .card {
+  background: var(--surface-2);
+  padding: 16px;
+}
+.card--raised { background: var(--surface); }
+.card--flat {
   background: var(--surface-2);
   border: 1px solid var(--outline);
   border-radius: var(--radius);
-  padding: 16px;
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
-.card + .card { margin-top: 16px; }
+.card--inset,
+.rule-item {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.card--accent {
+  background: var(--primary-soft);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.card--press {
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.card--press:hover { border-color: var(--primary); }
+/* 卡片堆叠间距归容器，卡片基类不隐式带 margin（避免与各页 gap 叠加） */
+.card-stack > .card + .card { margin-top: 16px; }
 .muted { color: var(--on-surface-variant); }
 .small { font-size: 13px; }
 .tiny { font-size: 12px; }
@@ -250,12 +284,8 @@ p { margin: 0 0 12px; }
 
 /* ---------- 规则解读条目 ---------- */
 .rule-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
-.rule-item {
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  background: var(--surface);
-}
+/* 卡片形态见 .card--inset，此处只留内边距 */
+.rule-item { padding: 12px 14px; }
 .rule-item p { margin: 6px 0 0; }
 .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
 .rule-head code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--on-surface-variant); }

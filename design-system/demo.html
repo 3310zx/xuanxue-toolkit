@@ -193,35 +193,40 @@
   <section class="section" id="s4">
     <div class="section-head">
       <h2 class="h2">4. 卡片</h2>
-      <p class="note">现状有 <code>.card</code> <code>.cta-card</code> <code>.palm-card</code> <code>.rule-card</code> <code>.ad-panel-block</code> <code>.hm-rules-box</code> 六个互不复用的类。统一为 <code>.card</code> + 修饰符。</p>
+      <p class="note">原先 <code>.card</code> <code>.cta-card</code> <code>.palm-card</code> <code>.rule-card</code> <code>.ad-panel-block</code> <code>.hm-rules-box</code> 等互不复用的类，已收敛为 <code>.card</code> + 修饰符；页内自有类只留布局、间距与交互，不再声明底色、描边、圆角、阴影。</p>
     </div>
 
     <div class="grid-2">
-      <article class="card card--raised">
+      <article class="card">
         <div class="card-head">
-          <h3 class="card-title">默认卡片（raised）</h3>
-          <span class="chip chip--primary">主视觉</span>
+          <h3 class="card-title">默认卡片</h3>
+          <span class="chip chip--primary">列表同级</span>
         </div>
-        <p class="card-body">页面首个内容块使用。带 shadow-2，靠阴影而不是边框区分层级，适配暗色。</p>
+        <p class="card-body">surface-2 底 + 1px outline + 阴影，列表中的同级内容块。卡片基类不带 margin，堆叠间距由 <code>.card-stack</code> 容器负责。</p>
         <div class="card-foot">
           <button class="btn btn--ghost btn--sm" type="button">细节</button>
           <button class="btn btn--primary btn--sm" type="button">开始</button>
         </div>
       </article>
 
-      <article class="card">
-        <h3 class="card-title">普通卡片</h3>
-        <p class="card-body">列表中的同级内容，1px outline、无阴影。悬停只改边框色，不做位移。</p>
+      <article class="card card--raised">
+        <h3 class="card-title">页面主视觉（raised）</h3>
+        <p class="card-body">底色换回顶层 surface，与阴影配合撑起第一层内容块，暗色下由 token 单点切换。</p>
       </article>
 
       <article class="card card--flat">
         <h3 class="card-title">扁平卡片（flat）</h3>
-        <p class="card-body">内嵌在页面段落中的说明块，surface-2 底色，无边框无阴影，降低视觉层级。</p>
+        <p class="card-body">去掉阴影，用于内嵌在段落中的说明块，降低视觉层级。</p>
+      </article>
+
+      <article class="card card--inset">
+        <h3 class="card-title">内嵌卡片（inset）</h3>
+        <p class="card-body">顶层 surface 底、无阴影，用于规则条目、信息提示这类贴着页面底色的块。</p>
       </article>
 
       <article class="card card--accent">
         <h3 class="card-title">强调卡片（accent）</h3>
-        <p class="card-body">结果区首位、关键结论。primary-soft 底色，用于择日首位结果这类需要一眼看到的场景。</p>
+        <p class="card-body">primary-soft 底色，无阴影，用于择日首位结果这类需要一眼看到的关键结论。</p>
       </article>
     </div>
   </section>

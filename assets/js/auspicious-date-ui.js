@@ -963,7 +963,7 @@
         return '<li>' + esc([d.path || d.field || '', d.message || ''].filter(Boolean).join('：')) + '</li>';
       }).join('') + '</ul>';
     }
-    return '<div class="ad-block is-insufficient" role="alert" data-testid="engine-error">' +
+    return '<div class="card card--inset ad-block is-insufficient" role="alert" data-testid="engine-error">' +
       '<p class="ad-block-title">计算未完成（' + esc(err.code || 'UNKNOWN') + '）</p>' +
       '<p>' + esc(err.message || '引擎未返回可用结果。') + '</p>' +
       detailHtml +
@@ -975,7 +975,7 @@
     var event = (result && result.event) || {};
     var stats = (result && result.ruleStats) || {};
     var coverage = event.ruleCoverage || 'none';
-    return '<div class="ad-block is-insufficient" role="status" data-testid="insufficient-rules">' +
+    return '<div class="card card--inset ad-block is-insufficient" role="status" data-testid="insufficient-rules">' +
       '<p class="ad-block-title">规则数据不足：本次不输出评分与排列</p>' +
       '<p>引擎返回：' + esc(result.message || '暂无足够规则数据') + '</p>' +
       (result.detail ? '<p>' + esc(result.detail) + '</p>' : '') +
@@ -1130,7 +1130,7 @@
     parts.push(renderResultHead(result));
 
     if (!days.length) {
-      parts.push('<div class="ad-block is-insufficient" data-testid="empty-result"><p class="ad-block-title">区间内没有可参与排列的日期</p>' +
+      parts.push('<div class="card card--inset ad-block is-insufficient" data-testid="empty-result"><p class="ad-block-title">区间内没有可参与排列的日期</p>' +
         '<p>所有日期都被当前规则排除，或区间内没有可用结果；这不代表这些日期「凶」，只是本次自建口径下没有可展示的候选。</p></div>');
     } else {
       var topInfo = pickTopInfo(days);
@@ -1176,7 +1176,7 @@
    */
   function renderResult(result, ctx) {
     if (!result) {
-      return '<div class="ad-block is-info"><p class="ad-block-title">尚未查询</p>' +
+      return '<div class="card card--inset ad-block is-info"><p class="ad-block-title">尚未查询</p>' +
         '<p>选择事项与日期区间后点击「查询」，结果会显示在这里。</p></div>';
     }
     if (result.ok === false) {
@@ -1188,7 +1188,7 @@
     if (result.status === 'computed') {
       return renderComputed(result);
     }
-    return '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">未知返回状态</p>' +
+    return '<div class="card card--inset ad-block is-insufficient" role="alert"><p class="ad-block-title">未知返回状态</p>' +
       '<p>引擎返回了无法识别的状态：' + esc(result.status || '（空）') + '，未渲染任何结论。</p></div>';
   }
 
@@ -1449,7 +1449,7 @@
       setErrors([]);
       setStatus(describeConfigError(state.configError), 'config-error');
       if (els.result) {
-        els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">' + esc(CONFIG_ERROR_PREFIX.slice(0, -1)) + '</p>' +
+        els.result.innerHTML = '<div class="card card--inset ad-block is-insufficient" role="alert"><p class="ad-block-title">' + esc(CONFIG_ERROR_PREFIX.slice(0, -1)) + '</p>' +
           '<p>' + esc(state.configError.message) + '</p>' +
           '<p>规则与事项配置未能读取，因此不会执行查询，也不会生成任何分值与排列。</p></div>';
       }
@@ -1642,7 +1642,7 @@
           if (!check.ok) {
             setStatus('输入有误，请按提示修正后重试', 'error');
             if (els.result) {
-              els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">未执行查询</p>' +
+              els.result.innerHTML = '<div class="card card--inset ad-block is-insufficient" role="alert"><p class="ad-block-title">未执行查询</p>' +
                 '<p>请先修正上方标注的输入问题。</p></div>';
             }
             return null;
@@ -1692,7 +1692,7 @@
           }
           setStatus('计算失败：' + (error && error.message ? error.message : '未知错误'), 'error');
           if (els.result) {
-            els.result.innerHTML = '<div class="ad-block is-insufficient" role="alert"><p class="ad-block-title">计算失败</p>' +
+            els.result.innerHTML = '<div class="card card--inset ad-block is-insufficient" role="alert"><p class="ad-block-title">计算失败</p>' +
               '<p>' + esc(error && error.message ? error.message : '未知错误') + '</p>' +
               '<p>常见原因：区间超过上限、本地以 file:// 打开导致无法读取配置、历法库加载失败。可用本地静态服务器重试。</p></div>';
           }

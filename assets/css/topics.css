@@ -9,10 +9,8 @@
 .breadcrumb a { color: inherit; }
 .breadcrumb a:hover { color: var(--topics-accent); }
 
+/* 卡片形态见 .card--inset，此处只留内边距与外边距 */
 .rule-card {
-  background: var(--surface);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-md);
   padding: 16px 18px 12px;
   margin: 0 0 14px;
 }

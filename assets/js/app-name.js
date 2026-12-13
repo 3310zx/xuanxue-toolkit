@@ -41,7 +41,7 @@
       foot = '<span class="ng-name">数理表未收录</span>';
     }
     return (
-      '<div class="name-grid" data-grid="' + esc(g.key) + '">' +
+      '<div class="card card--flat name-grid" data-grid="' + esc(g.key) + '">' +
       '<div class="ng-label">' + esc(g.label) + '</div>' +
       '<div class="ng-value">' + esc(g.value) + '<span class="ng-wx">' + esc(g.wuxing || '—') + '</span></div>' +
       (over ? '<div class="ng-raw">原 ' + esc(g.raw) + ' 画 → 归位 ' + esc(g.value) + '</div>' : '') +

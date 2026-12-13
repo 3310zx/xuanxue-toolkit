@@ -6,10 +6,8 @@
 
 /* ---------- 掌型图鉴 ---------- */
 .palm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+/* 卡片形态见 .card--flat，此处只留交互与内边距 */
 .palm-card {
-  background: var(--surface-2);
-  border: 1px solid var(--outline);
-  border-radius: var(--radius);
   padding: 14px;
   cursor: pointer;
   text-align: left;

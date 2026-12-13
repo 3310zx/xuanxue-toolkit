@@ -448,12 +448,10 @@
 .ad-note strong { color: var(--on-surface); }
 
 /* ---------- 规则不足 / 数据缺失块 ---------- */
+/* 卡片形态见 .card--inset，此处只留左侧强调条与内边距 */
 .ad-block {
-  border: 1px solid var(--outline);
   border-left-width: 4px;
-  border-radius: var(--radius-md);
   padding: 12px 14px;
-  background: var(--surface);
   font-size: 13px;
   line-height: 1.7;
   margin: 12px 0 0;
@@ -820,12 +818,10 @@
 
 /* ---------------- 最近查询历史 / 导出图片 / 移动端粘性底栏 ---------------- */
 
+/* 卡片形态见 .card--inset */
 .ad-history {
   margin-top: 14px;
   padding: 14px 16px;
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-md);
-  background: var(--surface);
 }
 
 .ad-history[hidden] {

@@ -13,7 +13,34 @@
   var Cities = root.XuanxueCities;
   var SolarTime = root.XuanxueSolarTime;
   var Wall = root.XuanxueWall;
-  var iztro = root.iztro;
+
+  // iztro 2.6.5 单文件约 470KB，不在首屏加载：等用户真正点「排盘」时再按需注入。
+  // 禁止 CDN 外链，路径由本文件 URL 推导，固定指向 assets/vendor/iztro/iztro.min.js。
+  var SELF = document.currentScript;
+  var IZTRO_URL = (SELF && SELF.src ? SELF.src.replace(/ziwei-ui\.js(?:\?.*)?$/, '') : '../assets/js/')
+    + '../vendor/iztro/iztro.min.js?v=20261212.1';
+  var iztroPending = null;
+
+  function ensureIztro() {
+    if (root.iztro && root.iztro.astro) return Promise.resolve(root.iztro);
+    if (iztroPending) return iztroPending;
+    iztroPending = new Promise(function (resolve, reject) {
+      var tag = document.createElement('script');
+      tag.src = IZTRO_URL;
+      tag.async = true;
+      tag.dataset.vendor = 'iztro';
+      tag.onload = function () {
+        if (root.iztro && root.iztro.astro) resolve(root.iztro);
+        else reject(new Error('排盘内核已加载但缺少 astro 接口，请刷新页面重试'));
+      };
+      tag.onerror = function () {
+        iztroPending = null;
+        reject(new Error('排盘内核加载失败，请检查网络后重试'));
+      };
+      document.head.appendChild(tag);
+    });
+    return iztroPending;
+  }
 
   function $(id) { return document.getElementById(id); }
 
@@ -538,6 +565,15 @@
   function onSubmit(event) {
     if (event) event.preventDefault();
     if (!SolarTime || !Wall) { setStatus('时间校正模块未加载，请刷新页面重试', true); return; }
+    if (root.iztro && root.iztro.astro) { runCalc(); return; }
+    setStatus('正在加载排盘内核（约 470KB，只有第一次排盘需要）…');
+    ensureIztro().then(runCalc).catch(function (err) {
+      setStatus(err && err.message ? err.message : '排盘内核加载失败，请检查网络后重试', true);
+    });
+  }
+
+  function runCalc() {
+    var iztro = root.iztro;
     if (!iztro || !iztro.astro) { setStatus('排盘内核未加载，请刷新页面重试', true); return; }
     try {
       var form = readForm();

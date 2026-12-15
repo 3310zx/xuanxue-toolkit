@@ -114,6 +114,11 @@
 </script>
 <!-- AdSense（ca-pub-8250844529483545） -->
 <meta name="google-adsense-account" content="ca-pub-8250844529483545">
+  <!-- 预连接：第三方统计/广告域（只建连接，不下载资源） -->
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8250844529483545" crossorigin="anonymous"></script>
 <!-- GA4（G-JCKX59J312） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
@@ -301,7 +306,16 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具。择日结果只反映本轮规则在当前日期区间内的命中情况，不是吉凶刻度，也不构成客观吉日排名；不写吉凶断语、不预测具体事件，不构成医疗、法律、投资、婚育等任何专业建议。</p>
+    <section aria-labelledby="related-reads">
+    <h2 id="related-reads">相关读法</h2>
+    <div class="card">
+      <p><a href="../topics/true-solar-time/">真太阳时与夏令时</a>：择日按当地标准时判定日界，与排盘页的真太阳时是两套口径，差异写在这页。</p>
+      <p><a href="../auspicious-date/year-end-2026/">2026 年末择日对照</a>：同一套规则集在年末假期上的命中情况，可按当前规则逐日对照。</p>
+      <p><a href="../glossary/">术语表</a>：建除十二值、宜忌、日界等词条的统一说法。</p>
+    </div>
+  </section>
+
+  <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具。择日结果只反映本轮规则在当前日期区间内的命中情况，不是吉凶刻度，也不构成客观吉日排名；不写吉凶断语、不预测具体事件，不构成医疗、法律、投资、婚育等任何专业建议。</p>
     <p class="tiny muted">© 玄学小工具包 · 试玩站 · 娱乐向传统文化解读</p>
     <p class="tiny muted">数据处置：事项、日期、出生信息先在当前页面内存中参与计算。事项与日期区间会写入页面地址（用于复现与分享），并在本机保存最近 8 次查询记录（不含出生信息，可随时清除）；出生信息不写入 localStorage、不进 URL、不上传、不写远程日志。广告与统计脚本只接收页面地址与常规设备信息，不接收出生日期。</p>
     <p class="tiny muted">计算内核：<code>assets/js/auspicious-date-calendar.js</code> · <code>auspicious-date-rules.js</code> · <code>auspicious-date-engine.js</code>；配置：<code>assets/data/auspicious-rules.json</code> · <code>auspicious-events.json</code> · <code>auspicious-weights.json</code>。</p>

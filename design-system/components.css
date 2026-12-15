@@ -339,3 +339,17 @@ body {
   .density-compact .table--compact th,
   .density-compact .table--compact td { white-space: normal; }
 }
+
+/* ---- 跳到主要内容（键盘无障碍；与 assets/css/base.css 同名规则保持一致） ---- */
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  padding: 8px 12px;
+  background: var(--surface); color: var(--on-surface);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-size: 14px;
+}
+.skip-link:focus, .skip-link:focus-visible {
+  left: 8px; top: 8px; z-index: 100;
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}

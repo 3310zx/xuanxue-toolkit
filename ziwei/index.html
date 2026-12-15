@@ -26,9 +26,90 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=20261213.1">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
-<link rel="stylesheet" href="../assets/css/base.css?v=20261213.1">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261215.1">
 <link rel="stylesheet" href="../assets/css/ziwei.css?v=20261212.6">
   <link rel="stylesheet" href="../assets/css/nav-overflow.css?v=20261212.1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "紫微斗数本命盘 · 十二宫排盘",
+  "url": "https://3310zx.github.io/xuanxue-toolkit/ziwei/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-CN",
+  "isAccessibleForFree": true,
+  "description": "输入公历生日、出生时间与出生地，先做真太阳时校正（标准时扣减历史夏令时，叠加经度差与均时差），再排出紫微斗数本命盘十二宫：宫位干支、主星与亮度、生年四化、大限区间。只呈现盘面结构，不判吉凶、不打分，出生信息只在浏览器内存中计算。",
+  "featureList": [
+    "真太阳时校正后再定时辰",
+    "十二宫宫位与干支排布",
+    "主星庙旺亮度标记",
+    "生年四化（禄权科忌）标记",
+    "大限年龄区间"
+  ],
+  "softwareRequirements": "iztro 2.6.5（MIT，自托管）",
+  "isBasedOn": "https://github.com/SylarLong/iztro",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "排盘用的是什么内核？版本怎么核对？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "排盘内核为 iztro 2.6.5（MIT 许可），以官方发行文件原样自托管在站内 assets/vendor/iztro/iztro.min.js，未做修改；同目录 LICENSE 记录了版本、npm 与 GitHub 出处、发行文件大小 481968 字节与 SHA-256。真太阳时校正由本站自行实现（assets/js/cities.js、wall.js、dst.js、solar-time.js），不经第三方服务。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "真太阳时是怎么算的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "标准时先扣减历史夏令时，再叠加经度差（每偏离东经 120 度一度计 4 分钟）与均时差，分钟以下截断。经度取自站内城市表，同一城市内不同地点仍有几十分钟差异，本页不细化到区县以下。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "出生信息会被保存或上传吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。出生日期、出生时间与出生地只在当前页面内存中参与排盘，不写入 localStorage、不进 URL、不上传、也不写远程日志，刷新即清。页面只接入 Google Analytics 访问统计（G-JCKX59J312），它接收页面地址与常规设备信息，不接收出生信息；本页不投放广告。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "盘面能用来判断吉凶吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。本页只把传统排盘规则整理成可复算的结构化盘面，不解读宫位含义、不给吉凶结论、不打分，也不做改名或择日建议。盘面含义的解读取决于所依据的流派与文献，本站不对解读结论负责。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么有的宫位显示「无主星」？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "紫微斗数十四主星在十二宫中本就不会每宫都有，部分宫位不含主星属正常结构，会显示「无主星」，不是数据缺失。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "玄学小工具包 · 试玩", "item": "https://3310zx.github.io/xuanxue-toolkit/" },
+    { "@type": "ListItem", "position": 2, "name": "紫微斗数本命盘", "item": "https://3310zx.github.io/xuanxue-toolkit/ziwei/" }
+  ]
+}
+</script>
 <!-- GA4（G-JCKX59J312） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCKX59J312"></script>
 <script>
@@ -39,6 +120,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主内容</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="../">玄学小工具包 · 试玩</a>
@@ -56,7 +138,7 @@
   </div>
 </header>
 
-<main class="wrap card-stack">
+<main id="main" class="wrap card-stack">
   <h1>紫微斗数本命盘</h1>
   <p class="lede">填三样：生日、出生时间、出生地。点「排盘」先给一句话结论，想看细节再点对应的宫位。只呈现盘面结构，不判吉凶。</p>
 
@@ -177,6 +259,18 @@
   <details class="card zw-fold disclaimer" id="disclaimer">
     <summary><span class="sec-h" role="heading" aria-level="2">免责声明</span><span class="zw-fold-sub">文化资料展示，不构成预测或决策建议</span></summary>
     <p class="small">本页把传统命理文献中的排盘规则整理成可复算的结构化结果，属于文化资料展示，不构成任何形式的预测、诊断、投资或人生决策建议。盘面如何理解，取决于你所依据的流派与文献，本站不对解读结论负责。若你正面临健康、法律、财务等具体问题，请咨询相应专业人士。</p>
+  </details>
+
+  <details class="card zw-fold" id="provenance">
+    <summary><span class="sec-h" role="heading" aria-level="2">来源与版本</span><span class="zw-fold-sub">内核版本 / 数据出处 / 最后核验日</span></summary>
+    <ul class="small">
+      <li><strong>排盘内核</strong>：iztro <span data-iztro-version>2.6.5</span>（MIT 许可），官方发行文件原样自托管，未做修改。出处：<a href="https://www.npmjs.com/package/iztro" rel="noopener nofollow" target="_blank">npm · iztro</a>、<a href="https://github.com/SylarLong/iztro" rel="noopener nofollow" target="_blank">GitHub · SylarLong/iztro</a>。</li>
+      <li><strong>发行文件核验</strong>：<code>assets/vendor/iztro/iztro.min.js</code>，481968 字节，SHA-256 <code class="tiny">bbd57604b2d167676295e5f68da0fc41b6a5855980b8377a3f1b072a178fed79</code>，许可证全文见同目录 <code>LICENSE</code>。</li>
+      <li><strong>时间校正</strong>：经度差与均时差、历史夏令时扣除均由本仓库实现（<code>assets/js/solar-time.js</code>、<code>dst.js</code>、<code>wall.js</code>），口径对齐项目内 <code>packages/core/lib/src/engine/solar_time/time_normalizer.dart</code>；不经任何第三方接口。</li>
+      <li><strong>城市经度表</strong>：<code>assets/js/cities.js</code> 由项目内 <code>packages/core/lib/src/data/city_table.dart</code> 自动生成，未逐条做第三方核验；同城不同地点仍存在几十分钟偏差。</li>
+      <li><strong>没有典籍引用</strong>：本页不提供《紫微斗数全书》等典籍的原文、页码或逐条出处，也不声称某一流派口径；只把可复算的排盘规则整理成盘面结构。</li>
+      <li><strong>最后核验日</strong>：<time datetime="2026-12-15">2026-12-15</time>。回归核验入口：<a href="../tests/parity.html">口径校验</a>。</li>
+    </ul>
   </details>
 </main>
 

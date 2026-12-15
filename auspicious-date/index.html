@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=20261213.1">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
-<link rel="stylesheet" href="../assets/css/base.css?v=20261213.1">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261215.1">
 <link rel="stylesheet" href="../assets/css/auspicious-date.css?v=20261213.5">
   <link rel="stylesheet" href="../assets/css/nav-overflow.css?v=20261212.1">
 <script type="application/ld+json">
@@ -262,12 +262,13 @@
     <h2 id="panel-title">第三步 · 数据透明度</h2>
 
     <div class="ad-callout" aria-labelledby="rule-readme">
-      <h3 class="ad-callout-title" id="rule-readme">看结果前先读这 4 条</h3>
+      <h3 class="ad-callout-title" id="rule-readme">看结果前先读这 5 条</h3>
       <ul class="ad-rules intro">
         <li><strong>分值口径</strong>：分值 = 50 + 50 ×（命中权重合计 ÷ 可评估权重合计），只计本事项可评估的评分规则。基线 50 是权重统计的起点，不是吉凶刻度中点，也不代表「中等吉利」或「刚刚及格」；分值与吉凶程度不存在线性对应。</li>
         <li><strong>不计入分母的情况</strong>：维度未知（如未提供出生信息时的「日冲本人生肖」）、当前权重档缺少该权重键、权重被配置为 0，都不进分子也不进分母，并在详情里标注原因。</li>
         <li><strong>提示类规则不进评分</strong>：advisory/info 类规则不参与评分、不影响排列、不进入排除清单，与评分构成分区展示，不显示为扣分项。三档提示在颜色、图标与文案前缀上明确区分：▲ 警示 / ● 注意 / ○ 参考。</li>
         <li><strong>结论边界</strong>：规则来源状态目前全部为「待核验 / 不可追溯」，本工具输出的是自建口径下的规则命中情况。规则不足或存在影响判断的未知维度时，页面会显示「规则数据不足，当前结果仅供参考，尚不能形成可靠的综合择日判断。」</li>
+        <li><strong>规则集与版本</strong>：规则集为站点自建口径（<code>assets/data/auspicious-rules.json</code>，schemaVersion 1 / rulesVersion 1.0.0），每条规则均写明 provenance（所属可复算维度）与 sourceStatus；citation 字段全部留空并标记 unverified，因为本版没有逐条核对过典籍，不编造书名页码。规则集版本同时显示在结果区；回归核验见<a href="../tests/parity.html">口径校验</a>，最后核验日 <time datetime="2026-12-15">2026-12-15</time>。</li>
       </ul>
     </div>
 
@@ -281,7 +282,7 @@
         <div class="ad-reserved">
           <ul class="ad-reserved-list">
             <li><span class="ad-tag-off">暂不可用</span>出生时辰：四柱排盘口径尚未建立可核验规则，本版不提供该输入。</li>
-            <li><span class="ad-tag-off">暂不可用</span>出生地 / 真太阳时：缺少经度修正与核验来源，本版不提供该输入。</li>
+            <li><span class="ad-tag-off">暂不可用</span>出生地 / 真太阳时：本站已有经度表与真太阳时模块（见<a href="../try/">八字排盘</a>、<a href="../ziwei/">紫微斗数</a>页），但择日规则的作用粒度是「日」，15 条规则的评分维度里没有时辰项，接入真太阳时不会改变任何一条规则的命中。唯一例外是交节日当天按哪个节气定月建（建除由此派生），本版按东八区标准时判定，不处理该边界，因此不提供出生地输入。</li>
           </ul>
           <p class="hint tiny muted">以上两项在本版不渲染任何输入控件，避免出现填了也不会被使用的无效字段；权重档已在 L2 开放，选项全部来自权重配置。</p>
         </div>

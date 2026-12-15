@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私与数据处置 | 玄学小工具包</title>
+<meta name="description" content="本站隐私与数据处置说明：全部计算在本地浏览器完成，无账号无后端；列出本机 localStorage 的四个键名与其内容、择日写入页面地址的数据、第三方统计与广告脚本的作用范围，以及逐项清除方法。">
+<meta name="keywords" content="隐私政策,数据处置,localStorage,Cookie,不上传出生信息,玄学小工具包">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://3310zx.github.io/xuanxue-toolkit/privacy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="玄学小工具包 · 试玩站">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://3310zx.github.io/xuanxue-toolkit/privacy/">
+<meta property="og:title" content="隐私与数据处置 | 玄学小工具包">
+<meta property="og:description" content="全部计算在本地浏览器完成，无账号无后端；逐项列出本机存储键名、页面地址携带的数据、第三方脚本范围与清除方法。">
+<meta property="og:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="隐私与数据处置 | 玄学小工具包">
+<meta name="twitter:description" content="全部计算在本地浏览器完成，无账号无后端；逐项列出本机存储键名、页面地址携带的数据、第三方脚本范围与清除方法。">
+<meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261213.1">
+<link rel="stylesheet" href="../assets/css/wuxing-tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261213.1">
+<link rel="stylesheet" href="../assets/css/topics.css">
+<link rel="stylesheet" href="../assets/css/nav-overflow.css?v=20261212.1">
+<style>
+  .skip-link{position:absolute;left:-9999px;top:0;padding:8px 12px;background:var(--surface, #fff);color:var(--on-surface, #222);border-radius:var(--radius-sm, 2px);text-decoration:none}
+  .skip-link:focus{left:8px;top:8px;z-index:99;outline:2px solid var(--primary, #D94E34);outline-offset:2px}
+  .pv-toc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+  .pv-toc a{font-size:13px}
+  .pv-scroll{overflow-x:auto;margin:12px 0 0}
+  .pv-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px;line-height:1.7}
+  .pv-table th,.pv-table td{border-bottom:1px solid var(--outline, rgba(128,128,128,.28));padding:8px 10px;text-align:left;vertical-align:top}
+  .pv-table th{font-weight:700;white-space:nowrap}
+  .pv-table code{font-size:12px;word-break:break-all}
+  .pv-meta{font-size:13px;opacity:.78;line-height:1.8}
+
+  @media (max-width: 640px){
+    .pv-scroll{overflow-x:visible}
+    .pv-table{min-width:0;font-size:13px}
+    .pv-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .pv-table tr{display:block;padding:10px 0;border-bottom:1px solid var(--outline, rgba(128,128,128,.28))}
+    .pv-table tr:last-child{border-bottom:0}
+    .pv-table td{display:block;border:0;padding:2px 0}
+    .pv-table td::before{content:attr(data-label) "：";font-weight:700;opacity:.72}
+    .pv-table td[data-label="键名"]::before{content:""}
+    .pv-table td[data-label="键名"]{padding-top:0}
+  }
+  main h2{font-size:18px;margin:26px 0 8px}
+  main h3{font-size:15px;margin:16px 0 6px}
+  main ul{padding-left:20px;line-height:1.85;font-size:14px}
+  main p{line-height:1.85;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "隐私与数据处置",
+  "description": "本站隐私与数据处置说明：全部计算在本地浏览器完成，无账号无后端；列出本机 localStorage 的四个键名与其内容、择日写入页面地址的数据、第三方统计与广告脚本的作用范围，以及逐项清除方法。",
+  "url": "https://3310zx.github.io/xuanxue-toolkit/privacy/",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "玄学小工具包 · 试玩站",
+    "url": "https://3310zx.github.io/xuanxue-toolkit/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../">玄学小工具包</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../">首页</a>
+      <a href="../try/">八字排盘</a>
+      <a href="../palm/">手型图鉴</a>
+      <a href="../ziwei/">紫微斗数</a>
+      <a href="../auspicious-date/">择日助手</a>
+      <a href="../topics/">专题</a>
+      <a href="../glossary/">术语</a>
+      <a href="../tests/parity.html">口径校验</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="主题切换">
+      <button type="button" data-theme-mode-btn="system">跟随</button>
+      <button type="button" data-theme-mode-btn="light">浅色</button>
+      <button type="button" data-theme-mode-btn="dark">深色</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <p class="breadcrumb">首页 / 隐私与数据处置</p>
+  <h1>隐私与数据处置</h1>
+  <p class="pv-meta">生效日期：2026-12-15 · 适用于本站全部页面。</p>
+  <p>一句话：本站没有后端、没有账号，所有排盘、姓名、手型、择日计算都在你的浏览器里完成；出生信息不上传、不写远程日志。为了让下次打开免于重填，少数偏好会存在本机浏览器里，下面逐项列出键名与内容，并给出清除方法。</p>
+
+  <ul class="pv-toc">
+    <li><a href="#local">一、本机存储了什么</a></li>
+    <li><a href="#url">二、页面地址里带的数据</a></li>
+    <li><a href="#third">三、第三方脚本与 Cookie</a></li>
+    <li><a href="#never">四、本站不做的事</a></li>
+    <li><a href="#clear">五、如何清除</a></li>
+    <li><a href="#change">六、变更与联系</a></li>
+  </ul>
+
+  <h2 id="local">一、本机存储了什么</h2>
+  <p>本站只使用浏览器 <code>localStorage</code>，不使用 Cookie 保存站内状态，也不使用 <code>sessionStorage</code>。共四个键名：</p>
+  <div class="pv-scroll">
+  <table class="pv-table">
+    <thead>
+      <tr><th>键名</th><th>写入页面</th><th>存的内容</th><th>是否含出生信息</th><th>用途</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="键名"><code>app_theme_mode</code></td>
+        <td data-label="写入页面">全站</td>
+        <td data-label="存的内容">主题偏好：跟随系统 / 浅色 / 深色</td>
+        <td data-label="是否含出生信息">否</td>
+        <td data-label="用途">下次打开保持同一主题</td>
+      </tr>
+      <tr>
+        <td data-label="键名"><code>try_bazi_form_v1</code></td>
+        <td data-label="写入页面"><a href="../try/">八字排盘</a></td>
+        <td data-label="存的内容">排盘表单值：日历类型、公历或农历日期、时刻、是否未知时辰、城市、性别、真太阳时开关、换日流派</td>
+        <td data-label="是否含出生信息"><strong>是</strong>（日期、时刻、城市、性别）</td>
+        <td data-label="用途">下次打开免于重填。仅存在你这台设备，不上传、不同步</td>
+      </tr>
+      <tr>
+        <td data-label="键名"><code>try_palm_type</code></td>
+        <td data-label="写入页面"><a href="../palm/">手型图鉴</a></td>
+        <td data-label="存的内容">所选掌型编号</td>
+        <td data-label="是否含出生信息">否</td>
+        <td data-label="用途">下次打开恢复上次选择；页面底部有「清除本机选择记录」</td>
+      </tr>
+      <tr>
+        <td data-label="键名"><code>xuanxue-auspicious-history-v1</code></td>
+        <td data-label="写入页面"><a href="../auspicious-date/">择日助手</a></td>
+        <td data-label="存的内容">最近 8 次查询：事项、起止日期、权重档</td>
+        <td data-label="是否含出生信息">否（出生信息不写入）</td>
+        <td data-label="用途">快速复跑上次查询；页面内有清除入口</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">说明：<code>try_bazi_form_v1</code> 是唯一会把出生日期与时刻记在本机的键。如果你不希望本机留下这份记录，见第五节的清除方法。</p>
+
+  <h2 id="url">二、页面地址里带的数据</h2>
+  <ul>
+    <li><strong>择日助手</strong>：所选事项、日期区间与权重档会写入页面地址（query 参数），用于刷新后复现同一份结果，以及分享给他人。这里不含出生信息，也不含任何可识别到个人的字段；默认权重档不写入地址。</li>
+    <li><strong>其他工具页</strong>：八字排盘、姓名五格、手型图鉴、紫微斗数均不把输入写进页面地址，刷新后由本机存储恢复或直接重填。</li>
+    <li><strong>导出的图片</strong>：站内分享卡只绘制四柱、星曜、规则编号等结果项，<em>不绘制</em>出生年月日时、城市、经纬度；姓名类结果可选打码。</li>
+  </ul>
+
+  <h2 id="third">三、第三方脚本与 Cookie</h2>
+  <p>本站页面只加载两个第三方脚本，二者均由 Google 提供：</p>
+  <ul>
+    <li><strong>Google Analytics 4</strong>（衡量 ID <code>G-JCKX59J312</code>）：统计页面访问量、来源、设备类型与页内交互事件，用于判断哪类内容需要补充。它不接收你在站内输入的任何内容，只接收页面地址与常规设备信息。</li>
+    <li><strong>Google AdSense</strong>（发布商 ID <code>ca-pub-8250844529483545</code>）：在部分页面展示广告。Google 作为第三方供应商会使用 Cookie 或设备标识来投放与衡量广告，这可能包括基于你此前访问本站及其他站点的个性化广告。广告脚本同样不接收你在站内输入的内容。</li>
+  </ul>
+  <p>关于 Google 广告 Cookie 的去向，可在 <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google 广告设置</a> 关闭个性化广告；如需整体退出 GA 统计，可安装 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics 停用插件</a>。浏览器层面的 Cookie 与本地存储可随时在浏览器设置中按站点清除。</p>
+  <p>除上述两项外，本站不加载任何第三方字体、图标库、客服组件、统计 SDK 或社交插件；页面内的图片与脚本全部托管在本站仓库。</p>
+
+  <h2 id="never">四、本站不做的事</h2>
+  <ul>
+    <li>不要求注册或登录，不收集手机号、邮箱、身份证号等身份信息。</li>
+    <li>不上传、不保存出生日期时刻到任何服务器，不写远程日志。</li>
+    <li>不采集照片、不做人脸识别、不采集掌纹图像；手型图鉴只按你手动选择的六型之一给出条目。</li>
+    <li>不做用户画像、不跨站追踪站内行为、不向第三方出售或共享任何输入内容。</li>
+    <li>不面向儿童收集信息。</li>
+  </ul>
+
+  <h2 id="clear">五、如何清除</h2>
+  <h3>站内入口</h3>
+  <ul>
+    <li>手型图鉴：页面底部「清除本机选择记录」，点一下即清空 <code>try_palm_type</code>。</li>
+    <li>择日助手：查询历史区提供清除入口，清空 <code>xuanxue-auspicious-history-v1</code>。</li>
+    <li>八字排盘：本版没有站内清除按钮，请用下面的浏览器方式清除 <code>try_bazi_form_v1</code>。</li>
+  </ul>
+  <h3>浏览器方式（对四个键全部生效）</h3>
+  <ul>
+    <li>Chrome / Edge：设置 → 隐私和安全 → 网站设置 → 查看权限与数据 → 搜索本站域名 → 删除数据。</li>
+    <li>Safari：设置 → 隐私 → 管理网站数据 → 选中本站 → 移除。</li>
+    <li>使用无痕或隐私窗口浏览时，关闭窗口即清空全部本机存储，站内免填功能同时失效。</li>
+  </ul>
+
+  <h2 id="change">六、变更与联系</h2>
+  <p>本页内容随功能变化更新：新增本机存储键、接入新的第三方脚本，都会先在本文补条目，再随版本发布。页面顶部保留生效日期。</p>
+  <p>对本站的数据处置有疑问，或发现本文与实际行为不符，可在 <a href="https://github.com/3310zx/xuanxue-toolkit/issues" target="_blank" rel="noopener">项目仓库</a> 提交 issue。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">免责声明：本站为娱乐向传统文化解读工具，结论不构成科学结论，也不构成医疗、投资、婚育等任何专业建议；不推断寿命、疾病、婚育与财运金额。</p>
+    <p>玄学小工具包 · 静态试玩站（原生 HTML/CSS/JS，无框架、无构建步骤）。</p>
+    <p>全部计算在本地浏览器完成，不上传出生信息；主题偏好与掌型选择仅存于本机 localStorage。</p>
+    <p class="sister-sites">姊妹站：
+      <a href="https://3310zx.github.io/mbti-test/">MBTI 认知功能测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/high-need-test/">「高需求朋友」测试</a> ·
+      <a href="https://3310zx.github.io/mbti-test/country/">最适合生活的国家测试</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/theme.js?v=20261208.1" defer></script>
+<script src="../assets/js/nav-overflow.js?v=20261212.1" defer></script>
+</body>
+</html>

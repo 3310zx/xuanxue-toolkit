@@ -540,13 +540,13 @@ const day1210 = findDay(resMarriage, '2026-12-10');
     lead.indexOf(ui.TEXT.PRIVACY) >= 0 && lead.indexOf('出生信息与数据处置') >= 0, '折叠不得吞掉隐私披露');
   ok(g, '隐私披露在 DOM 中只出现一次（不重复弱化）',
     (panel.split(ui.TEXT.PRIVACY).length - 1) === 1, String((panel.split(ui.TEXT.PRIVACY).length - 1)));
-  ok(g, '核心阅读 4 条仍在页面默认展开区且不在 details 内',
-    pageHtml.indexOf('看结果前先读这 4 条') >= 0
+  ok(g, '核心阅读 5 条仍在页面默认展开区且不在 details 内',
+    pageHtml.indexOf('看结果前先读这 5 条') >= 0
     && pageHtml.indexOf('class="ad-callout"') >= 0
-    && pageHtml.indexOf('看结果前先读这 4 条') < pageHtml.indexOf('id="adPanel"'),
-    '4 条应在第三步开头以 Callout 常驻展示');
-  ok(g, '4 条核心说明完整保留（口径/分母/advisory/结论边界）',
-    ['分值口径', '不计入分母的情况', '提示类规则不进评分', '结论边界'].every((k) => pageHtml.indexOf(k) >= 0));
+    && pageHtml.indexOf('看结果前先读这 5 条') < pageHtml.indexOf('id="adPanel"'),
+    '5 条应在第三步开头以 Callout 常驻展示');
+  ok(g, '5 条核心说明完整保留（口径/分母/advisory/结论边界/规则集版本）',
+    ['分值口径', '不计入分母的情况', '提示类规则不进评分', '结论边界', '规则集与版本'].every((k) => pageHtml.indexOf(k) >= 0));
   ok(g, 'Callout 采用左红线样式类', /\.ad-callout\s*\{[^}]*border-left/.test(uiCss), '左红线 Callout');
 })();
 

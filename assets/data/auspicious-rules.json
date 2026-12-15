@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "rulesVersion": "1.0.0",
+  "rulesVersion": "1.1.0",
   "meta": {
     "title": "择日助手 · 自建口径基础择日规则集（第一版）",
     "nature": "platform_authored",
@@ -8,7 +8,8 @@
       "本规则集为自建口径：只使用可由 lunar-javascript 1.7.8 直接计算并可交叉验证的维度（公历、农历与闰月、干支年月日、节气与交节时刻、生肖、日冲、冲煞方向、建除十二值）。",
       "本规则集不是《协纪辨方书》《象吉通书》《玉匣记》等典籍的原文、节选或转述；所有 citation 字段均为空并标记 unverified，禁止据此声称典籍依据。",
       "lunar 库内置的每日宜忌（getDayYi/getDayJi）、吉神凶煞（getDayJiShen/getDayXiongSha）来源不可追溯，第一版严禁参与评分，规则条件类型表内也不提供对应条件类型。",
-      "规则结论只用于同批日期内部比较，不代表吉凶概率、准确率或客观吉凶。"
+      "规则结论只用于同批日期内部比较，不代表吉凶概率、准确率或客观吉凶。",
+      "每条规则的 basisAudit 字段记录本轮实算核验：computedBy 为 lunar-javascript 1.7.8 中真实调用的 API，apiProbe 为该 API 在所列样本日期上的实际返回值（可复算），mappingStatus 说明「某个历法值取为吉或忌」这一步的依据等级——folk_common（民间通行用法）、folk_undocumented（民间习惯、无定本）、site_defined（本站自定）、product_choice（现代产品口径）。citation 保持为空的理由是没有任何单一权威定本可指定版本与页码，而非缺少计算依据；禁止据 basisAudit 反向声称典籍依据。"
     ],
     "forbiddenConditionTypes": [
       "almanacYi", "almanacJi", "dayYi", "dayJi", "jiShen", "xiongSha", "tianShen", "xiu", "pengZu", "jiuXing"
@@ -16,6 +17,12 @@
     "provenanceKinds": {
       "calendar_derived": "由可验证历法维度直接派生（建除、节气、干支、冲煞等），算法可复算",
       "modern_product": "现代产品筛选口径（如周末），无典籍来源"
+    },
+    "mappingStatusKinds": {
+      "folk_common": "建除、日冲等维度取某值为吉或忌属民间通行用法，但传本互异、无单一权威定本",
+      "folk_undocumented": "民间习惯，未见统一文献定本",
+      "site_defined": "本站在可复算历法维度上自行设定的映射，非典籍转述",
+      "product_choice": "现代产品筛选口径，与择日传统无关"
     }
   },
   "rules": [
@@ -32,6 +39,17 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "取「成/开/定」为吉属常见择日习惯，本版按自建口径固定，未逐条核对典籍。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-08", "value": ["开"] },
+        "requiresUserInput": false,
+        "mappingStatus": "folk_common",
+        "mappingNote": "「成」「开」「定」取为吉属建除十二值的通行用法；传本互异、无单一权威定本，故不指定书名、版本与页码。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
@@ -54,6 +72,17 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "「破日不用」为常见择日习惯，本版按自建口径仅作提示，不参与评分，也不排除日期。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-16", "value": ["破"] },
+        "requiresUserInput": false,
+        "mappingStatus": "folk_common",
+        "mappingNote": "「破日不用」属建除十二值的通行用法；传本互异、无单一权威定本，故不指定书名、版本与页码。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -74,6 +103,17 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "「定」取安定之意，属自建口径。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-14", "value": ["定"] },
+        "requiresUserInput": false,
+        "mappingStatus": "folk_common",
+        "mappingNote": "取「定」之安定字义作订婚加成，属通行民间用法；无单一权威定本可引。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -93,6 +133,17 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "自建口径，未核对典籍。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-08", "value": ["开"] },
+        "requiresUserInput": false,
+        "mappingStatus": "site_defined",
+        "mappingNote": "「成」「开」「满」用于入宅为本站自定组合，非典籍转述。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
@@ -115,6 +166,17 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "「破日不用」为常见择日习惯，本版按自建口径仅作提示，不参与评分，也不排除日期。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-16", "value": ["破"] },
+        "requiresUserInput": false,
+        "mappingStatus": "folk_common",
+        "mappingNote": "「破日不用」属建除十二值的通行用法；传本互异、无单一权威定本，故不指定书名、版本与页码。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -134,6 +196,17 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "自建口径。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-08", "value": ["开"] },
+        "requiresUserInput": false,
+        "mappingStatus": "site_defined",
+        "mappingNote": "「开」「成」用于开业为本站自定组合，非典籍转述。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
@@ -155,6 +228,17 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "「闭」取闭塞之意，本版按自建口径仅降权不排除。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-09", "value": ["闭"] },
+        "requiresUserInput": false,
+        "mappingStatus": "folk_common",
+        "mappingNote": "取「闭」之闭塞字义作开业降权，属通行民间用法；无单一权威定本可引。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -174,6 +258,17 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "自建口径。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-14", "value": ["定"] },
+        "requiresUserInput": false,
+        "mappingStatus": "site_defined",
+        "mappingNote": "「定」「成」用于签约为本站自定组合，非典籍转述。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
@@ -195,6 +290,17 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "自建口径。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-08", "value": ["开"] },
+        "requiresUserInput": false,
+        "mappingStatus": "site_defined",
+        "mappingNote": "「开」「成」「满」用于出行为本站自定组合，非典籍转述。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -215,6 +321,17 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getZhiXing()（建除十二值）",
         "note": "自建口径。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getZhiXing()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-08", "value": ["开"] },
+        "requiresUserInput": false,
+        "mappingStatus": "site_defined",
+        "mappingNote": "「开」「成」「定」用于动土为本站自定组合，非典籍转述。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -234,6 +351,17 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getJieQiTable()（24 节气交节时刻）",
         "note": "「交节日慎用」为自建口径，仅降权不排除。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getJieQi()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-20", "value": ["大寒"] },
+        "requiresUserInput": false,
+        "mappingStatus": "site_defined",
+        "mappingNote": "「交节日慎用、仅降权不排除」为本站自建口径，来自节气历法维度，不是典籍规则。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
@@ -256,6 +384,18 @@
         "basis": "lunar-javascript 1.7.8 Lunar.getDayChongShengXiao() + 当事人年支（本地计算）",
         "note": "「冲本命不用」为常见择日习惯，本版按自建口径仅作提示，不参与评分，也不排除日期。"
       },
+      "basisAudit": {
+        "computedBy": ["Lunar.getDayChongShengXiao()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": null,
+        "probeNote": "该规则的触发条件依赖用户输入（本人生肖 / 出行方位），无法离线抽样，故不附样本日期。",
+        "requiresUserInput": true,
+        "mappingStatus": "folk_common",
+        "mappingNote": "「日冲本命不用」属通行民间用法；无单一权威定本可引。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "pending",
       "version": "1.0.0",
       "enabled": true,
@@ -275,6 +415,18 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getDaySha() + 用户提供的出行方位",
         "note": "方位比对为自建口径。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getDaySha()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": null,
+        "probeNote": "该规则的触发条件依赖用户输入（本人生肖 / 出行方位），无法离线抽样，故不附样本日期。",
+        "requiresUserInput": true,
+        "mappingStatus": "site_defined",
+        "mappingNote": "出行方位与日煞方位冲突的判定为本站自定口径，非典籍转述。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",
@@ -296,6 +448,17 @@
         "basis": "公历星期（可验证）",
         "note": "纯现代实用考虑，与传统择日无关，来源状态标为 non_traceable。"
       },
+      "basisAudit": {
+        "computedBy": ["Solar.getWeek()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-01-09", "value": [6] },
+        "requiresUserInput": false,
+        "mappingStatus": "product_choice",
+        "mappingNote": "纯现代产品筛选口径（周末加成），与择日传统无关，不存在典籍来源。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
+      },
       "sourceStatus": "non_traceable",
       "version": "1.0.0",
       "enabled": true,
@@ -315,6 +478,17 @@
         "kind": "calendar_derived",
         "basis": "lunar-javascript 1.7.8 Lunar.getMonth()",
         "note": "民间习惯，未见统一文献定本，标为待考证。"
+      },
+      "basisAudit": {
+        "computedBy": ["Lunar.getMonth()"],
+        "sourceLibrary": "lunar-javascript 1.7.8",
+        "sourceFile": "assets/vendor/lunar-1.7.8.js",
+        "apiProbe": { "date": "2027-02-06", "value": [1] },
+        "requiresUserInput": false,
+        "mappingStatus": "folk_undocumented",
+        "mappingNote": "农历正月整体降权为民间习惯，未见统一文献定本，故不指定书名与页码。",
+        "citationStatus": "no_canonical_edition",
+        "verifiedAt": "2026-12-15"
       },
       "sourceStatus": "pending",
       "version": "1.0.0",

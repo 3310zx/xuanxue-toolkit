@@ -268,7 +268,7 @@
         <li><strong>不计入分母的情况</strong>：维度未知（如未提供出生信息时的「日冲本人生肖」）、当前权重档缺少该权重键、权重被配置为 0，都不进分子也不进分母，并在详情里标注原因。</li>
         <li><strong>提示类规则不进评分</strong>：advisory/info 类规则不参与评分、不影响排列、不进入排除清单，与评分构成分区展示，不显示为扣分项。三档提示在颜色、图标与文案前缀上明确区分：▲ 警示 / ● 注意 / ○ 参考。</li>
         <li><strong>结论边界</strong>：规则来源状态目前全部为「待核验 / 不可追溯」，本工具输出的是自建口径下的规则命中情况。规则不足或存在影响判断的未知维度时，页面会显示「规则数据不足，当前结果仅供参考，尚不能形成可靠的综合择日判断。」</li>
-        <li><strong>规则集与版本</strong>：规则集为站点自建口径（<code>assets/data/auspicious-rules.json</code>，schemaVersion 1 / rulesVersion 1.0.0），每条规则均写明 provenance（所属可复算维度）与 sourceStatus；citation 字段全部留空并标记 unverified，因为本版没有逐条核对过典籍，不编造书名页码。规则集版本同时显示在结果区；回归核验见<a href="../tests/parity.html">口径校验</a>，最后核验日 <time datetime="2026-12-15">2026-12-15</time>。</li>
+        <li><strong>规则集与版本</strong>：规则集为站点自建口径（<code>assets/data/auspicious-rules.json</code>，schemaVersion 1 / rulesVersion 1.1.0），每条规则均写明 provenance（所属可复算维度）、basisAudit（计算依据审计）与 sourceStatus。citation 字段全部留空并标记 unverified，因为没有任何单一权威定本可指定版本与页码，填书名即属伪造出处；这不等于规则没有计算依据。每条规则的 basisAudit 记录三件事：<code>computedBy</code> 是本版实际调用的 lunar-javascript 1.7.8 API（如建除取 <code>Lunar.getZhiXing()</code>、日煞方位取 <code>Lunar.getDaySha()</code>），<code>apiProbe</code> 是该 API 在所列公历样本日的真实返回值（可逐日复算），<code>mappingStatus</code> 说明「某个历法值取为吉或忌」这一步的依据等级——folk_common（民间通行用法）、folk_undocumented（民间习惯、无定本）、site_defined（本站自定映射）、product_choice（现代产品口径，与择日传统无关）。规则集版本同时显示在结果区；回归核验见<a href="../tests/parity.html">口径校验</a>与 <code>tests/rules-basis-audit.js</code>（逐条复算 basisAudit，同时校验 citation 仍为空态），最后核验日 <time datetime="2026-12-15">2026-12-15</time>。</li>
       </ul>
     </div>
 

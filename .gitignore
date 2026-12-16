@@ -1,0 +1,14 @@
+# macOS 文件系统杂项（Finder 会随手生成，不应入库）
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# 编辑器 / IDE 临时文件
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# 日志
+*.log

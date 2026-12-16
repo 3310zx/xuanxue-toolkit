@@ -81,9 +81,9 @@
   --control-h-sm: 32px;
   --control-h-lg: 48px;
 
-  /* ---------- 向后兼容别名（迁移期保留现值，Step 3 再收敛到刻度） ----------
-   * --radius 现值 14px 不落在 4 档刻度内，直接改会动视觉，
-   * 故此刻意保留 14px；Step 3 统一收敛时再切换为 var(--radius-md)。
+  /* ---------- 向后兼容别名（迁移期保留旧名，值已收敛到刻度） ----------
+   * --radius 已收敛为 var(--radius-md) = 12px；base.css 旧有的 --radius: 14px
+   * 已随「变量全部迁至 tokens.css」一并移除，两文件间的圆角冲突不再存在。
    * --shadow 与 --shadow-2 值相同，可直接别名。
    */
   --radius: var(--radius-md);

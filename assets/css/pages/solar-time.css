@@ -1,0 +1,261 @@
+/* assets/css/pages/solar-time.css
+ * 真太阳时计算器（B 线 P0）页面级样式。
+ * 作用域：只作用于本页 st-* 类名与 #stForm / #stKv / #stResult 等本页独有 ID，
+ * 不改动 L0 design-system.css、tokens.css 与 base.css 的既有规则。
+ */
+
+/* ==================== 表单补充 ==================== */
+
+.st-form {
+  display: block;
+}
+
+.st-sub-t {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
+/* 取整口径单选组 */
+.st-rounding {
+  margin: 16px 0 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.st-rounding legend {
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+
+.st-rounding .st-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: var(--hit-min);
+  padding: 4px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.st-rounding .st-radio input {
+  margin-top: 3px;
+  flex: 0 0 auto;
+}
+
+.st-rounding .st-radio em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+/* 示例按钮 */
+.st-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#stExamples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-chip-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--on-surface);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.st-chip-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.st-chip-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==================== 结果区 ==================== */
+
+.st-concl {
+  margin: 4px 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--on-surface);
+}
+
+.st-concl:focus {
+  outline: none;
+}
+
+.st-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.st-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--on-surface);
+  font-size: 13px;
+}
+
+.st-chip b {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* 取整口径差异警示 */
+.st-warn {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--on-surface);
+}
+
+#stNotices {
+  margin: 0 0 12px;
+}
+
+/* 口径明细（13 行） */
+.st-sub {
+  margin: 20px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+#stKv {
+  margin: 0;
+  padding: 0;
+}
+
+#stKv dt {
+  padding-top: 7px;
+  border-top: 1px solid var(--outline);
+}
+
+#stKv dd {
+  padding-top: 7px;
+}
+
+#stKv dt:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+#stKv dd:first-of-type {
+  padding-top: 0;
+}
+
+#stKv dd.st-strong {
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.st-row-note {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
+/* ==================== 折叠区 ==================== */
+
+.st-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-height: var(--hit-min);
+  padding: 4px 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.st-fold > summary::-webkit-details-marker { display: none; }
+
+.st-fold > summary::after {
+  content: "▾";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  transition: transform .15s ease;
+}
+
+.st-fold[open] > summary::after { transform: rotate(180deg); }
+
+.st-fold > summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.st-fold > summary .sec-h { margin: 0; }
+
+.st-fold[open] > summary { margin-bottom: 10px; }
+
+.st-fold-body { font-size: 14px; line-height: 1.7; }
+
+.st-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.st-list li { margin-bottom: 6px; }
+
+.st-list code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.st-fold-body h3.st-sub { margin-top: 14px; }
+
+/* ==================== 响应式与可访问性降级 ==================== */
+
+@media (max-width: 640px) {
+  .st-concl { font-size: 16px; }
+  .st-chips { gap: 6px; }
+  .st-chip { font-size: 12px; padding: 5px 8px; }
+  .st-fold-body { font-size: 13.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-fold > summary::after { transition: none; }
+}
+
+@media print {
+  .st-fold { break-inside: avoid; }
+}

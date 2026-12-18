@@ -110,22 +110,12 @@
   }
 
   /**
-   * 口径指纹：配置规范化串的 SHA-256 前 8 位十六进制。
-   * 无 WebCrypto（如 file:// 直开）时降级为 FNV-1a，并以 fnv- 前缀标注。
+   * 口径指纹：配置规范化串的 FNV-1a 32 位（8 位十六进制）。
+   * 同步、确定、无环境依赖（浏览器与 Node 结果一致）；用途仅为并列标注"这套口径是哪一套"，
+   * 不承担密码学用途，因此不使用 WebCrypto 异步摘要。
    */
-  async function fingerprintOf(config) {
-    const text = configCanonical(config);
-    const subtle = root.crypto && root.crypto.subtle;
-    if (subtle && typeof root.TextEncoder === 'function') {
-      try {
-        const digest = await subtle.digest('SHA-256', new root.TextEncoder().encode(text));
-        const bytes = new Uint8Array(digest);
-        let hex = '';
-        for (let i = 0; i < bytes.length; i += 1) hex += bytes[i].toString(16).padStart(2, '0');
-        return hex.slice(0, 8);
-      } catch (err) { /* 降级到 FNV-1a */ }
-    }
-    return 'fnv-' + fnv1a(text);
+  function fingerprintOf(config) {
+    return fnv1a(configCanonical(config));
   }
 
   /* ============================ 主计算 ============================ */
@@ -340,7 +330,7 @@
       key: 'fingerprint',
       term: '引擎口径指纹',
       value: fingerprint || '计算中…',
-      note: '参与计算的配置项规范化后取 SHA-256 前 8 位',
+      note: '参与计算的配置项规范化后取 FNV-1a 32 位（8 位十六进制）',
     });
 
     return rows;
@@ -565,7 +555,6 @@
       }
     }
 
-    let seq = 0;
     function run() {
       const raw = {
         date: dateEl.value,
@@ -577,17 +566,7 @@
       const result = compute(raw);
       if (!result.ok) { renderError(result.errors); return; }
 
-      const mySeq = (seq += 1);
-      renderResult(result, '');
-      fingerprintOf(result.config).then(function (fp) {
-        if (mySeq !== seq) return; // 期间又算了一次，丢弃旧指纹
-        const dd = kvEl.querySelector('dd.mono');
-        if (dd && dd.parentNode) {
-          const noteElInRow = dd.querySelector('.st-row-note');
-          dd.textContent = fp;
-          if (noteElInRow) dd.appendChild(noteElInRow);
-        }
-      });
+      renderResult(result, fingerprintOf(result.config));
     }
 
     form.addEventListener('submit', function (ev) {

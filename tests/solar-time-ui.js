@@ -155,6 +155,13 @@ async function main() {
   check('口径明细正好 13 行', filled.rows.length === 13, filled.rows.length + ' 行');
   check('明细顺序符合设计（出生地→指纹）', filled.rows[0].term.indexOf('出生地') === 0 && filled.rows[12].term.indexOf('指纹') >= 0,
     filled.rows[0].term + ' … ' + filled.rows[12].term);
+
+  const fpText = String((filled.rows[12] || {}).value || '');
+  // dd 内除指纹值外还挂了说明 <em>，故取文本前 8 位判断
+  check('第 13 行以 8 位十六进制指纹开头', /^[0-9a-f]{8}/.test(fpText), fpText);
+  check('第 13 行不含 Promise/object 文本', fpText.indexOf('Promise') < 0 && fpText.indexOf('object') < 0, fpText);
+  check('明细各行值均不为空', filled.rows.every(function (r) { return String(r.value || '').trim() !== ''; }),
+    filled.rows.length + ' 行');
   check('明细值全部非空', filled.rows.every((r) => r.value !== ''));
   check('真太阳时行含具体时刻', /真太阳时/.test(filled.rows[8].term) && /\d{1,2}:\d{2}/.test(filled.rows[8].value), filled.rows[8].value);
   check('时支行给出时支', /子|丑|寅|卯|辰|巳|午|未|申|酉|戌|亥/.test(filled.rows[9].value), filled.rows[9].value);

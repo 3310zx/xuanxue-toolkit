@@ -277,6 +277,21 @@ if (r1.ok) {
   check('第 10 行为时支', rows[9].term.indexOf('时支') >= 0, rows[9].term);
   check('第 11 行为距边界距离', rows[10].term.indexOf('边界') >= 0, rows[10].value);
   check('第 13 行为口径指纹', rows[12].term.indexOf('指纹') >= 0, rows[12].value);
+
+  // 指纹回归：必须同步返回字符串、8 位十六进制、随取整口径变化（P0 修复 Promise 泄漏后的守卫）
+  const fpRound = App.fingerprintOf(r1.config);
+  check('指纹同步返回字符串', typeof fpRound === 'string', typeof fpRound);
+  check('指纹为 8 位十六进制', /^[0-9a-f]{8}$/.test(String(fpRound)), fpRound);
+  check('指纹不含对象/Promise 文本', String(fpRound).indexOf('object') < 0 && String(fpRound).indexOf('Promise') < 0, fpRound);
+  const rTrunc = App.compute({
+    date: '1990-12-15', time: '23:30', cityId: '310000', longitudeText: '', minuteRounding: 'trunc'
+  });
+  if (rTrunc.ok) {
+    const fpTrunc = App.fingerprintOf(rTrunc.config);
+    check('取整口径不同则指纹不同', fpRound !== fpTrunc, fpRound + ' vs ' + fpTrunc);
+    const rowsTrunc = App.buildRows(rTrunc, fpTrunc);
+    eq('明细第 13 行等于传入指纹', rowsTrunc[12].value, fpTrunc);
+  }
   const formulas = App.buildFormulaLines(r1);
   check('计算依据至少 5 条且含实际取值', formulas.length >= 5 && formulas.some((l) => l.indexOf('经度校正 =') === 0), JSON.stringify(formulas.slice(0, 2)));
 }

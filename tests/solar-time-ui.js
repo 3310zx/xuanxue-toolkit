@@ -202,6 +202,34 @@ async function main() {
   check('自定义经度写入明细（87.617°E）', manual.lon.indexOf('87.617') >= 0, manual.lon);
   check('自定义经度改变经度校正值（约 −129.5 分钟）', /-129\.5|-129/.test(manual.correction), manual.correction);
 
+  console.log('\n=== 5b. 负经度与零经度展示 ===');
+  await evaluate(`(() => {
+    document.getElementById('stLongitude').value = '-74.006';
+    document.getElementById('stSubmit').click();
+  })()`);
+  await sleep(500);
+  const westLon = await evaluate(`(() => {
+    const dds = [...document.querySelectorAll('#stKv dd')].map((d)=>d.textContent.trim());
+    const full = dds[1];
+    return { lon: full.split(' / ')[0], full: full, correction: dds[5], hidden: document.getElementById('stResult').classList.contains('hidden') };
+  })()`);
+  check('负经度显示为西经（74.006°W 且值内不出现 °E）', /^74\.006°W$/.test(westLon.lon) && westLon.lon.indexOf('°E') < 0, westLon.lon);
+  check('负经度经度校正为 −776.0 分钟', /-776\.0/.test(westLon.correction), westLon.correction);
+  check('负经度照常出结果（未隐藏）', westLon.hidden === false);
+
+  await evaluate(`(() => {
+    document.getElementById('stLongitude').value = '0';
+    document.getElementById('stSubmit').click();
+  })()`);
+  await sleep(500);
+  const zeroLon = await evaluate(`(() => {
+    const dds = [...document.querySelectorAll('#stKv dd')].map((d)=>d.textContent.trim());
+    const full = dds[1];
+    return { lon: full.split(' / ')[0], full: full, correction: dds[5] };
+  })()`);
+  check('零经度明确标注本初子午线且值内不含 °E/°W', /^0\.000°（本初子午线）$/.test(zeroLon.lon) && zeroLon.lon.indexOf('°E') < 0 && zeroLon.lon.indexOf('°W') < 0, zeroLon.lon);
+  check('零经度经度校正为 −480.0 分钟', /-480\.0/.test(zeroLon.correction), zeroLon.correction);
+
   console.log('\n=== 6. 自定义经度超范围 ===');
   await evaluate(`(() => {
     document.getElementById('stLongitude').value = '200';

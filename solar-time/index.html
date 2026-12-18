@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="真太阳时计算器 · 经度差与均时差校正">
 <meta name="twitter:description" content="扣减历史夏令时 → 经度校正 → 均时差 → 真太阳时，附 13 行口径明细与取整口径差异披露。">
 <meta name="twitter:image" content="https://3310zx.github.io/xuanxue-toolkit/assets/img/og-cover.png">
-<link rel="icon" href=",%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/css/design-system.css?v=20261216.1">
 <link rel="stylesheet" href="../assets/css/tokens.css?v=20261213.1">
 <link rel="stylesheet" href="../assets/css/wuxing-tokens.css?v=20261208.1">
@@ -179,7 +179,7 @@ gtag('config', 'G-JCKX59J312');
         <div class="field">
           <label for="stLongitude">自定义经度（可选）</label>
           <input id="stLongitude" name="stLongitude" type="number" step="0.001" min="-180" max="180" inputmode="decimal" placeholder="留空则用城市代表点" autocomplete="off">
-          <p class="hint tiny muted">想更贴近真实出生点时可填东经度数（如 87.617）。地形、时区仍按所选城市。</p>
+          <p class="hint tiny muted">想更贴近真实出生点时可填经度度数：东经为正（如 87.617），西经为负（如 -74.006），0 为本初子午线。地形、时区仍按所选城市。</p>
         </div>
       </div>
 
@@ -233,7 +233,7 @@ gtag('config', 'G-JCKX59J312');
         <li>先看「真太阳时」与「对应时支」两行，这是本页的核心结论。</li>
         <li>再看「距最近时支边界」：距离越小时支越脆弱，出生记录差几分钟就可能换时支。</li>
         <li>接着看「历史夏令时」「经度校正」「均时差」三行，它们解释了差异从哪来。</li>
-        <li>最后看「引擎口径指纹」：同一串指纹代表同一套计算口径，便于与别人核对结果是否可比。</li>
+        <li>最后看「配置口径指纹」：同一串指纹代表同一套配置口径，便于与别人核对结果是否可比。它只覆盖参与计算的配置项，不代表完整算法代码、城市数据或浏览器 IANA 时区数据库版本完全一致。</li>
       </ol>
       <p class="tiny muted">本页只把时间口径换算过程展开，不解释时支含义，也不做吉凶判断。</p>
     </div>
@@ -248,7 +248,7 @@ gtag('config', 'G-JCKX59J312');
       <h3 class="st-sub">固定规则</h3>
       <ul class="st-list">
         <li>历史夏令时：按出生地 IANA 时区与历史规则表回放，命中则扣减 60 分钟，得到标准时。是否实行夏令时以出生当年规则为准，不按今天的状态推断。</li>
-        <li>经度校正 =（出生地经度 − 120）× 4 分钟。东经 120° 以东为正（地方时比标准时早），以西为负。</li>
+        <li>经度校正 =（出生地经度 − 120）× 4 分钟。东经 120° 以东为正校正：地方太阳时相对标准时超前，校正后的钟表时刻向后推进；东经 120° 以西为负校正：地方太阳时相对标准时落后，校正后的钟表时刻向前回拨。</li>
         <li>均时差 = 9.87·sin(2b) − 7.53·cos(b) − 1.5·sin(b)，其中 b = 2π(年积日 − 81)/365。这是近似式，与天文年历逐日值可能有数十秒级差异，不影响定时辰。</li>
         <li>合计校正 = 经度校正 + 均时差，按所选口径取整到整分钟。</li>
         <li>真太阳时 = 标准时 + 合计校正。时支按真太阳时的小时数判定：h → 时支序号 floor(((h + 1) mod 24) / 2)，即 23:00–00:59 为子时，01:00–02:59 为丑时，依此类推。</li>

@@ -215,6 +215,21 @@
     return p.year + '-' + pad2(p.month) + '-' + pad2(p.day) + ' ' + pad2(p.hour) + ':' + pad2(p.minute);
   }
 
+  /**
+   * 经度展示：正经度标东经（°E）、负经度标西经（°W）、零经度明确标注本初子午线。
+   * 仅用于文字展示，保留 3 位小数精度，不参与任何计算，也不改变经度校正公式。
+   * @param {number} lon 经度（-180 至 180）
+   * @returns {string}
+   */
+  function formatLongitude(lon) {
+    const v = Number(lon);
+    if (!Number.isFinite(v)) return '—';
+    const abs = Math.abs(v).toFixed(3);
+    if (v > 0) return abs + '°E';
+    if (v < 0) return abs + '°W';
+    return abs + '°（本初子午线）';
+  }
+
   function signedMinutes(v) {
     const n = Number(v) || 0;
     return (n >= 0 ? '+' : '-') + Math.abs(n).toFixed(1) + ' 分钟';
@@ -266,9 +281,9 @@
     rows.push({
       key: 'longitude',
       term: '经度 / 时区',
-      value: Number(result.longitude).toFixed(3) + '°E / ' + result.city.timeZone,
+      value: formatLongitude(result.longitude) + ' / ' + result.city.timeZone,
       note: result.longitudeSource === 'manualInputOnly'
-        ? '自定义经度（城市代表点 ' + Number(result.city.longitude).toFixed(3) + '°E）'
+        ? '自定义经度（城市代表点 ' + formatLongitude(result.city.longitude) + '）'
         : '城市代表点经度',
     });
     rows.push({
@@ -328,9 +343,9 @@
     });
     rows.push({
       key: 'fingerprint',
-      term: '引擎口径指纹',
+      term: '配置口径指纹',
       value: fingerprint || '计算中…',
-      note: '参与计算的配置项规范化后取 FNV-1a 32 位（8 位十六进制）',
+      note: '参与计算的配置项规范化后取 FNV-1a 32 位（8 位十六进制）；仅用于比较当前配置口径，不代表完整算法代码、城市数据或时区数据库版本一致',
     });
 
     return rows;
@@ -444,7 +459,7 @@
       if (!cityHintEl) return;
       const city = cityEl.value ? Cities.byId(cityEl.value) : null;
       cityHintEl.textContent = city
-        ? '城市代表点经度 ' + city.longitude.toFixed(3) + '°E，时区 ' + city.timeZone
+        ? '城市代表点经度 ' + formatLongitude(city.longitude) + '，时区 ' + city.timeZone
         : '选择城市后自动带入该城市代表点经度';
     }
 
